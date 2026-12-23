@@ -35,7 +35,11 @@
   "out": "total dry minus wet: 913.5\nmonth_mean dry minus wet: 167.8\ndate          1     2     3     4     5     6     7     8     9     10    11    12\ndays          23    20    21    22    23    20    23    22    21    23    21    22\ndry_days      11     8    11     7    15    10     7    12     7    13    13     5\nmean_total  2773  1407  3210  3494  4772  5134  4987  5329  4618  4015  3533  2472\n",
   "err": null
  },
- "0d13bc3aef88ac94": {
+ "7e5dd3ac16dc9c8f": {
+  "out": "day 27  gap -644  p = 0.057\nday 28  gap -514  p = 0.13\nday 10  gap 479  p = 0.176\n",
+  "err": null
+ },
+ "d62c0f5de79ced6f": {
   "out": "correct       [ 5.  2. 10.]\nno square root [ 25.   4. 100.]\nsame nearest point: True\n",
   "err": null
  }

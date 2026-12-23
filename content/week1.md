@@ -12,6 +12,16 @@ Keep your own `bridge-lab` folder open and type the commands. Reading about the 
 
 You need the course project on your computer. If you do not have it yet, start with [Set up your computer](setup.html).
 
+### What you still learn when an AI can do it
+
+| Be able to do it yourself | Be able to read it | Give it to an AI |
+|---|---|---|
+| read a diff line by line | the markers of a conflict | options that you use once a year |
+| commit, and say *why* | the lock file of the libraries | a first draft of the README |
+| rerun the work in an empty folder | a longer shell command | the `.gitignore` file |
+
+An AI can write *what* changed. *Why* it changed, and whether you accept it, is your part.
+
 ## A figure that nobody can rebuild {#problem mon}
 
 A classmate sends you a figure. It shows that the Fremont Bridge in Seattle carries far more bicycles at 08:00 on weekdays than at weekends. You like it, and you want to check one detail, so you ask for the code. You receive a file called `final_v3_REAL.py`. You run it:

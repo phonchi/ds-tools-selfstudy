@@ -10,6 +10,16 @@ Keep your own `bridge-lab` folder open and type the commands. The code blocks fo
 
 You need the project from [Set up your computer](setup.html) and the ideas of simulation from [week 4](week4.html). The machine-learning library is [scikit-learn](https://scikit-learn.org/stable/), which is already in your lock file.
 
+### What you still learn when an AI can do it
+
+| Be able to do it yourself | Be able to read it | Give it to an AI |
+|---|---|---|
+| ask: is this known when we predict? | a pipeline | trying many settings |
+| choose the baseline and the split | a cross-validation | plots of the errors |
+| decide which score to report | an importance plot | rewriting code as a pipeline |
+
+A leak can make a score *look* better than it is. An AI that is asked for a better score may therefore deliver a leak.
+
 ## What is a model? {#model mon}
 
 You want to know how many bicycles will cross the bridge tomorrow. Nobody can look it up. But you have old days, and for each of them you know the temperature *and* the count. Can the old days help you to answer for a new one? This is what a **model** is for: it is a function whose input is something you know, and whose output is a guess about something you do not know.

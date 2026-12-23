@@ -43,7 +43,15 @@
   "out": "counts add up: True\nno negative count: False\n",
   "err": null
  },
- "3a379abed7ff2e00": {
+ "a183347cb600dac0": {
+  "out": "   rows  crossings\n0  8737  1050829.0\n",
+  "err": null
+ },
+ "9574d2742c8410e0": {
+  "out": "   rows  crossings\n0  8760  1051880.0\n",
+  "err": null
+ },
+ "d64e7db4257672d0": {
   "out": "2 hours: 266 of 5154 days, fraction 0.05161\n4 hours: 23 of 5154 days, fraction 0.00446\n8 hours: 1 of 5154 days, fraction 0.00019\n24 hours: 0 of 5154 days, fraction 0.0\n",
   "err": null
  }

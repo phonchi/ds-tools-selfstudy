@@ -6,6 +6,16 @@ If you have never worked with a table in code, read [Tables from zero](numpy_pan
 
 **If you have thirty minutes after the lectures**, reread [what a row means](#grain), [joining tables](#joins) and [the fan-out trap](#fanout). The sections marked *Optional* go beyond the lecture.
 
+### What you still learn when an AI can do it
+
+| Be able to do it yourself | Be able to read it | Give it to an AI |
+|---|---|---|
+| say what one row stands for | `SELECT`, `WHERE`, `GROUP BY`, `HAVING` | the exact grammar |
+| predict the number of rows of a join | `JOIN` and `LEFT JOIN` | functions for dates and times |
+| decide what an empty value means | a data contract | window functions |
+
+**Why learn SQL if an AI writes it in seconds?** A wrong query usually does not stop with an error. It returns a number that looks fine. An AI can write the query, but it cannot know from your sentence what one row of *your* table stands for, how many rows you should expect, or whether an empty value means "nothing" or "not measured". You will read many more queries than you write. This chapter gives you enough SQL to read them, and the checks that show whether an answer means anything. You need not memorise the grammar.
+
 ## What does a row mean? {#grain mon}
 
 Someone asks you how much rain fell in Seattle over the whole period of the data. You have two tables: the counts for every hour, and the weather for every day. You put the two tables together, add up the rain column and send the answer. The answer is 24 times too large, and nothing warns you. This section shows how that happens and gives you the words to describe it.
@@ -546,6 +556,8 @@ The daily values are identical within date because the original right key was un
 :::
 
 ## Queries across time {#windows opt}
+
+Know that this tool exists and how to check its result. You can leave the grammar to an AI.
 
 You want to compare today's count with yesterday's count. A group aggregate reduces the number of rows. A window function calculates a value using related rows while keeping the current row. First construct the daily series with a common table expression (CTE), a named temporary result inside a query. Then use LAG to retrieve the previous row in the specified order.
 

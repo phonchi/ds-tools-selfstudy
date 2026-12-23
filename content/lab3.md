@@ -359,6 +359,37 @@ uv run python labs/lab3_sabotage.py absent imbalance partial_null
 uv run python labs/lab3_contract.py data/clean/my_choice/sabotaged.csv
 ```
 
+### Review a query from an AI
+
+You ask an AI: "How many bicycles crossed the bridge in 2018?" It answers "1,050,829" and sends the query.
+
+```python run
+import duckdb
+import pandas as pd
+hourly = pd.read_csv("data/raw/fremont_hourly.csv", parse_dates=["timestamp"])
+print(duckdb.sql("""
+SELECT count(*) AS rows, sum(total) AS crossings
+FROM hourly
+WHERE timestamp BETWEEN '2018-01-01' AND '2018-12-31'
+""").df())
+```
+
+:::exercise Is the number right?
+How many rows should a year have if one row is one hour? Compare this with the output. Find the missing rows and repair the condition.
+---solution---
+A year of 365 days has $365\times24=8760$ hours, and the query returned 8,737 rows. So 23 rows are missing. The text `'2018-12-31'` becomes the moment 00:00 on that day. The first hour of 31 December is included, and the other 23 are not.
+
+```python run
+print(duckdb.sql("""
+SELECT count(*) AS rows, sum(total) AS crossings
+FROM hourly
+WHERE timestamp >= '2018-01-01' AND timestamp < '2019-01-01'
+""").df())
+```
+
+The difference is only 1,051 crossings, about 0.1%. Nobody would notice it in the answer. The number of rows shows it at once.
+:::
+
 ### Let an agent review your contract
 
 Commit your work first, so that you can undo the edits. Then start OpenCode in `bridge-lab` and give it this brief.

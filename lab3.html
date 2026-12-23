@@ -425,7 +425,25 @@ no negative count: False</pre></div></figure><p>Only the second rule rejects the
 </section><section id="extension" data-tag="opt"><div class="section-number">07 / Optional</div><h2>Optional challenges</h2><h3>Another number, or your own choice</h3>
 <p>Run the program with a second number and use only your contract. It should name three classes at once. You can also choose the classes yourself:</p>
 <figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">uv run python labs/lab3_sabotage.py absent imbalance partial_null
-uv run python labs/lab3_contract.py data/clean/my_choice/sabotaged.csv</code></pre></figure><h3>Let an agent review your contract</h3>
+uv run python labs/lab3_contract.py data/clean/my_choice/sabotaged.csv</code></pre></figure><h3>Review a query from an AI</h3>
+<p>You ask an AI: “How many bicycles crossed the bridge in 2018?” It answers “1,050,829” and sends the query.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> duckdb
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+hourly = pd.read_csv(<span class="str">&quot;</span><span class="str">data/raw/fremont_hourly.csv</span><span class="str">&quot;</span>, parse_dates=[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>])
+<span class="fn">print</span>(duckdb.sql(<span class="str">&quot;&quot;&quot;</span>
+<span class="str">SELECT count(*) AS rows, sum(total) AS crossings</span>
+<span class="str">FROM hourly</span>
+<span class="str">WHERE timestamp BETWEEN </span><span class="str">&#x27;</span><span class="str">2018-01-01</span><span class="str">&#x27;</span><span class="str"> AND </span><span class="str">&#x27;</span><span class="str">2018-12-31</span><span class="str">&#x27;</span>
+<span class="str">&quot;&quot;&quot;</span>).df())</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">   rows  crossings
+0  8737  1050829.0</pre></div></figure><div class="exercise"><div class="ex-label">Exercise 5</div><h4>Is the number right?</h4><p>How many rows should a year have if one row is one hour? Compare this with the output. Find the missing rows and repair the condition.</p>
+<details class="sol"><summary>Show a solution</summary><p>A year of 365 days has $365\times24=8760$ hours, and the query returned 8,737 rows. So 23 rows are missing. The text <code>'2018-12-31'</code> becomes the moment 00:00 on that day. The first hour of 31 December is included, and the other 23 are not.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="fn">print</span>(duckdb.sql(<span class="str">&quot;&quot;&quot;</span>
+<span class="str">SELECT count(*) AS rows, sum(total) AS crossings</span>
+<span class="str">FROM hourly</span>
+<span class="str">WHERE timestamp &gt;= </span><span class="str">&#x27;</span><span class="str">2018-01-01</span><span class="str">&#x27;</span><span class="str"> AND timestamp &lt; </span><span class="str">&#x27;</span><span class="str">2019-01-01</span><span class="str">&#x27;</span>
+<span class="str">&quot;&quot;&quot;</span>).df())</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">   rows  crossings
+0  8760  1051880.0</pre></div></figure><p>The difference is only 1,051 crossings, about 0.1%. Nobody would notice it in the answer. The number of rows shows it at once.</p>
+</details></div><h3>Let an agent review your contract</h3>
 <p>Commit your work first, so that you can undo the edits. Then start OpenCode in <code>bridge-lab</code> and give it this brief.</p>
 <figure class="code"><figcaption><span>Prompt</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-prompt">Review labs/lab3_contract.py. It must detect six kinds of damage compared with
 data/raw/fremont_hourly.csv: repeated hours, absent hours, negative counts,

@@ -4,6 +4,16 @@ In this chapter you will learn to generate evidence about chance. You will const
 
 **If you have thirty minutes after the lectures**, reread [confidence intervals](#coverage), [the bootstrap](#bootstrap) and [permutation tests](#permutation). The sections marked *Optional* go beyond the lecture. New to probability? [Chance from zero](chance.html) is an optional preparation of about 45 minutes. The terms of probability are also explained here where they first appear.
 
+### What you still learn when an AI can do it
+
+| Be able to do it yourself | Be able to read it | Give it to an AI |
+|---|---|---|
+| say what "only luck" would look like | the loop of a bootstrap | writing the loops |
+| do one small shuffle by hand | the loop of a permutation test | the plots |
+| count how many comparisons were tried | a p-value in a report | other sample sizes and seeds |
+
+**Why learn this if an AI can run the test?** The code of a permutation test is about ten lines, and an AI writes it without trouble. It does not know how your data came about, whether neighbouring days depend on each other, or how many comparisons you tried before this one. A wrong choice there gives a clean p-value for the wrong question. So learn to say what was shuffled, and what the result does not show.
+
 ## The winners have the smallest samples {#chance mon}
 
 Suppose you compare many groups by their average: school classes by their average score, clinics by their average recovery time, hours of the day by their average bicycle count. One group has an unusually high average. You might want to find out what makes that group special. Before you spend time or money on this, ask how much the averages differ when no group is special at all.

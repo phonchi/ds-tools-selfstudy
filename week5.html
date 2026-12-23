@@ -163,6 +163,32 @@ addEventListener('load',()=>window.MathJax?.startup?.promise?.then(()=>{fit();re
 <p><strong>If you have thirty minutes after the lectures</strong>, reread <a href="#noise">the model of nothing</a> and <a href="#pipeline">pipelines</a>, then the table in <a href="#leakage">a catalogue of leaks</a>. The sections marked <em>Optional</em> go beyond the lecture.</p>
 <p>Keep your own <code>bridge-lab</code> folder open and type the commands. The code blocks form one session: run them in order. <a href="lab5.html">Lab 5</a> is extra practice that starts from the first section.</p>
 <p>You need the project from <a href="setup.html">Set up your computer</a> and the ideas of simulation from <a href="week4.html">week 4</a>. The machine-learning library is <a href="https://scikit-learn.org/stable/" target="_blank" rel="noopener">scikit-learn</a>, which is already in your lock file.</p>
+<h3>What you still learn when an AI can do it</h3>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Be able to do it yourself</th>
+<th>Be able to read it</th>
+<th>Give it to an AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ask: is this known when we predict?</td>
+<td>a pipeline</td>
+<td>trying many settings</td>
+</tr>
+<tr>
+<td>choose the baseline and the split</td>
+<td>a cross-validation</td>
+<td>plots of the errors</td>
+</tr>
+<tr>
+<td>decide which score to report</td>
+<td>an importance plot</td>
+<td>rewriting code as a pipeline</td>
+</tr>
+</tbody>
+</table></div><p>A leak can make a score <em>look</em> better than it is. An AI that is asked for a better score may therefore deliver a leak.</p>
 </div><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#model">What is a model?</a><em class=tg-mon>Monday</em></li><li><a href="#noise">A brilliant model of nothing</a><em class=tg-mon>Monday</em></li><li><a href="#loss">Loss, risk and two kinds of error</a><em class=tg-mon>Monday</em></li><li><a href="#cv">Cross-validation</a><em class=tg-mon>Monday</em></li><li><a href="#pipeline">Pipelines: one recipe, fitted as a whole</a><em class=tg-wed>Wednesday</em></li><li><a href="#leakage">A catalogue of leaks</a><em class=tg-wed>Wednesday</em></li><li><a href="#time">Predicting the next day</a><em class=tg-wed>Wednesday</em></li><li><a href="#metrics">Choosing the number you report</a><em class=tg-opt>Optional</em></li><li><a href="#selection">Fewer features, chosen honestly</a><em class=tg-opt>Optional</em></li><li><a href="#importance">Which feature does the model use?</a><em class=tg-wed>Wednesday</em></li><li><a href="#shift">When the world changes, and what to report</a><em class=tg-opt>Optional</em></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#reference">Reference</a><em class=tg-ref>Reference</em></li><li><a href="#terms">Key terms</a><em class=tg-ref>Reference</em></li></ol></nav><section id="model" data-tag="mon"><div class="section-number">01 / Monday</div><h2>What is a model?</h2><p>You want to know how many bicycles will cross the bridge tomorrow. Nobody can look it up. But you have old days, and for each of them you know the temperature <em>and</em> the count. Can the old days help you to answer for a new one? This is what a <strong>model</strong> is for: it is a function whose input is something you know, and whose output is a guess about something you do not know.</p>
 <p>Here are six invented days, small enough to check by hand.</p>
 <figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> numpy <span class="kw">as</span> np

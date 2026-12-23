@@ -283,6 +283,41 @@ The p-value is 0.0002. Which sentence is supported by the analysis?
 
 ## Optional challenges {#extension opt}
 
+### Review a discovery from an AI
+
+You ask an AI to find something interesting in the daily counts of 2024. It answers: "On the **27th** of the month, 644 fewer bicycles cross than on other days. A permutation test gives p = 0.057, which is almost significant. People avoid the bridge shortly before the end of the month."
+
+:::exercise What do you ask first?
+Nobody would think of the 27th without a reason. Write down the question that you would ask the AI. Then run the program and read its three lines.
+
+```python run
+import sys
+sys.path.insert(0, ".")
+import numpy as np
+from src.bridge import daily_totals, load_hourly
+d = daily_totals(load_hourly())
+d = d[(d.hours_missing == 0) & (d.date.dt.year == 2024)]
+x, day = d.total.to_numpy(float), d.date.dt.day.to_numpy()
+rng = np.random.default_rng(2027)
+result = []
+for k in range(1, 32):
+    label = day == k
+    gap = x[label].mean() - x[~label].mean()
+    null = []
+    for _ in range(1000):
+        s = rng.permutation(label)
+        null.append(x[s].mean() - x[~s].mean())
+    p = (1 + (np.abs(null) >= abs(gap)).sum()) / 1001
+    result.append((round(float(p), 3), k, round(float(gap))))
+for p, k, gap in sorted(result)[:3]:
+    print("day", k, " gap", gap, " p =", p)
+```
+---solution---
+Ask: "How many days of the month did you try?" The AI tried all 31 and reported the smallest p-value. If the day of the month has no influence at all and each test is valid, 31 tests still give on average about $31\times0.057\approx1.8$ p-values of this size or smaller. The Bonferroni threshold for 31 tests is $0.05/31\approx0.0016$, and the 27th is far from it.
+
+The sentence about people who avoid the bridge is a story that was added after the number. The shuffle also ignores weekday and season, so it is only a rough test. An honest report says: "We compared all 31 days of the month. None stands out."
+:::
+
 ### Distances in high dimensions
 
 Open `labs/lab4_distance.py`. For 2, 10, 100 and 1000 dimensions it draws 500 random points in a unit cube and measures their distances from the centre. It prints the smallest distance, the largest distance, and the ratio of the largest to the smallest. Predict how the ratio changes with the dimension, then run it.

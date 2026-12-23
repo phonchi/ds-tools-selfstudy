@@ -4,6 +4,16 @@ You have built analyses that run, checked data contracts, simulated uncertainty 
 
 **If you have thirty minutes after the lectures**, reread [the ladder](#ladder), [Z3](#z3) and [Lean](#lean). The sections marked *Optional* go beyond the lecture.
 
+### What you still learn when an AI can do it
+
+| Be able to do it yourself | Be able to read it | Give it to an AI |
+|---|---|---|
+| look for a counterexample | a property test | many random inputs |
+| read the statement of a theorem | a question to Z3 | translating a rule into Z3 |
+| say what the claim is about | a short Lean proof | finding the proof |
+
+A machine can check a proof. You check that it proves what you wanted.
+
 ## The ladder of certainty {#ladder mon}
 
 Imagine that you have written a function to combine the mean counts from separate groups of hours. You test it on groups of equal size and it gives the correct answer. You send the function to a colleague, who uses it with groups of different sizes. The answer is wrong, but the script runs and the result looks entirely reasonable. Your original examples were real computations. The problem was the claim you made about them.

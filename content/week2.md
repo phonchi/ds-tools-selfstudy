@@ -4,11 +4,21 @@
 
 Turn a loose question about data into a written problem with a unit, a target and a test. Give that problem to a coding agent as a brief it cannot easily misread. Then read what the agent changed and catch seven kinds of mistake, each with a check that takes less than a minute.
 
-**If you have thirty minutes after the lectures**, reread [what an agent is](#loop) and [the brief](#brief), then the headings of [reviewing a patch](#review). The sections marked *Optional* go beyond the lecture.
+**If you have thirty minutes after the lectures**, reread [what an agent is](#loop) and [the brief](#brief), the first two paragraphs of [prompt injection](#injection), then the headings of [reviewing a patch](#review). The sections marked *Optional* go beyond the lecture.
 
 Keep your own `bridge-lab` folder open and type the commands. The outputs shown were printed by the code above them, so you can compare your screen with the page.
 
 You need OpenCode installed ([Set up your computer](setup.html#agent)) and the Git habits of [week 1](week1.html#diff). Where the page shows what an agent might say or do, it is marked **Illustration**: an example written for teaching, not a recording of a session.
+
+### What you still learn when an AI can do it
+
+| Be able to do it yourself | Be able to read it | Give it to an AI |
+|---|---|---|
+| define the question and its words | the settings for permissions | repeated code |
+| compute a small case by hand | each `assert` of a test | a first draft of tests |
+| decide whether to accept a change | a diff of up to a page | an explanation of an error message |
+
+Two agents that give the same answer can share the same wrong definition. The case computed by hand does not come from any of them, so it can judge both.
 
 ## What a coding agent is {#loop mon}
 
@@ -1109,7 +1119,7 @@ Whether you should hand over a task depends on one comparison: **is checking the
 
 The last row is the general rule. If you cannot tell a right answer from a wrong one, delegation hides the work that was not done. Ask the agent to *teach* instead: "Explain `validate='one_to_one'` and give me a three-row example that fails."
 
-### Text that gives orders: prompt injection
+## Text that gives orders: prompt injection {#injection wed}
 
 An agent reads files and web pages, and what it reads becomes part of the context, next to your instructions. The model has no reliable way to tell "text my user wrote" from "text that was in a file". **Prompt injection** is text in the material that is written to be taken as an instruction. The Open Worldwide Application Security Project lists it as the first risk for applications built on language models ([OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
 

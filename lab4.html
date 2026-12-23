@@ -372,10 +372,36 @@ mean_total  2773  1407  3210  3494  4772  5134  4987  5329  4618  4015  3533  24
 <li>Say how likely a false rejection is among 20 tests, and what the Bonferroni threshold limits.</li>
 <li>Write a permutation test, and name the assumption behind the shuffling.</li>
 </ul>
-</section><section id="extension" data-tag="opt"><div class="section-number">05 / Optional</div><h2>Optional challenges</h2><h3>Distances in high dimensions</h3>
+</section><section id="extension" data-tag="opt"><div class="section-number">05 / Optional</div><h2>Optional challenges</h2><h3>Review a discovery from an AI</h3>
+<p>You ask an AI to find something interesting in the daily counts of 2024. It answers: “On the <strong>27th</strong> of the month, 644 fewer bicycles cross than on other days. A permutation test gives p = 0.057, which is almost significant. People avoid the bridge shortly before the end of the month.”</p>
+<div class="exercise"><div class="ex-label">Exercise 6</div><h4>What do you ask first?</h4><p>Nobody would think of the 27th without a reason. Write down the question that you would ask the AI. Then run the program and read its three lines.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> sys
+sys.path.insert(<span class="num">0</span>, <span class="str">&quot;</span><span class="str">.</span><span class="str">&quot;</span>)
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> src.bridge <span class="kw">import</span> daily_totals, load_hourly
+d = daily_totals(load_hourly())
+d = d[(d.hours_missing == <span class="num">0</span>) &amp; (d.date.dt.year == <span class="num">2024</span>)]
+x, day = d.total.to_numpy(<span class="fn">float</span>), d.date.dt.day.to_numpy()
+rng = np.random.default_rng(<span class="num">2027</span>)
+result = []
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">32</span>):
+    label = day == k
+    gap = x[label].mean() - x[~label].mean()
+    null = []
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1000</span>):
+        s = rng.permutation(label)
+        null.append(x[s].mean() - x[~s].mean())
+    p = (<span class="num">1</span> + (np.abs(null) &gt;= <span class="fn">abs</span>(gap)).sum()) / <span class="num">1001</span>
+    result.append((<span class="fn">round</span>(<span class="fn">float</span>(p), <span class="num">3</span>), k, <span class="fn">round</span>(<span class="fn">float</span>(gap))))
+<span class="kw">for</span> p, k, gap <span class="kw">in</span> <span class="fn">sorted</span>(result)[:<span class="num">3</span>]:
+    <span class="fn">print</span>(<span class="str">&quot;</span><span class="str">day</span><span class="str">&quot;</span>, k, <span class="str">&quot;</span><span class="str"> gap</span><span class="str">&quot;</span>, gap, <span class="str">&quot;</span><span class="str"> p =</span><span class="str">&quot;</span>, p)</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">day 27  gap -644  p = 0.057
+day 28  gap -514  p = 0.13
+day 10  gap 479  p = 0.176</pre></div></figure><details class="sol"><summary>Show a solution</summary><p>Ask: “How many days of the month did you try?” The AI tried all 31 and reported the smallest p-value. If the day of the month has no influence at all and each test is valid, 31 tests still give on average about $31\times0.057\approx1.8$ p-values of this size or smaller. The Bonferroni threshold for 31 tests is $0.05/31\approx0.0016$, and the 27th is far from it.</p>
+<p>The sentence about people who avoid the bridge is a story that was added after the number. The shuffle also ignores weekday and season, so it is only a rough test. An honest report says: “We compared all 31 days of the month. None stands out.”</p>
+</details></div><h3>Distances in high dimensions</h3>
 <p>Open <code>labs/lab4_distance.py</code>. For 2, 10, 100 and 1000 dimensions it draws 500 random points in a unit cube and measures their distances from the centre. It prints the smallest distance, the largest distance, and the ratio of the largest to the smallest. Predict how the ratio changes with the dimension, then run it.</p>
 <figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">uv run python labs/lab4_distance.py</code></pre></figure><p>The chapter explains the result in <a href="week4.html#distance">Distance concentration</a>. The function <code>fast_distances</code> only calls the slow loop. Rewrite it with NumPy, without a loop over points or coordinates. The file compares the two versions each time it runs, so you will see at once if they differ.</p>
-<div class="exercise"><div class="ex-label">Exercise 6</div><h4>A test you can compute by hand</h4><p>Somebody forgets the square root in <code>fast_distances</code>. The nearest point is still correct. Design a tiny test that finds the mistake.</p>
+<div class="exercise"><div class="ex-label">Exercise 7</div><h4>A test you can compute by hand</h4><p>Somebody forgets the square root in <code>fast_distances</code>. The nearest point is still correct. Design a tiny test that finds the mistake.</p>
 <details class="sol"><summary>Show a solution</summary><figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
 points = np.array([[<span class="num">3.</span>,<span class="num">4.</span>],[<span class="num">0.</span>,<span class="num">2.</span>],[<span class="num">6.</span>,<span class="num">8.</span>]])
 query = np.zeros(<span class="num">2</span>)
