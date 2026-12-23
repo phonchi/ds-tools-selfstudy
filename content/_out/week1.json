@@ -1,0 +1,182 @@
+{
+ "c031a657b7be02b8": {
+  "out": "~/bridge-lab\nAGENTS.md\nREADME.md\ndata\nfigs\nlabs\nopencode.json\npyproject.toml\nsrc\ntests\nuv.lock\n",
+  "err": null
+ },
+ "fbf58dc5f15177ff": {
+  "out": "total 3296\n-rw-r--r-- 1 phonchi phonchi     255 Dec 22 21:15 SNAPSHOT.json\n-rw-r--r-- 1 phonchi phonchi 3217565 Dec 22 21:15 fremont_hourly.csv\n-rw-r--r-- 1 phonchi phonchi  150985 Dec 22 21:15 weather_daily.csv\n",
+  "err": null
+ },
+ "de9132ee4e829a25": {
+  "out": "~/bridge-lab/data/raw\nSNAPSHOT.json\nfremont_hourly.csv\nweather_daily.csv\n~/bridge-lab\n",
+  "err": null
+ },
+ "fb192a06fade1d9f": {
+  "out": "timestamp  weekday  weekend\ntimestamp                  \n8            428.9     61.9\n17           372.8    142.1\n",
+  "err": null
+ },
+ "74463cee5b67322d": {
+  "out": "FileNotFoundError: [Errno 2] No such file or directory: 'figs/lab1.png'\n",
+  "err": null
+ },
+ "587f5e4d3c41be74": {
+  "out": " 124129 data/raw/fremont_hourly.csv\n   5173 data/raw/weather_daily.csv\n 129302 total\ntimestamp,total,nb,sb\n2012-10-03 00:00,13,4,9\n2012-10-03 01:00,10,4,6\n2012-10-03 02:00,2,1,1\n2026-11-30 22:00,28,7,21\n2026-11-30 23:00,18,3,15\n",
+  "err": null
+ },
+ "f783ca9cce31ee4a": {
+  "out": "30\n2013-03-10 02:00,,,\n2013-06-14 09:00,,,\n2013-06-14 10:00,,,\n2014-03-09 02:00,,,\n2015-03-08 02:00,,,\n2015-04-21 11:00,,,\n",
+  "err": null
+ },
+ "e9246d15ae0242c7": {
+  "out": "998\n",
+  "err": null
+ },
+ "8735763f7b4695ed": {
+  "out": "1097\n",
+  "err": null
+ },
+ "0a7ab6231cffb09c": {
+  "out": "120 data/clean/november_gap.csv\n120\n",
+  "err": null
+ },
+ "9672402c7688e928": {
+  "out": "2303\n2303\n",
+  "err": null
+ },
+ "dc391db767e57d99": {
+  "out": "      3 2014\n      3 2016\n      1 2017\n      4 2018\n     34 2019\n      3 2026\n",
+  "err": null
+ },
+ "002cef34490e76c6": {
+  "out": "",
+  "err": null
+ },
+ "af8bc44c32e869ad": {
+  "out": "Initialized empty Git repository in ~/git-practice/.git/\n?? .gitattributes\n?? .gitignore\n?? AGENTS.md\n?? README.md\n?? data/\n?? figs/\n?? labs/\n?? opencode.json\n?? pyproject.toml\n?? src/\n?? tests/\n?? uv.lock\n",
+  "err": null
+ },
+ "6f13fe37ecec313d": {
+  "out": "A  .gitattributes\nA  .gitignore\nA  AGENTS.md\nA  README.md\nA  data/raw/SNAPSHOT.json\n6594972 Start from the course project\n",
+  "err": null
+ },
+ "a141fbac34b64b29": {
+  "out": "diff --git a/labs/lab1_figure.py b/labs/lab1_figure.py\nindex a06c464..a47491a 100644\n--- a/labs/lab1_figure.py\n+++ b/labs/lab1_figure.py\n@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt\n sys.path.insert(0, str(Path(__file__).resolve().parent.parent))\n from src.bridge import load_hourly\n \n-YEAR = 2025  # TODO: choose a complete calendar year.\n+YEAR = 2019  # TODO: choose a complete calendar year.\n \n def make_summary():\n     d = load_hourly()\n",
+  "err": null
+ },
+ "85d2e8780b234ad7": {
+  "out": " labs/lab1_figure.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+  "err": null
+ },
+ "f62585ff1405ca04": {
+  "out": "676b553 Show 2019, the last full year before the pandemic\n6594972 Start from the course project\n",
+  "err": null
+ },
+ "abd25d600551a29a": {
+  "out": "6:dependencies = [\"numpy\", \"pandas\", \"matplotlib\", \"scipy\", \"scikit-learn\", \"duckdb\", \"pandera[pandas]\", \"pyarrow\", \"pytest\", \"hypothesis\", \"z3-solver\", \"ruptures\", \"jupyterlab\"]\nname = \"pandas\"\nversion = \"3.1.2\"\nsource = { registry = \"https://pypi.org/simple\" }\n154\n",
+  "err": null
+ },
+ "28d5aa587dbef09f": {
+  "out": "version = \"2.4.6\"\n    \"python_full_version >= '3.11.5' and python_full_version < '3.12' and sys_platform == 'win32'\",\n    \"python_full_version < '3.11.5' and sys_platform == 'win32'\",\nversion = \"2.5.5\"\n    \"python_full_version >= '3.12' and sys_platform == 'win32'\",\n    \"python_full_version >= '3.12' and sys_platform == 'emscripten'\",\n",
+  "err": null
+ },
+ "4bc6f9a6ef1ae3f9": {
+  "out": "3.12.3\npandas 3.1.2\n",
+  "err": null
+ },
+ "56afe3d85c63b1dd": {
+  "out": " M labs/lab1_figure.py\n    main()\n",
+  "err": null
+ },
+ "affe7de133c6a850": {
+  "out": "[main 5bbbbf5] Revert \"Show 2019, the last full year before the pandemic\"\n Date: Wed Feb 24 10:00:00 2027 +0800\n 1 file changed, 1 insertion(+), 1 deletion(-)\n5bbbbf5 Revert \"Show 2019, the last full year before the pandemic\"\n676b553 Show 2019, the last full year before the pandemic\n6594972 Start from the course project\nYEAR = 2025  # TODO: choose a complete calendar year.\n",
+  "err": null
+ },
+ "e09ec2e95d3dd2b6": {
+  "out": "* 936a2af Name the city in the title\n| * 485cf3e Title for the dry-day version\n|/  \n* 5bbbbf5 Revert \"Show 2019, the last full year before the pandemic\"\n* 676b553 Show 2019, the last full year before the pandemic\n* 6594972 Start from the course project\n",
+  "err": null
+ },
+ "17dfa85c6dea492a": {
+  "out": "Auto-merging labs/lab1_figure.py\nCONFLICT (content): Merge conflict in labs/lab1_figure.py\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+  "err": null
+ },
+ "3c7330b97dec67a1": {
+  "out": "34:<<<<<<< HEAD\n35-    ax.set(title=f\"Fremont Bridge, Seattle, {YEAR}\", xlabel=\"hour of day\",\n36-=======\n37-    ax.set(title=f\"Dry days only, {YEAR}\", xlabel=\"hour of day\",\n38->>>>>>> rain\n39-           ylabel=\"mean recorded count per hour\", ylim=(0, None))\n",
+  "err": null
+ },
+ "0cac090d8d0fd5df": {
+  "out": "17           372.8    142.1\n*   5c4d525 Merge rain, keep the general title\n|\\  \n| * 485cf3e Title for the dry-day version\n* | 936a2af Name the city in the title\n|/  \n* 5bbbbf5 Revert \"Show 2019, the last full year before the pandemic\"\n",
+  "err": null
+ },
+ "9c6aee8a91534e2e": {
+  "out": "Automatic merge failed; fix conflicts and then commit the result.\n# bridge-lab, spring 2027\n",
+  "err": null
+ },
+ "0d9b968b368ffc04": {
+  "out": "AGENTS.md\nREADME.md\ndata\nfigs\nlabs\nopencode.json\npyproject.toml\nsrc\ntests\nuv.lock\n",
+  "err": null
+ },
+ "2a5813ba245382f1": {
+  "out": "17           372.8    142.1\n7\n",
+  "err": null
+ },
+ "327418dce0fbf887": {
+  "out": "the file is gone from the folder\nb3fa6c3 Remove settings\nd36bba7 Add settings\nAPI_KEY=not-a-real-key-123\n",
+  "err": null
+ },
+ "45118642b1cc1dae": {
+  "out": ".venv/\n__pycache__/\n.pytest_cache/\n.hypothesis/\n.ipynb_checkpoints/\ndata/clean/\n!! data/clean/\n!! src/__pycache__/\n",
+  "err": null
+ },
+ "6686081e50770dc2": {
+  "out": "['rain', 'wind', 'sun', 'snow']\n['sun', 'wind', 'rain', 'snow']\n['rain', 'sun', 'snow', 'wind']\n",
+  "err": null
+ },
+ "da74df0a6edf10eb": {
+  "out": "3f75577b04d1719d\n    \"weather_daily.csv\": \"3f75577b04d1719dc15\n2 passed\n",
+  "err": null
+ },
+ "4ca79a9ffc032746": {
+  "out": "3f75577b04d1719d\n8898fdb00a55f45b\n",
+  "err": null
+ },
+ "f1e669019cb95788": {
+  "out": "1097.0\ntimestamp    2019-06-11 17:00:00\ntotal                     1097.0\nnb                         850.0\nsb                         247.0\nName: 58625, dtype: object\n",
+  "err": null
+ },
+ "7d0d0d2c15c2e527": {
+  "out": "weekday 08:00, correct : 539.3\nweekday 08:00, changed : 461.8\n",
+  "err": null
+ },
+ "bd31011c40239eeb": {
+  "out": "unseeded runs agree: False\nseeded runs agree:   True 0.0092\n",
+  "err": null
+ },
+ "1da241611a3a43a9": {
+  "out": "true mean: 0\nlargest sample mean over 1000 seeds: 0.665 at seed 620\n",
+  "err": null
+ },
+ "62999968bc2b0d13": {
+  "out": "False\n0.0\n1.0\n",
+  "err": null
+ },
+ "4d4309e9bc989aed": {
+  "out": "['Fri', 'Tue', 'Wed']\n['Fri', 'Tue', 'Wed']\n",
+  "err": null
+ },
+ "1711b187fa136b54": {
+  "out": "days: 365  ratio: 6.93\nleaving out any 7 days: 6.82 to 7.1\n",
+  "err": null
+ },
+ "0e23b408a2cb672a": {
+  "out": "year\n2013    6.6\n2014    6.6\n2015    6.9\n2016    8.1\n2017    7.3\n2018    7.9\n2019    7.3\n2020    3.3\n2021    2.9\n2022    4.1\n2023    5.2\n2024    5.3\n2025    6.9\n",
+  "err": null
+ },
+ "8f82e16d231bd90b": {
+  "out": "(a) mean 2025: 2821\n(b) wet / dry median: 0.46\n(c) days with total 0, 2013 to 2025: 0\n",
+  "err": null
+ },
+ "fbd10e51e402b0a8": {
+  "out": "longest run of zero hours, 2013 to 2025: 12\n",
+  "err": null
+ }
+}

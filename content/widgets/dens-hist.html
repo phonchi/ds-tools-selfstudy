@@ -1,0 +1,25 @@
+<div id="dens-hist-controls" class="controls"></div><div id="dens-hist-plot"></div><div id="dens-hist-status" class="status"></div>
+<script>(()=>{
+const controls=DS.$("dens-hist-controls"), target=DS.$("dens-hist-plot"), status=DS.$("dens-hist-status");
+
+const rng=DS.rng(2027), x=Array.from({length:100},(_,i)=>rng.n(i<50?8:17,.8));
+let h=2, origin=0;
+const phi=(v,m)=>Math.exp(-((v-m)**2)/1.28)/Math.sqrt(2*Math.PI*.64);
+function draw(){
+ const p=DS.plot(target,{x:[-2,28],y:[0,.6],xlabel:"Simulated hour",ylabel:"Density"});
+ let total=0, peak=0, peakBin=0;
+ for(let a=origin-4*h;a<28;a+=h){
+ const n=x.filter(v=>v>=a&&v<a+h).length;
+ if(a>=-2&&a+h<=28)p.bar(a,a+h,n/(x.length*h),{opacity:.55});
+ total+=n; if(n/(x.length*h)>peak){peak=n/(x.length*h);peakBin=a;}
+ }
+ p.line(DS.range(0,24,200).map(v=>[v,(phi(v,8)+phi(v,17))/2]),{color:DS.C.red,dash:"5 4"});
+ // The peak bin is identified numerically because colour alone cannot show which interval has the highest density.
+ p.text(0,.56,"Peak bin begins at "+DS.fmt(peakBin)+", height "+DS.fmt(peak,3));
+ status.textContent="Bar height = count / (sample size × width). Dashed curve: generating density. Counted observations: "+total;
+}
+DS.slider(controls,{label:"Bin width",min:.5,max:5,step:.5,value:h,on:v=>{h=v;draw()}});
+DS.slider(controls,{label:"Origin",min:0,max:2,step:.25,value:origin,on:v=>{origin=v;draw()}});
+draw();
+
+})()</script>

@@ -1,0 +1,15 @@
+[project]
+name = "bridge-lab"
+version = "0.1.0"
+description = "Student project for Claim, Check, Ship (NSYSU MATH457/608, Spring 2027)"
+requires-python = ">=3.11,<3.14"
+dependencies = ["numpy", "pandas", "matplotlib", "scipy", "scikit-learn", "duckdb", "pandera[pandas]", "pyarrow", "pytest", "hypothesis", "z3-solver", "ruptures", "jupyterlab"]
+
+[dependency-groups]
+toolbox = ["optuna", "fastapi", "uvicorn", "httpx", "shap"]
+
+[tool.uv]
+package = false
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

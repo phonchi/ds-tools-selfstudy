@@ -1,0 +1,33 @@
+<div id="np-broadcast-slider"></div><div id="np-broadcast-picture"></div><div id="np-broadcast-controls"></div>
+<script>(() => {
+ const a=[[12,8],[24,16],[18,9]];
+ const frames=[{say:'Start with hourly channel counts. Shape (3, 2).'},
+ {say:'Align channel means with the trailing dimension. The vector is reused in each row.'},
+ {say:'Subtract each channel mean from every row. Both resulting columns have mean zero.'}];
+ let current=0;
+ function draw(f,i){
+  current=i;
+  const m=[0,1].map(j=>DS.mean(a.map(r=>r[j])));
+  const s=DS.svg('np-broadcast-picture',640,280,'Broadcasting channel means across rows');
+  const label=(x,y,t)=>DS.el(s,'text',{x,y,'text-anchor':'middle','font-size':17,fill:DS.C.ink},t);
+  function cells(values,x,y,fill){
+   values.forEach((v,j)=>{
+    DS.el(s,'rect',{x:x+j*80,y,width:70,height:45,rx:5,fill,stroke:DS.C.line});
+    label(x+j*80+35,y+28,DS.fmt(v,2));
+   });
+  }
+  label(100,24,'Original');label(310,24,'Means');label(535,24,'Residual');
+  a.forEach((r,j)=>{
+   const y=48+j*65;
+   cells(r,20,y,'#e0e6f2');
+   if(i>=1){label(200,y+28,'−');cells(m,235,y,'#f8e8bf');
+    if(j>0)DS.el(s,'line',{x1:410,x2:410,y1:y-20,y2:y+20,stroke:DS.C.muted,'stroke-dasharray':'4 4'});}
+   if(i===2){label(435,y+28,'=');cells(r.map((v,k)=>v-m[k]),455,y,'#dfeee0');}
+  });
+  label(100,265,'(3, 2)');
+  if(i>=1)label(310,265,'(2,) reused');
+  if(i===2)label(535,265,'(3, 2)');
+ }
+ DS.slider('np-broadcast-slider',{label:'First nb count',min:0,max:40,value:12,on:v=>{a[0][0]=v;draw(frames[current],current)}});
+ DS.stepper('np-broadcast-controls',{frames,draw});
+})()</script>

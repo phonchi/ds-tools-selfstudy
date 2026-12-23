@@ -1,0 +1,16 @@
+<div id="py-alias-controls" class="controls"></div><div id="py-alias-view"></div><div id="py-alias-steps"></div>
+<script>(()=>{let copy=false,value=30,player;
+function frames(){return [{bound:false,changed:false,say:'Create a list [10, 20] and bind a to it.'},{bound:true,changed:false,say:copy?'b = a.copy() allocates a second list.':'b = a binds another name to the same object.'},{bound:true,changed:true,say:'b.append('+value+') changes '+(copy?'only the second list.':'the shared list, visible through both names.')}]}
+function draw(f){const s=DS.svg('py-alias-view',640,264,'Names point to list objects');
+const box=(x,y,w,h,fill)=>DS.el(s,'rect',{x,y,width:w,height:h,rx:8,fill,stroke:DS.C.line,'stroke-width':2});
+const text=(x,y,t)=>DS.el(s,'text',{x,y,'text-anchor':'middle','font-size':19,fill:DS.C.ink},t);
+function arrow(x,y,tx,ty){DS.el(s,'line',{x1:x,y1:y,x2:tx,y2:ty,stroke:DS.C.blue,'stroke-width':3});const angle=Math.atan2(ty-y,tx-x);DS.el(s,'path',{d:'M'+tx+' '+ty+' L'+(tx-12*Math.cos(angle-.45))+' '+(ty-12*Math.sin(angle-.45))+' L'+(tx-12*Math.cos(angle+.45))+' '+(ty-12*Math.sin(angle+.45))+' Z',fill:DS.C.blue})}
+function object(y,letter,items){box(290,y,320,94,'#dfeee0');text(450,y+24,'Object '+letter);items.forEach((v,i)=>{box(310+i*92,y+35,80,45,DS.C.paper);text(350+i*92,y+63,v)})}
+box(24,40,100,48,DS.C.paper);text(74,70,'a');arrow(124,64,290,64);
+object(17,'A',f.changed&&!copy?[10,20,value]:[10,20]);
+if(f.bound){box(24,164,100,48,DS.C.paper);text(74,194,'b');arrow(124,188,290,copy?188:80);if(copy)object(141,'B',f.changed?[10,20,value]:[10,20])}
+text(320,253,f.changed?(copy?'a stays [10, 20]':'a now contains '+value):'Follow the arrows to the list') }
+const buttons=[DS.button('py-alias-controls','b = a',()=>choose(false)),DS.button('py-alias-controls','b = a.copy()',()=>choose(true))];
+function choose(v){copy=v;buttons.forEach((b,i)=>b.classList.toggle('on',i===Number(copy)));player.set(frames())}
+DS.slider('py-alias-controls',{label:'Value to append',min:30,max:90,step:10,value,on:v=>{value=v;player.set(frames())}});
+buttons[0].classList.add('on');player=DS.stepper('py-alias-steps',{frames:frames(),draw})})()</script>

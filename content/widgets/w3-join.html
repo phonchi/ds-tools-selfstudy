@@ -1,0 +1,29 @@
+<div id="w3-join-input" class="controls"></div><div class="viz-grid viz-two"><div id="w3-join-left"></div><div id="w3-join-right"></div></div><div id="w3-join-chart"></div><div id="w3-join-result"></div><div id="w3-join-controls"></div>
+<script>(()=>{let duplicate=true;
+const left=['08 A','09 A','08 B'];
+DS.table('w3-join-left',['Hour','Date'],[['08','A'],['09','A'],['08','B']]);
+function data(){
+ const right=duplicate?['A precip. 3','A precip. 3','No match']:['A precip. 3','No match'];
+ const links=duplicate?[[0,0],[0,1],[1,0],[1,1],[2,2]]:[[0,0],[1,0],[2,1]];
+ const pairs=links.map(([l,r])=>[left[l],right[r]==='No match'?null:3]);
+ return {right,links,pairs};
+}
+function frames(){
+ const {pairs}=data();
+ return [{n:0,say:'Simulated input: inspect the weather key.'},...pairs.map((p,i)=>({n:i+1,say:p[1]===null?'A left join retains unmatched date B.':'Emit matching pair '+(i+1)+'. Each right row creates a pair.'}))];
+}
+function draw(f){
+ const {right,links,pairs}=data();
+ DS.table('w3-join-right',['Date','Precip.'],right.filter(r=>r!=='No match').map(()=>['A',3]));
+ const svg=DS.svg('w3-join-chart',640,200,'Matching pairs between left and right rows');
+ links.slice(0,f.n).forEach(([l,r])=>DS.el(svg,'line',{x1:150,y1:45+l*55,x2:490,y2:45+r*55,stroke:right[r]==='No match'?DS.C.muted:DS.C.blue,'stroke-width':3,'stroke-dasharray':right[r]==='No match'?'5 4':'none'}));
+ [left,right].forEach((labels,side)=>labels.forEach((label,i)=>{
+ const x=side?490:10,y=25+i*55;
+ DS.el(svg,'rect',{x,y,width:140,height:40,rx:5,fill:DS.C.paper,stroke:DS.C.line});
+ DS.el(svg,'text',{x:x+70,y:y+25,'text-anchor':'middle','font-size':19,fill:DS.C.ink},label);
+ }));
+ DS.table('w3-join-result',['Hour and date','Precip.'],pairs.slice(0,f.n));
+}
+const player=DS.stepper('w3-join-controls',{frames:frames(),draw});
+DS.button('w3-join-input','Remove duplicate',b=>{duplicate=!duplicate;b.textContent=duplicate?'Remove duplicate':'Add duplicate';player.set(frames());player.go(data().pairs.length)});
+})()</script>

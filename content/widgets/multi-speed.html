@@ -1,0 +1,33 @@
+<div id="multi-speed-controls" class="controls"></div>
+<div id="multi-speed-plot"></div>
+<div id="multi-speed-status" class="status" aria-live="polite"></div>
+<script>(() => {
+let review=20, workers=2;
+const work=40;
+function draw(){
+ const p=DS.plot('multi-speed-plot',{x:[0,90],y:[0,3],yticks:[],xlabel:'Minutes',h:270});
+ function timeline(y,n){
+   const parallel=work/n;
+   const height=32, top=p.Y(y)-height/2;
+   // The work segment is compressed by the ideal worker count.
+   DS.el(p.layer,'rect',{x:p.X(0),y:top,width:p.X(parallel)-p.X(0),height,fill:DS.C.blue});
+   DS.el(p.layer,'rect',{x:p.X(parallel),y:top,width:p.X(parallel+review)-p.X(parallel),height,fill:DS.C.green});
+   p.text(0,y+.36,n+' worker'+(n===1?'':'s')+': '+DS.fmt(parallel+review)+' min',{size:14});
+   p.text(parallel,y-.45,'Review starts at '+DS.fmt(parallel),{size:13});
+ }
+ timeline(2.1,1);
+ timeline(.95,workers);
+ const saved=work-work/workers;
+ if(saved>0){
+   const start=work/workers+review, end=work+review;
+   DS.el(p.layer,'line',{x1:p.X(start),x2:p.X(end),y1:p.Y(.35),y2:p.Y(.35),stroke:DS.C.red,'stroke-width':2});
+   for(const edge of [start,end]) DS.el(p.layer,'line',{x1:p.X(edge),x2:p.X(edge),y1:p.Y(.29),y2:p.Y(.41),stroke:DS.C.red,'stroke-width':2});
+   p.text((start+end)/2,.35,DS.fmt(saved)+' min saved',{anchor:'middle',dy:17,size:13,color:DS.C.red});
+ }
+ const total=review+work/workers;
+ DS.$('multi-speed-status').textContent='Blue: parallel work. Green: serial review. Speedup '+DS.fmt((work+review)/total)+'; ideal limit '+DS.fmt((work+review)/review)+'.';
+}
+DS.slider('multi-speed-controls',{label:'Review time (minutes)',min:5,max:50,step:5,value:review,on:v=>{review=v;draw()}});
+DS.slider('multi-speed-controls',{label:'Number of workers',min:1,max:8,value:workers,on:v=>{workers=v;draw()}});
+draw();
+})()</script>

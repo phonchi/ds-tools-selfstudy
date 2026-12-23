@@ -1,0 +1,23 @@
+<div id="ver-assignment-controls" class="controls"></div>
+<div id="ver-assignment-plot"></div>
+<div id="ver-assignment-status" class="status" aria-live="polite"></div>
+<script>(() => {
+let old=3, incoming=-5;
+function draw(){
+ const p=DS.plot('ver-assignment-plot',{x:[-20,20],y:[0,3],yticks:[],xlabel:'Total',h:260});
+ const next=old+incoming;
+ p.vline(0,{color:DS.C.muted,dash:'4 4'});
+ const threshold=-incoming;
+ DS.el(p.layer,'rect',{x:p.X(threshold),y:p.Y(2.45),width:p.X(20)-p.X(threshold),height:30,fill:DS.C.green,opacity:.18});
+ p.text(threshold,2.7,'Allowed old totals',{anchor:threshold>4?'end':'start',size:14});
+ p.line([[old,2],[next,1]],{color:DS.C.blue,width:3});
+ p.dots([[old,2]],{color:DS.C.blue,r:7});
+ p.dots([[next,1]],{color:next>=0?DS.C.green:DS.C.red,r:7});
+ p.text(old,2,'Before: '+old,{dy:-12,anchor:'middle',size:14});
+ p.text(next,1,'After: '+next,{dy:22,anchor:'middle',size:14});
+ DS.$('ver-assignment-status').textContent='Adding '+incoming+' requires old total >= '+threshold+'. This state '+(next>=0?'satisfies':'violates')+' the postcondition.';
+}
+DS.slider('ver-assignment-controls',{label:'Old total',min:-10,max:10,value:old,on:v=>{old=v;draw()}});
+DS.slider('ver-assignment-controls',{label:'Incoming count',min:-10,max:10,value:incoming,on:v=>{incoming=v;draw()}});
+draw();
+})()</script>

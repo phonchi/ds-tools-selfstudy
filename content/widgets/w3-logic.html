@@ -1,0 +1,31 @@
+<div id="w3-logic-controls" class="controls"></div><div id="w3-logic-chart"></div><div id="w3-logic-table"></div>
+<script>(()=>{const vals=['TRUE','FALSE','UNKNOWN'];
+let operand='UNKNOWN', mode='AND';
+function draw(b){
+ operand=b;
+ const and=(a,b)=>a==='FALSE'||b==='FALSE'?'FALSE':a==='UNKNOWN'||b==='UNKNOWN'?'UNKNOWN':'TRUE';
+ const or=(a,b)=>a==='TRUE'||b==='TRUE'?'TRUE':a==='UNKNOWN'||b==='UNKNOWN'?'UNKNOWN':'FALSE';
+ const svg=DS.svg('w3-logic-chart',640,250,'Paths from three possible input values through '+mode+' to WHERE');
+ const positions={TRUE:45,FALSE:125,UNKNOWN:205};
+ // Draw the predicate paths first, so that the labelled boxes cover the line ends.
+ vals.forEach(a=>{
+   const value=mode==='AND'?and(a,b):or(a,b),y=positions[a],end=positions[value];
+   DS.el(svg,'path',{d:'M 145 '+y+' C 240 '+y+', 230 '+end+', 330 '+end,fill:'none',stroke:value==='TRUE'?DS.C.green:DS.C.muted,'stroke-width':3,'stroke-dasharray':value==='UNKNOWN'?'6 4':'none'});
+ });
+ vals.forEach(value=>{
+   const y=positions[value],end=value==='TRUE'?75:175;
+   DS.el(svg,'path',{d:'M 445 '+y+' C 490 '+y+', 480 '+end+', 525 '+end,fill:'none',stroke:value==='TRUE'?DS.C.green:DS.C.muted,'stroke-width':3});
+ });
+ function box(x,y,width,label,fill){
+   DS.el(svg,'rect',{x,y:y-22,width,height:44,rx:5,fill,stroke:DS.C.line});
+   DS.el(svg,'text',{x:x+width/2,y:y+6,'text-anchor':'middle','font-size':16,fill:DS.C.ink},label);
+ }
+ vals.forEach(a=>{
+   box(5,positions[a],140,a,DS.C.paper);
+   box(330,positions[a],115,a,DS.C.paper);
+ });
+ box(525,75,110,'KEEP','#dfeee0');box(525,175,110,'DROP','#f5dbd2');
+ DS.el(svg,'text',{x:235,y:22,'text-anchor':'middle','font-size':17,fill:DS.C.ink},mode+' '+b);
+ DS.table('w3-logic-table',['A','B','AND','OR','Keep AND?','Keep OR?'],vals.map(a=>[a,b,and(a,b),or(a,b),and(a,b)==='TRUE'?'keep':'drop',or(a,b)==='TRUE'?'keep':'drop']));
+}
+vals.forEach(v=>DS.button('w3-logic-controls',v,()=>draw(v)));DS.button('w3-logic-controls','Switch to OR',b=>{mode=mode==='AND'?'OR':'AND';b.textContent=mode==='AND'?'Switch to OR':'Switch to AND';draw(operand)});draw('UNKNOWN')})()</script>

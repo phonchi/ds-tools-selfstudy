@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading and asking in statistical English | Claim, Check, Ship</title><meta name="description" content="Read notation aloud, follow a lecture, and ask a question that gets a useful answer.">
+<meta property="og:title" content="Reading and asking in statistical English"><meta property="og:description" content="Read notation aloud, follow a lecture, and ask a question that gets a useful answer."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a3c78'/%3E%3Cpath d='M8 17l5 5L24 10' stroke='%23e2b55a' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script>MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','template']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Serif:wght@600;700;900&display=swap" rel="stylesheet">
+<style>/* Colours of opencode-math-workshop: warm paper, cream cards, indigo titles, a little terracotta. Each page adds a pale wash of its own two tints. */
+:root{--ink:#1b1b2b;--ink-2:#4a4a5e;--paper:#f6f2e9;--card:#fffdf8;--sand:#f1ebdd;--red:#ab4733;--blue:#2a3c78;--green:#1a6247;--amber:#8a5d0b;--gold:#e2b55a;--purple:#6b4a86;--muted:#6b675f;--line:#ded6c6;--code:#23232e;--code-fg:#d8d5cc;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--serif:'Noto Serif',Georgia,serif;--sans:'Noto Sans',system-ui,sans-serif;--measure:84ch}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{font:17px/1.75 var(--sans);background:var(--paper);color:var(--ink);text-wrap:pretty}
+a{color:var(--blue);text-underline-offset:.2em}a:hover{color:var(--red)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #7b8fc9;outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:300;background:#fff;padding:.5rem 1rem}
+.topbar{position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:.55rem 1.4rem;background:rgba(246,242,233,.92);backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid var(--line)}
+.brand{font:700 1rem var(--serif);color:var(--ink);text-decoration:none}.brand:hover{color:var(--red)}
+.menu summary{list-style:none;cursor:pointer;font:600 .82rem var(--mono);padding:.35rem .8rem;border:1px solid var(--line);background:var(--card);border-radius:20px}.menu summary:hover{border-color:var(--blue);color:var(--blue)}.menu summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;right:1rem;top:3.2rem;width:min(1060px,calc(100vw - 2rem));max-height:78vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(27,27,43,.13);padding:1.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem}
+.menu-panel p{font:700 .85rem var(--serif);color:var(--green);margin-bottom:.4rem}.menu-panel a{display:block;font-size:.88rem;line-height:1.4;padding:.28rem 0;text-decoration:none}.menu-panel a[aria-current]{font-weight:700;color:var(--red)}
+.progress{position:sticky;top:0;z-index:201;height:3px;margin-top:-3px}.progress i{display:block;height:3px;width:0;background:var(--red);opacity:.75}
+.hero{position:relative;overflow:hidden;max-width:1240px;margin:1.6rem auto 0;border:1px solid var(--line);border-radius:16px;padding:4.5rem 1.5rem;text-align:center;background:var(--card);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 5%,var(--card)),color-mix(in srgb,var(--hero-b) 4%,var(--card)))}
+.hero.home{padding:6.5rem 1.5rem 5.5rem}
+.hero-content{position:relative;max-width:900px;margin:auto}
+.kicker{font:600 .92rem var(--mono);color:var(--ink-2);margin-bottom:.9rem}
+.hero h1{font:900 clamp(2.1rem,5.2vw,3.7rem)/1.15 var(--serif);text-wrap:balance;margin-bottom:1.1rem}
+.subtitle{font-size:clamp(1rem,2vw,1.2rem);color:var(--ink-2);max-width:62ch;margin:0 auto 1.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}.facts span{font:600 .82rem var(--mono);padding:.35rem .9rem;border-radius:8px;background:rgba(255,253,248,.75);border:1px solid var(--line);color:var(--ink-2)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero.has-art{display:grid;grid-template-columns:minmax(0,560px) minmax(0,500px);justify-content:center;align-items:center;gap:3rem;padding:3.6rem 2rem;text-align:left}.hero.has-art h1{font-size:clamp(2rem,3.9vw,3.2rem)}.hero.has-art .subtitle{margin-left:0}.hero.has-art .facts{justify-content:flex-start}
+.hero-art{position:relative;display:block;width:100%;height:auto;font-family:var(--sans)}.hero-art .mono{font-family:var(--mono)}
+.hk{animation:hk .5s ease-out both}@keyframes hk{from{opacity:0}to{opacity:1}}.hero-art a{text-decoration:none}.hero-art a .ring{opacity:0;transition:opacity .15s}.hero-art a:hover .ring,.hero-art a:focus-visible .ring{opacity:1}.hero-art a:focus-visible{outline:none}
+@media(max-width:1290px){.hero{margin:1.2rem 1.2rem 0}}@media(max-width:1020px){.hero.has-art{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:1.6rem;padding:2.8rem 1.1rem 2.2rem}.hero.has-art .subtitle{margin:0 auto 1.4rem}.hero.has-art .facts{justify-content:center}.hero-art{max-width:480px}}
+.container{max-width:920px;margin:auto;padding:2.6rem 1.5rem 4rem}
+.container p,.container li{max-width:var(--measure)}
+section{position:relative;padding:2.4rem 0;border-top:1px solid var(--line)}section::before{content:"";position:absolute;top:-1px;left:0;width:56px;height:2px;background:var(--red)}.toc+section,main>section:first-child{border-top-color:transparent;margin-top:1.4rem}main>p+section{margin-top:2.2rem}
+.section-number{font:600 .82rem var(--mono);color:var(--green);margin-bottom:.35rem}
+h2{font:700 clamp(1.45rem,3vw,1.95rem)/1.3 var(--serif);margin-bottom:1.1rem;text-wrap:balance}
+h3{font:700 1.24rem/1.4 var(--serif);color:var(--blue);margin:2rem 0 .7rem}h4{font:700 1.05rem/1.45 var(--serif);margin:1.2rem 0 .5rem}
+p{margin-bottom:1rem}ul,ol{margin:0 0 1.1rem 1.4rem}li{margin-bottom:.35rem}li>p{margin-bottom:.4rem}
+blockquote{margin:1.2rem 0;padding:.2rem 1.4rem;font:600 1.12rem/1.6 var(--serif);color:var(--blue)}
+code{font:.9em var(--mono);background:rgba(222,214,198,.42);color:var(--blue);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{font:.84rem/1.65 var(--mono);overflow-x:auto;tab-size:4}pre code{all:unset;font:inherit}
+.math{overflow-x:auto;overflow-y:hidden;margin:.6rem 0 1.1rem}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.study-guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.8rem;margin-bottom:1.4rem}.study-guide>:last-child{margin-bottom:0}.study-guide h3:first-child{margin-top:0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.8rem}.toc-title{font:700 1.02rem var(--serif);color:var(--green);margin-bottom:.6rem}
+.toc ol{list-style:none;counter-reset:t;margin:0;columns:2;column-gap:2.4rem}.toc li{counter-increment:t;break-inside:avoid;font-size:.95rem;line-height:1.45;padding:.22rem 0 .22rem 2.1rem;position:relative;margin:0}.toc li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;font:600 .78rem/1.8 var(--mono);color:var(--muted)}
+.toc a{text-decoration:none}.toc em{font:600 .72rem var(--mono);margin-left:.5rem;color:var(--muted);white-space:nowrap}.toc em.tg-mon{color:var(--red)}.toc em.tg-wed{color:var(--green)}
+.rail{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:90;max-height:84vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:0 6px 22px rgba(0,0,0,.09)}
+.rail a{display:flex;align-items:center;font-size:.8rem;line-height:1.3;padding:4px 8px;border-radius:7px;text-decoration:none;color:var(--ink)}.rail b{font:600 .7rem var(--mono)}.rail span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s}.rail:hover span,.rail:focus-within span{max-width:270px;padding-left:.6rem}.rail a.on{background:rgba(171,71,51,.11);color:var(--red);font-weight:700}
+@media(max-width:1240px){.rail{display:none}}
+.code{margin:1.1rem 0;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.code figcaption{display:flex;justify-content:space-between;align-items:center;background:#2c2c39;color:#cfcabd;font:600 .78rem var(--mono);padding:.4rem .5rem .4rem 1rem}
+.copy{border:1px solid #55556b;background:none;color:#ebe8e0;font:600 .74rem var(--mono);border-radius:6px;padding:.25rem .7rem}.copy:hover{background:#3b3b52}
+.code>pre{background:var(--code);color:var(--code-fg);padding:.95rem 1.1rem}.l-prompt{white-space:pre-wrap!important;overflow-wrap:anywhere}
+.kw{color:#e0a3b4}.fn{color:#8fc7e0}.num{color:#bdb2e2}.str{color:#e3c273}.com{color:#a09dad;font-style:italic}.ins{color:#8ec392}.del{color:#e59a8a}
+.out{position:relative;padding:.75rem 1.1rem .85rem}.out pre{color:var(--ink)}.out-tag{display:block;font:700 .74rem var(--mono);color:var(--green);margin-bottom:.25rem}.out.err .out-tag{color:var(--red)}
+.term-out{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0}
+.figsvg{padding:.6rem 1rem;text-align:center}.figsvg svg{max-width:100%;height:auto}
+.x-scroll{overflow-x:auto;margin:1rem 0 1.3rem}
+.cmp-table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.5;background:var(--card);border-radius:10px;overflow:hidden}.cmp-table th{background:var(--sand);color:var(--ink);border-bottom:1px solid var(--line);text-align:left;padding:.6rem .85rem}.cmp-table td{padding:.6rem .85rem;border-bottom:1px solid var(--line);vertical-align:top}.cmp-table td:first-child{font-weight:600}
+.info-box{position:relative;margin:1.7rem 0 1.4rem;padding:1.3rem 1.4rem .6rem;border:1px solid var(--c,var(--blue));background:var(--b,#f0f1f6);border-radius:12px}.info-label{position:absolute;top:-.8rem;left:1rem;background:var(--c,var(--blue));color:#fff;font:700 .78rem/1.5rem var(--mono);padding:0 .75rem;border-radius:6px}
+.info-box.warm{--c:var(--amber);--b:#fbf4e3}.info-box.green{--c:var(--green);--b:#eff5ee}.info-box.purple{--c:var(--purple);--b:#f5f0f5}.info-box.thm{--c:#4a4568;--b:var(--card)}.info-box.proof{--c:var(--muted)}
+.box-title{font-weight:700}
+.reveal{margin:1.2rem 0;border:1.5px dashed var(--red);border-radius:12px;background:var(--card)}.reveal.qa,.reveal.deep{border:1px solid var(--line)}
+.reveal>summary{cursor:pointer;padding:.9rem 1.2rem;font-weight:600;line-height:1.55;max-width:90ch;list-style-position:outside;margin-left:1.2rem}.rv-tag{font:700 .78rem var(--mono);color:var(--red);margin-right:.7rem}.qa .rv-tag,.deep .rv-tag{color:var(--blue)}.rv-hint{display:block;font:400 .78rem var(--mono);color:var(--muted)}.reveal[open] .rv-hint{display:none}.rv-body{padding:.2rem 1.4rem .6rem;border-top:1px solid var(--line);padding-top:1rem}
+.exercise{margin:1.4rem 0;padding:1.2rem 1.4rem .7rem;background:var(--card);border:1px solid var(--line);border-radius:12px}.ex-label{font:700 .8rem var(--mono);color:var(--amber)}.exercise h4{margin-top:.2rem}.sol summary{cursor:pointer;font:600 .86rem var(--mono);color:var(--green);margin-bottom:.8rem}
+.steps ol{list-style:none;counter-reset:s;margin-left:0}.steps ol>li{counter-increment:s;position:relative;padding-left:3rem;margin-bottom:1.1rem;max-width:none}.steps ol>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--green);color:#fff;font:700 .92rem/2rem var(--mono);text-align:center}.steps ol ul{list-style:disc}
+.ct-bar{display:flex;gap:.3rem;flex-wrap:wrap}.ct-btn{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--card);font:600 .8rem var(--mono);padding:.45rem 1rem;color:var(--muted)}.ct-btn.active{background:#2c2c39;color:#fff}.ct-panel{display:none}.ct-panel.active{display:block}.ct-panel>.code:first-child{margin-top:0;border-top-left-radius:0}.code-tabs{margin:1.2rem 0}
+.quiz-box{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1.5px solid var(--blue);border-radius:12px}.quiz-label{font:700 .82rem var(--mono);color:var(--red);margin-bottom:.5rem}.quiz-q{font-weight:500}.quiz-options{display:flex;flex-direction:column;gap:.5rem}
+.quiz-opt{display:flex;gap:.7rem;text-align:left;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);line-height:1.5;font-size:.96rem}.quiz-opt:hover{border-color:var(--blue)}.opt-letter{font:700 .9rem/1.6 var(--mono);color:var(--blue)}.quiz-opt.correct{background:#e6f0e6;border-color:var(--green)}.quiz-opt.wrong{background:#f8e6df;border-color:var(--red)}
+.quiz-feedback{display:none;margin-top:.8rem;padding:.75rem 1rem;border-radius:9px;font-size:.95rem;line-height:1.6}.quiz-feedback.ok{display:block;background:#e6f0e6;color:#154f3a}.quiz-feedback.no{display:block;background:#f8e6df;color:#7a2015}
+.viz-panel{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px rgba(60,45,10,.06)}.viz-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;margin-bottom:.7rem}.viz-head h4{margin:0}.viz-tag{font:700 .78rem var(--mono);color:var(--green)}.viz-cap{font-size:.92rem;color:var(--ink-2);margin-top:.8rem}.viz-cap p:last-child{margin:0}
+.viz-panel svg{display:block;width:100%;height:auto;max-width:100%}.viz-panel svg text{font-family:var(--sans)}.viz-panel svg .mono{font-family:var(--mono)}
+.viz-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.2rem;align-items:start}.viz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.9rem}
+.btn{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .84rem var(--mono);padding:.48rem 1rem;border-radius:8px}.btn:hover{background:#eceef5}.btn.main{background:var(--green);border-color:var(--green);color:#fff}.btn.main:hover{background:#154f3a}.btn.on{background:var(--blue);color:#fff}.btn:disabled{opacity:.42;cursor:not-allowed}
+.status{margin-top:.8rem;min-height:3.1rem;padding:.7rem 1rem;border-radius:9px;background:var(--sand);color:var(--ink);font-size:.93rem;line-height:1.55}.status b{color:var(--blue)}.status code{background:rgba(255,253,248,.8)}
+.slider{display:grid;grid-template-columns:minmax(7rem,auto) 1fr minmax(3.5rem,auto);gap:.8rem;align-items:center;font-size:.92rem;margin:.55rem 0}.slider input{width:100%;accent-color:var(--green);height:1.6rem}.slider output{font:700 .9rem var(--mono);color:var(--red);text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:.7rem 0}.tile{background:var(--paper);border-radius:9px;padding:.55rem .8rem;font-size:.82rem;color:var(--muted);line-height:1.4}.tile b{display:block;font:700 1.35rem/1.4 var(--mono);color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.86rem;margin:.5rem 0}.legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.4rem;vertical-align:-.1rem}
+.mini{border-collapse:collapse;font:.8rem/1.5 var(--mono);width:100%}.mini th{background:#e9ebf2;color:var(--blue);text-align:left;padding:.3rem .55rem}.mini td{padding:.28rem .55rem;border-bottom:1px solid var(--line);transition:background .25s}.mini .hi td,.mini td.hi{background:#f8e8bf}.mini .good td,.mini td.good{background:#dfeee0}.mini .bad td,.mini td.bad{background:#f5dbd2}.mini .dim td,.mini td.dim{opacity:.35}
+.fc-controls{display:flex;gap:.6rem;margin:.4rem 0 1.1rem}.fc-controls button{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .82rem var(--mono);border-radius:8px;padding:.4rem 1rem}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem}.fc-card{border:0;background:none;perspective:900px;height:190px}.fc-inner{display:block;position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.fc-card[aria-pressed=true] .fc-inner{transform:rotateY(180deg)}.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;border-radius:12px;backface-visibility:hidden;overflow:auto}.fc-front{background:#e6e9f3;border:1px solid #c9cfe3;color:var(--blue);font:700 1.05rem/1.4 var(--serif)}.fc-front code{background:rgba(255,253,248,.7)}.fc-back{display:block;background:var(--card);border:1.5px solid var(--green);transform:rotateY(180deg);font-size:.88rem;line-height:1.5;text-align:left}.fc-hint{font:400 .74rem var(--mono);color:#59648f;margin-top:.7rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}.pager a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;text-decoration:none;font-weight:700}.pager a:hover{border-color:var(--blue)}.pager small{display:block;font:600 .8rem var(--mono);color:var(--muted)}.pager .nx{grid-column:2;text-align:right}
+footer{background:var(--sand);border-top:1px solid var(--line);color:var(--ink-2);font-size:.88rem;text-align:center;padding:2rem 1.5rem}footer a{color:var(--blue)}
+.weekmap{display:grid;margin:1.4rem 0}.weekmap .wk{display:grid;grid-template-columns:118px 1fr auto;gap:1.4rem;align-items:center;padding:1.05rem 0;border-top:1px solid var(--line)}.weekmap .wk:last-child{border-bottom:1px solid var(--line)}
+.wk-t{position:relative;display:block;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 6%,var(--card)));padding:7px 7px 5px;transition:transform .2s}.wk:hover .wk-t{transform:scale(1.04)}.wk-t .hero-art{display:block;width:100%}.wk small{display:block;font:600 .78rem var(--mono);color:var(--green)}
+.wk h4{margin:0 0 .15rem;font-size:1.22rem;line-height:1.35}.wk p{margin:0;font-size:.94rem;line-height:1.55;color:var(--ink-2)}.wk-l{display:flex;flex-direction:column;gap:.35rem}.wk-l a{font:600 .82rem var(--mono);white-space:nowrap;border:1.5px solid var(--blue);border-radius:8px;padding:.32rem .8rem;text-align:center;text-decoration:none}.wk-l a.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}.exhibits p{grid-column:1/-1;margin:0}.ex-q{font:600 1.32rem/1.45 var(--serif)}.ex-q b{color:var(--green)}.ex-d{color:var(--ink-2);font-size:.97rem}
+.exhibits a{display:grid;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}.exhibits a:hover{border-color:var(--blue);transform:translateY(-2px)}.exhibits small{font:600 .78rem var(--mono);color:var(--green)}.exhibits a>b{font:700 1.62rem/1.35 var(--mono);color:var(--green);letter-spacing:-.03em}.exhibits span{font-size:.9rem;line-height:1.45;color:var(--ink-2)}.exhibits small.bad{margin-top:.8rem;padding-top:.75rem;border-top:1.5px dashed var(--line)}.exhibits .bad{color:var(--red)!important}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.4rem}.loop div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;font-size:.91rem;line-height:1.55}.loop b{display:block;font:700 .86rem var(--mono);color:var(--red);margin-bottom:.4rem}
+.cks{margin:1.4rem 0}.ck{display:grid;grid-template-columns:8.4rem 1fr;gap:1.6rem;position:relative;padding-bottom:1.3rem}.ck-d{font:700 1.12rem/1.4 var(--serif);text-align:right;padding-top:.75rem}.ck-d small{display:block;font:600 .76rem var(--mono);color:var(--green)}.ck::before{content:"";position:absolute;left:9.2rem;top:0;bottom:0;width:2px;background:var(--line)}.ck::after{content:"";position:absolute;left:calc(9.2rem - 6px);top:1.25rem;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.ck-p{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;padding-left:.7rem}.ck-p a{border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 5%,var(--card)));color:var(--ink-2);border-radius:12px;padding:1rem 1.15rem;text-decoration:none;font-size:.9rem;line-height:1.5;transition:transform .2s}.ck-p a:hover{transform:translateY(-2px)}.ck-p b{display:block;font:700 1.06rem/1.4 var(--serif);color:var(--hero-a);margin-bottom:.15rem}
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);column-gap:2.4rem;margin:1.2rem 0}.shelf a{display:grid;grid-template-columns:12px 1fr auto;column-gap:.8rem;padding:.8rem 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);line-height:1.5}.shelf a::before{content:"";width:12px;height:12px;border-radius:3px;margin-top:.45rem;background:color-mix(in srgb,var(--hero-a) 55%,var(--card));grid-row:1/3}.shelf b{font:700 1.02rem/1.55 var(--serif);color:var(--blue)}.shelf a:hover b{color:var(--red)}.shelf small{font:600 .78rem/1.9 var(--mono);color:var(--muted)}.shelf span{grid-column:2/4;grid-row:2;font-size:.89rem;color:var(--ink-2)}
+@media(max-width:760px){body{font-size:16px}.container{padding:1.6rem 1rem 3rem}.toc ol{columns:1}.toc em{display:none}.viz-grid,.viz-two{grid-template-columns:minmax(0,1fr)}.viz-panel,.quiz-box,.exercise,.info-box,.study-guide,.toc{padding-left:1rem;padding-right:1rem}.slider{grid-template-columns:1fr auto}.slider input{grid-column:1/-1;grid-row:2}.weekmap .wk{grid-template-columns:88px 1fr;gap:.8rem 1rem}.wk-l{grid-column:1/-1;flex-direction:row}.wk-l a{flex:1;padding:.6rem}.exhibits,.shelf,.ck-p{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.ck{grid-template-columns:minmax(0,1fr);gap:.6rem;padding-left:1.6rem}.ck-d{text-align:left;padding:0}.ck-p{padding:0}.ck::before{left:6px}.ck::after{left:0;top:1.3rem}.btn{min-height:44px}.hero{margin:.8rem .8rem 0;padding:3.6rem 1.1rem 3rem}}
+@media(prefers-reduced-motion:reduce){.hk{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.hk{animation:none}.hero-art{display:none}.topbar,.rail,.progress,.controls,.fc-controls,.pager{display:none}.hero{color:#000;background:none}}
+
+mjx-container.wide:not([display]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}mjx-container[display]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container{position:relative}mjx-container>mjx-assistive-mml{max-width:100%;left:0}main{overflow-x:clip}
+</style></head><body><script>/* Shared widget library. Everything a widget needs hangs off DS; see AUTHORING.md. */
+const DS=(()=>{
+const C={ink:'#1b1b2b',blue:'#2a3c78',red:'#ab4733',green:'#1a6247',amber:'#b9791a',gold:'#e2b55a',purple:'#75518f',muted:'#6b675f',line:'#ded6c6',paper:'#f6f2e9',card:'#fffdf8'};
+const $=id=>document.getElementById(id);
+/* deterministic random numbers (mulberry32 + Box-Muller) */
+function rng(seed){let a=seed>>>0,spare=null;const u=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const n=(m=0,s=1)=>{if(spare!==null){const v=spare;spare=null;return m+s*v}const r=Math.sqrt(-2*Math.log(1-u())),t=2*Math.PI*u();spare=r*Math.sin(t);return m+s*r*Math.cos(t)};
+ const int=(lo,hi)=>lo+Math.floor(u()*(hi-lo+1));const shuffle=x=>{x=x.slice();for(let i=x.length-1;i>0;i--){const j=int(0,i);[x[i],x[j]]=[x[j],x[i]]}return x};
+ return Object.assign(()=>u(),{u,n,int,shuffle,pick:x=>x[int(0,x.length-1)],exp:(rate=1)=>-Math.log(1-u())/rate,normals:k=>Array.from({length:k},()=>n())})}
+const sum=x=>x.reduce((a,b)=>a+b,0),mean=x=>sum(x)/x.length,sd=x=>{const m=mean(x);return Math.sqrt(sum(x.map(v=>(v-m)**2))/(x.length-1))};
+const quantile=(x,q)=>{x=x.slice().sort((a,b)=>a-b);const h=(x.length-1)*q,i=Math.floor(h);return x[i]+(h-i)*((x[i+1]??x[i])-x[i])};
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0}):'n/a';
+const range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const NS='http://www.w3.org/2000/svg';
+function el(parent,tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function svg(target,w=640,h=300,label=''){const t=typeof target==='string'?$(target):target;t.innerHTML='';const s=el(null,'svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});t.appendChild(s);return s}
+function ticks(a,b,n=5){const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(k=>k*p>=s*.999)*p,r=[];for(let v=Math.ceil(a/m-1e-9)*m;v<=b+m*1e-6;v+=m)r.push(+v.toPrecision(12));return r}
+/* plot(target,{x:[a,b],y:[a,b],xlabel,ylabel,label,w,h,xlog,ylog,xticks,yticks,xfmt,yfmt}) */
+function plot(target,o){const w=o.w||640,h=o.h||300,L=o.left||58,R=16,TP=o.top||16,B=o.xlabel?46:28,s=svg(target,w,h,o.label||o.ylabel||'chart');
+ const mk=(d,log,a,b)=>{const f=log?Math.log10:v=>v,[p,q]=d.map(f);return v=>a+(f(v)-p)/(q-p)*(b-a)};const X=mk(o.x,o.xlog,L,w-R),Y=mk(o.y,o.ylog,h-B,TP);
+ const pw=(a,b)=>{const r=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)r.push(10**e);return r};
+ const g=el(s,'g');(o.yticks||(o.ylog?pw(...o.y):ticks(...o.y,4))).forEach(v=>{el(g,'line',{x1:L,x2:w-R,y1:Y(v),y2:Y(v),stroke:C.line});el(g,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:C.muted},o.yfmt?o.yfmt(v):fmt(v,4))});
+ (o.xticks||(o.xlog?pw(...o.x):ticks(...o.x,6))).forEach(v=>el(g,'text',{x:X(v),y:h-B+18,'text-anchor':'middle','font-size':12,fill:C.muted},o.xfmt?o.xfmt(v):fmt(v,4)));
+ el(g,'line',{x1:L,x2:w-R,y1:h-B,y2:h-B,stroke:C.muted});if(o.xlabel)el(g,'text',{x:(L+w-R)/2,y:h-6,'text-anchor':'middle','font-size':13,fill:C.ink},o.xlabel);if(o.ylabel)el(g,'text',{x:14,y:(TP+h-B)/2,'text-anchor':'middle','font-size':13,fill:C.ink,transform:`rotate(-90 14 ${(TP+h-B)/2})`},o.ylabel);
+ const layer=el(s,'g'),path=p=>p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');
+ return{svg:s,layer,X,Y,w,h,L,B,clear(){layer.innerHTML=''},
+  line:(p,a={})=>p.length?el(layer,'path',{d:path(p),fill:'none',stroke:a.color||C.blue,'stroke-width':a.width||2.2,'stroke-dasharray':a.dash||'none','stroke-linejoin':'round',opacity:a.opacity??1}):null,
+  area:(p,a={})=>el(layer,'path',{d:path(p)+`L${X(p.at(-1)[0])} ${Y(a.base??o.y[0])}L${X(p[0][0])} ${Y(a.base??o.y[0])}Z`,fill:a.color||C.blue,opacity:a.opacity??.2}),
+  dots:(p,a={})=>p.map(q=>el(layer,'circle',{cx:X(q[0]),cy:Y(q[1]),r:a.r||4,fill:a.color||C.blue,opacity:a.opacity??.8,stroke:a.stroke||'none'})),
+  bar:(x0,x1,y,a={})=>el(layer,'rect',{x:Math.min(X(x0),X(x1))+.5,y:Math.min(Y(y),Y(a.base??o.y[0])),width:Math.max(0,Math.abs(X(x1)-X(x0))-1),height:Math.abs(Y(y)-Y(a.base??o.y[0])),fill:a.color||C.blue,opacity:a.opacity??.85}),
+  vline:(x,a={})=>{el(layer,'line',{x1:X(x),x2:X(x),y1:TP,y2:h-B,stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:X(x)+(a.anchor==='end'?-6:6),y:a.ty||TP+12,'text-anchor':a.anchor||'start','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  hline:(y,a={})=>{el(layer,'line',{x1:L,x2:w-R,y1:Y(y),y2:Y(y),stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:w-R-4,y:Y(y)-6,'text-anchor':'end','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  text:(x,y,t,a={})=>el(layer,'text',{x:X(x)+(a.dx||0),y:Y(y)+(a.dy||0),'text-anchor':a.anchor||'start','font-size':a.size||12.5,'font-weight':a.weight||600,fill:a.color||C.ink},t)}}
+function hist(x,a,b,k){const c=Array(k).fill(0);x.forEach(v=>{const i=Math.floor((v-a)/(b-a)*k);if(i>=0&&i<k)c[i]++;else if(v===b)c[k-1]++});return c.map((n,i)=>({x0:a+(b-a)*i/k,x1:a+(b-a)*(i+1)/k,n}))}
+/* stepper(rootId,{frames,draw(frame,i),delay,labels}): builds Play / Back / Next / Reset and a status line (frame.say, HTML) */
+function stepper(root,o){const r=typeof root==='string'?$(root):root,c=document.createElement('div');c.className='controls';c.innerHTML='<button type="button" class="btn main">Play</button><button type="button" class="btn">Back</button><button type="button" class="btn">Next</button><button type="button" class="btn">Reset</button><span class="mono" style="font:600 .82rem var(--mono);color:var(--muted)"></span>';const st=document.createElement('div');st.className='status';st.setAttribute('aria-live','polite');r.append(c,st);
+ const[p,b,n,z]=c.querySelectorAll('button'),k=c.querySelector('span');let i=0,t=null,F=o.frames;const show=()=>{o.draw(F[i],i);st.innerHTML=F[i].say||'';k.textContent=`${i+1} / ${F.length}`;b.disabled=i===0;n.disabled=i===F.length-1};const stop=()=>{clearInterval(t);t=null;p.textContent='Play'};
+ p.onclick=()=>{if(t)return stop();if(i===F.length-1)i=-1;p.textContent='Pause';const go=()=>{if(i>=F.length-1)return stop();i++;show();if(i===F.length-1)stop()};t=setInterval(go,o.delay||1500);go()};
+ n.onclick=()=>{stop();if(i<F.length-1){i++;show()}};b.onclick=()=>{stop();if(i>0){i--;show()}};z.onclick=()=>{stop();i=0;show()};show();return{set(f){stop();F=f;i=0;show()},go(j){stop();i=j;show()}}}
+/* slider(container,{label,min,max,step,value,fmt,on(v)}) returns the input */
+function slider(parent,o){const p=typeof parent==='string'?$(parent):parent,l=document.createElement('label');l.className='slider';l.innerHTML='<span></span><input type="range"><output></output>';l.firstChild.textContent=o.label;const i=l.children[1],u=l.children[2];Object.assign(i,{min:o.min,max:o.max,step:o.step||1,value:o.value});const f=o.fmt||(v=>fmt(v,3));const go=()=>{u.textContent=f(+i.value);o.on&&o.on(+i.value)};i.oninput=go;u.textContent=f(o.value);p.appendChild(l);return i}
+function button(parent,text,fn,main){const b=document.createElement('button');b.type='button';b.className='btn'+(main?' main':'');b.textContent=text;b.onclick=()=>fn(b);(typeof parent==='string'?$(parent):parent).appendChild(b);return b}
+function table(target,cols,rows,cls){(typeof target==='string'?$(target):target).innerHTML='<table class="mini"><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>`<tr class="${cls?cls(r,i)||'':''}">`+r.map(v=>`<td>${v??'<i>NULL</i>'}</td>`).join('')+'</tr>').join('')+'</tbody></table>'}
+return{C,$,rng,sum,mean,sd,quantile,fmt,range,el,svg,ticks,plot,hist,stepper,slider,button,table,typeset:e=>window.MathJax?.typesetPromise?.([e])}})();
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button,.menu-panel a');if(!t){if(!e.target.closest('.menu'))document.querySelector('.menu')?.removeAttribute('open');return}
+ if(t.matches('.quiz-opt')){const q=t.closest('.quiz-box'),ok=t.dataset.correct==='true',f=q.querySelector('.quiz-feedback');q.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('correct','wrong'));t.classList.add(ok?'correct':'wrong');f.className='quiz-feedback '+(ok?'ok':'no');f.innerHTML='<strong>'+(ok?'Correct. ':'Not quite. ')+'</strong>'+t.nextElementSibling.innerHTML;DS.typeset(f)}
+ else if(t.matches('.fc-card')){flip(t,t.getAttribute('aria-pressed')!=='true')}
+ else if(t.dataset.fc){const g=t.closest('section').querySelector('.fc-grid'),c=[...g.children];if(t.dataset.fc==='shuffle')c.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(x=>g.append(x[1]));c.forEach(x=>flip(x,t.dataset.fc==='all'))}
+ else if(t.matches('.ct-btn')){const r=t.closest('.code-tabs'),b=[...r.querySelectorAll('.ct-btn')],i=b.indexOf(t);b.forEach((x,j)=>{x.classList.toggle('active',i===j);x.setAttribute('aria-selected',i===j)});r.querySelectorAll('.ct-panel').forEach((x,j)=>x.classList.toggle('active',i===j))}
+ else if(t.matches('.copy')){const x=t.closest('.code').querySelector('pre code').textContent;try{await navigator.clipboard.writeText(x);t.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(t.closest('.code').querySelector('pre code'));getSelection().removeAllRanges();getSelection().addRange(r);t.textContent='Press Ctrl+C'}setTimeout(()=>t.textContent='Copy',1800)}});
+function flip(c,on){c.setAttribute('aria-pressed',on);c.querySelector('.fc-front').setAttribute('aria-hidden',on);c.querySelector('.fc-back').setAttribute('aria-hidden',!on)}
+document.addEventListener('DOMContentLoaded',()=>{const L=[...document.querySelectorAll('.rail a')],S=L.map(a=>document.getElementById(a.hash.slice(1))),bar=document.querySelector('.progress i');const f=()=>{const y=scrollY+innerHeight*.3;let k=0;S.forEach((s,i)=>{if(s.offsetTop<=y)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k));bar.style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'};addEventListener('scroll',f,{passive:true});f()});
+/* Inline formulas wider than their column scroll inside themselves. */
+(()=>{const fit=()=>document.querySelectorAll('mjx-container:not([display])').forEach(m=>{m.classList.remove('wide');const p=m.closest('p,li,td,summary,dd,.quiz-fb,div');if(p&&m.getBoundingClientRect().width>p.clientWidth-2&&p.clientWidth)m.classList.add('wide')});
+addEventListener('load',()=>window.MathJax?.startup?.promise?.then(()=>{fit();return document.fonts.ready}).then(()=>requestAnimationFrame(fit)));addEventListener('resize',fit);document.addEventListener('click',()=>setTimeout(fit,60))})();
+</script>
+<a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html">Claim, Check, Ship</a><details class="menu"><summary>All pages</summary><div class="menu-panel"><div><p>Start here</p><a href="index.html">Home</a><a href="first_steps.html">First steps: shell, diff and Git</a><a href="setup.html">Set up your computer</a><a href="python.html">Python refresher</a><a href="numpy_pandas.html">NumPy and pandas</a><a href="plotting.html">Plots that tell the truth</a><a href="chance.html">Chance from zero</a></div><div><p>Weekly chapters</p><a href="week1.html">Week 1: Reproducible work</a><a href="week2.html">Week 2: Working with an agent</a><a href="week3.html">Week 3: Tables and data contracts</a><a href="week4.html">Week 4: Simulation as evidence</a><a href="week5.html">Week 5: Honest models</a><a href="week6.html">Week 6: Counterexamples and proof</a><a href="week7.html">Week 7: Change points</a></div><div><p>Practice labs</p><a href="lab1.html">Lab 1: The stranger test</a><a href="lab2.html">Lab 2: One brief, five mistakes</a><a href="lab3.html">Lab 3: Sabotage and contracts</a><a href="lab4.html">Lab 4: The coverage wall</a><a href="lab5.html">Lab 5: The 98% model that knows nothing</a><a href="lab6.html">Lab 6: Break it, then prove it</a></div><div><p>Theory and reading</p><a href="inference.html">Probability and inference</a><a href="risk.html">Risk, regularisation and selection</a><a href="density_clustering.html">Density estimation and clustering</a><a href="highdim.html">High-dimensional probability</a><a href="xai.html">Explaining models</a><a href="neural.html">Neural networks in one sitting</a><a href="statistical_english.html" aria-current=page>Reading and asking in statistical English</a></div><div><p>Optional toolbox</p><a href="cleaning.html">Cleaning and feature recipes</a><a href="tuning.html">Tuning and experiment tracking</a><a href="serving.html">Serving a model</a><a href="agent_extensions.html">MCP, skills and local models</a><a href="multi_agent.html">Several agents at once</a><a href="verification.html">The verification landscape</a><a href="finding_data.html">Colab, Kaggle and finding data</a></div><div><p>Look it up</p><a href="cheatsheet.html">Cheatsheet</a></div></div></details></header><div class="progress" aria-hidden="true"><i></i></div><div class="hero has-art" style="--hero-a:#1f5450;--hero-b:#6f7030"><div class="hero-content"><div class="kicker">Theory, optional</div><h1>Reading and <em>asking</em> in statistical English</h1><p class="subtitle">Read notation aloud, follow a lecture, and ask a question that gets a useful answer.</p><div class=facts><span>60 minutes</span><span>Optional</span></div></div><svg class="hero-art" viewBox="0 0 480 350" role="img" aria-label="A spoken sentence linked to its formula: with probability at least 95%, the average is within 0.136 of the mean, which is written P(|X bar minus mu| ≤ 0.136) ≥ 0.95. The radius 0.136 is the Hoeffding bound for 100 independent values between 0 and 1."><g class="hk" style="animation-delay:0.29s"><text x="24.0" y="28.0" font-size="15" fill="rgba(27,27,43,0.72)" text-anchor="start" font-weight="500" xml:space="preserve">you hear</text><rect x="40.0" y="45.9" width="300.1" height="32.3" rx="9" fill="rgba(138,116,64,0.0825)" stroke="#3f659f" stroke-width="2" /><text x="190.0" y="68.0" font-size="17" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">with probability at least 95%</text></g><g class="hk" style="animation-delay:0.38s"><rect x="28.7" y="248.8" width="122.6" height="30.4" rx="9" fill="rgba(138,116,64,0.0825)" stroke="#1b1b2b" stroke-width="2" /><text x="90.0" y="269.6" font-size="16" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">the average</text><rect x="159.8" y="248.8" width="158.4" height="30.4" rx="9" fill="rgba(138,116,64,0.0825)" stroke="#7f560a" stroke-width="2" /><text x="239.0" y="269.6" font-size="16" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">is within 0.136</text><rect x="326.7" y="248.8" width="122.6" height="30.4" rx="9" fill="rgba(138,116,64,0.0825)" stroke="#1b1b2b" stroke-width="2" /><text x="388.0" y="269.6" font-size="16" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">of the mean</text><text x="240.0" y="308.0" font-size="15" fill="rgba(27,27,43,0.72)" text-anchor="middle" font-weight="500" xml:space="preserve">Hoeffding: 100 independent values in [0, 1]</text></g><g class="hk" style="animation-delay:0.47s"><text x="24.0" y="128.0" font-size="15" fill="rgba(27,27,43,0.72)" text-anchor="start" font-weight="500" xml:space="preserve">you write</text><rect x="16.0" y="138.0" width="448.0" height="56.0" rx="12" fill="rgba(138,116,64,0.0825)" stroke="none" stroke-width="1.5" /><text x="30.0" y="176.0" font-size="28" fill="#3f659f" text-anchor="start" font-weight="700" class=mono xml:space="preserve">P(</text><text x="63.6" y="176.0" font-size="28" fill="#1b1b2b" text-anchor="start" font-weight="700" class=mono xml:space="preserve">|X − μ|</text><text x="198.0" y="176.0" font-size="28" fill="#7f560a" text-anchor="start" font-weight="700" class=mono xml:space="preserve">≤ 0.136</text><text x="315.6" y="176.0" font-size="28" fill="#3f659f" text-anchor="start" font-weight="700" class=mono xml:space="preserve">)</text><text x="349.2" y="176.0" font-size="28" fill="#3f659f" text-anchor="start" font-weight="700" class=mono xml:space="preserve">≥ 0.95</text><line x1="81.9" y1="151.0" x2="95.7" y2="151.0" stroke="#1b1b2b" stroke-width="2.6"/></g><g class="hk" style="animation-delay:0.56s"><path d="M300.0 79C300.0 107.5 399.6 107.5 399.6 136" fill="none" stroke="#3f659f" stroke-width="2.2"/><circle cx="399.6" cy="136.0" r="3.6" fill="#3f659f" stroke="none" stroke-width="1.5" /><path d="M90.0 248C90.0 222.0 88.8 222.0 88.8 196" fill="none" stroke="rgba(27,27,43,0.75)" stroke-width="2.2"/><circle cx="88.8" cy="196.0" r="3.6" fill="rgba(27,27,43,0.75)" stroke="none" stroke-width="1.5" /><path d="M388.0 248C388.0 222.0 156.0 222.0 156.0 196" fill="none" stroke="rgba(27,27,43,0.75)" stroke-width="2.2"/><circle cx="156.0" cy="196.0" r="3.6" fill="rgba(27,27,43,0.75)" stroke="none" stroke-width="1.5" /><path d="M239.0 248C239.0 222.0 256.8 222.0 256.8 196" fill="none" stroke="#7f560a" stroke-width="2.2"/><circle cx="256.8" cy="196.0" r="3.6" fill="#7f560a" stroke="none" stroke-width="1.5" /></g><text x="240.0" y="342.0" font-size="16" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">Hear the words. Write the inequality.</text></svg></div><nav class="rail" aria-label="Sections"><a href="#why"><b>01</b><span>Three sentences, nine decisions</span></a><a href="#aloud"><b>02</b><span>Reading notation aloud</span></a><a href="#patterns"><b>03</b><span>The anatomy of a statement</span></a><a href="#words"><b>04</b><span>Ordinary words with exact meanings</span></a><a href="#lecture"><b>05</b><span>Following a fifty-minute lecture</span></a><a href="#asking"><b>06</b><span>Asking a question that gets an answer</span></a><a href="#reading"><b>07</b><span>Reading an abstract and a theorem</span></a><a href="#speaking"><b>08</b><span>Two minutes, and an email</span></a><a href="#mistakes"><b>09</b><span>Common mistakes</span></a><a href="#terms"><b>10</b><span>Key terms</span></a></nav><main class="container" id="main"><div class="study-guide"><h3>What you will be able to do</h3>
+<p>Read a formula aloud so that a listener can write it down. Separate a spoken theorem into what is given, what is assumed and what is concluded. Recognise ordinary words that have an exact technical meaning in statistics. Take notes that survive a fast lecture, and ask a short question that gets a useful answer.</p>
+<p>This page is practice, not theory. Read the example sentences aloud, alone or with a partner: the aim is that the patterns come without effort when a lecturer is already on the next line. The lecture passages on this page were written for practice. They are not transcripts of real lectures. The page offers common spoken forms of notation. It does not teach pronunciation, and speakers differ. Allow about an hour, and come back to the tables before you travel.</p>
+</div><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#why">Three sentences, nine decisions</a></li><li><a href="#aloud">Reading notation aloud</a></li><li><a href="#patterns">The anatomy of a statement</a></li><li><a href="#words">Ordinary words with exact meanings</a></li><li><a href="#lecture">Following a fifty-minute lecture</a></li><li><a href="#asking">Asking a question that gets an answer</a></li><li><a href="#reading">Reading an abstract and a theorem</a></li><li><a href="#speaking">Two minutes, and an email</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#terms">Key terms</a><em class=tg-ref>Reference</em></li></ol></nav><section id="why" data-tag=""><div class="section-number">01</div><h2>Three sentences, nine decisions</h2><p>Here is the opening of a lecture on averages, as you might hear it.</p>
+<div class="info-box "><div class="info-label">Note</div><p class="box-title">Practice passage 1 (written for practice)</p><p>“Okay. So let X one through X n be i.i.d. with mean mu, and assume the variance is finite. Then the sample mean is consistent for mu. In fact, with high probability it is within a constant times one over root n of mu, and that rate is tight up to constants.”</p>
+</div><p>It takes about fifteen seconds to say. To write correct notes you must make at least nine decisions in that time.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>You hear</th>
+<th>You must know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“let ... be”</td>
+<td>Objects are being named. Nothing is claimed yet.</td>
+</tr>
+<tr>
+<td>“i.i.d.”</td>
+<td>Two assumptions: independent, and identically distributed.</td>
+</tr>
+<tr>
+<td>“with mean mu”</td>
+<td>A third assumption (the mean exists) and a name for it.</td>
+</tr>
+<tr>
+<td>“assume the variance is finite”</td>
+<td>A fourth assumption. Some distributions fail it.</td>
+</tr>
+<tr>
+<td>“Then”</td>
+<td>The conclusion starts here.</td>
+</tr>
+<tr>
+<td>“consistent”</td>
+<td>A technical term: the estimator converges in probability to the target as $n \to \infty$. It does not mean “without contradiction”.</td>
+</tr>
+<tr>
+<td>“with high probability”</td>
+<td>A probability close to one, but how close? The speaker has not said.</td>
+</tr>
+<tr>
+<td>“a constant times one over root n”</td>
+<td>A bound of the form $C/\sqrt n$. On what does $C$ depend?</td>
+</tr>
+<tr>
+<td>“tight up to constants”</td>
+<td>No bound with a faster rate in $n$ holds in general. The constant may not be the best one.</td>
+</tr>
+</tbody>
+</table></div><p>None of these is difficult mathematics. Your difficulty in a lecture abroad will rarely be the mathematics on the board. It will be that the board shows $\bar X_n \to \mu$ while the lecturer <em>says</em> which assumptions matter, where the proof is delicate and what the result is good for, and those spoken sentences are not written anywhere. If words such as variance, independent or average of a sample are new to you, read <a href="chance.html#spread">Chance from zero</a> first. <a href="inference.html#limits">Limits and distributions</a> explains convergence in probability.</p>
+<p>The written form of the passage is short:</p>
+<div class="math">$$X_1,\dots,X_n \ \text{i.i.d.},\quad \mathbb{E}X_1 = \mu,\quad \operatorname{Var}(X_1) = \sigma^2 &lt; \infty \quad\Longrightarrow\quad \bar X_n \xrightarrow{\ P\ } \mu, \qquad |\bar X_n - \mu| \le \frac{C}{\sqrt n}\ \text{with high probability}.$$</div><p>The last claim can be made exact with Chebyshev’s inequality. If $\sigma &gt; 0$, then for every $\delta \in (0,1)$,</p>
+<div class="math">$$\mathbb{P}\Big(|\bar X_n - \mu| \ge \frac{\sigma}{\sqrt{\delta n}}\Big) \le \delta ,$$</div><p>so “with high probability” here means “with probability at least $1-\delta$, for a $\delta$ that you fix first”. It does not mean a probability that tends to 1. The “constant” is $\sigma/\sqrt\delta$: it depends on the distribution and on $\delta$, and not on $n$. The rate is tight: for normal observations $\sqrt n(\bar X_n - \mu)/\sigma$ is standard normal for every $n$, so the error really is of size $\sigma/\sqrt n$. A good question in the lecture would have been: “Does the constant depend on delta?” By the end of this page you should be able to form that question in a few seconds.</p>
+<p>The two bounds on this page can be compared with numbers. Take variables with values in $[0,1]$, so that $\sigma \le 0.5$. The second bound is Hoeffding’s inequality, which you will read aloud in the next section: for independent variables with values in $[0,1]$ and every $t&gt;0$, $\mathbb{P}(|\bar X_n - \mathbb{E}\bar X_n| \ge t) \le 2\exp(-2nt^2)$.</p>
+<figure class="code"><figcaption><span>How close is the average, with probability at least 1 - delta?</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">for</span> n, delta <span class="kw">in</span> ((<span class="num">100</span>, <span class="num">0.05</span>), (<span class="num">100</span>, <span class="num">0.001</span>), (<span class="num">10000</span>, <span class="num">0.05</span>)):
+    chebyshev = <span class="num">0.5</span> / np.sqrt(delta * n)                 <span class="com"># sigma / sqrt(delta n), with sigma at most 0.5</span>
+    hoeffding = np.sqrt(np.log(<span class="num">2</span> / delta) / (<span class="num">2</span> * n))     <span class="com"># solve 2 exp(-2 n t^2) = delta for t</span>
+    <span class="fn">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">n = </span><span class="str">{</span>n<span class="str">:</span><span class="str">5d</span><span class="str">}</span><span class="str">  delta = </span><span class="str">{</span>delta<span class="str">:</span><span class="str">5.3f</span><span class="str">}</span><span class="str">   Chebyshev: within </span><span class="str">{</span>chebyshev<span class="str">:</span><span class="str">.3f</span><span class="str">}</span><span class="str">   Hoeffding: within </span><span class="str">{</span>hoeffding<span class="str">:</span><span class="str">.3f</span><span class="str">}</span><span class="str">&quot;</span>)</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">n =   100  delta = 0.050   Chebyshev: within 0.224   Hoeffding: within 0.136
+n =   100  delta = 0.001   Chebyshev: within 1.581   Hoeffding: within 0.195
+n = 10000  delta = 0.050   Chebyshev: within 0.022   Hoeffding: within 0.014</pre></div></figure><p>Say the first line aloud: “With a hundred observations, and with probability at least ninety-five percent, the average is within zero point two two four of the mean by Chebyshev, and within zero point one three six by Hoeffding.” Then say what changes in the second line: a smaller delta widens Chebyshev’s radius far more than Hoeffding’s.</p>
+<div class="quiz-box" id="quiz1"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>In passage 1 the lecturer says “assume the variance is finite”. A student writes in her notes: “$X_i$ i.i.d., mean $\mu$. Then $|\bar X_n - \mu| \le C/\sqrt n$ w.h.p.” and leaves out the variance. Later she applies the result to data from a distribution with a finite mean and infinite variance. What has gone wrong?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Nothing. A finite mean is enough for every statement in the passage.</span></button><template>A finite mean is enough for consistency (the law of large numbers). The rate $1/\sqrt n$ came from the variance, and without a finite variance it can fail.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>The rate $C/\sqrt n$ was proved under the variance assumption, so it does not apply. Only consistency survives.</span></button><template>The bound uses $\operatorname{Var}(\bar X_n) = \sigma^2/n$. With infinite variance the average still converges to $\mu$, but possibly more slowly than $1/\sqrt n$. The lost assumption was spoken, not written.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>The sample mean is no longer defined.</span></button><template>The sample mean of $n$ numbers is always defined. What may fail is a statement about how close it is to $\mu$.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>The data are no longer i.i.d.</span></button><template>Independence and identical distribution say nothing about the variance. A sample can be i.i.d. from a distribution with infinite variance.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="aloud" data-tag=""><div class="section-number">02</div><h2>Reading notation aloud</h2><p>You will need to say formulas: in a question, in office hours, to a classmate at a whiteboard. If you cannot say it, you will point and say “this one”, which fails as soon as the slide changes. The table gives one common spoken form for each item, in plain letters. Other forms exist, and your lecturer may use them.</p>
+<h3>Symbols and Greek letters</h3>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Written</th>
+<th>One common way to say it</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mu$, $\sigma$, $\sigma^2$</td>
+<td>“mu”, “sigma”, “sigma squared”</td>
+<td></td>
+</tr>
+<tr>
+<td>$\theta$, $\hat\theta$</td>
+<td>“theta”, “theta hat”</td>
+<td>The hat marks an estimate or estimator.</td>
+</tr>
+<tr>
+<td>$\bar X_n$</td>
+<td>“X bar n”</td>
+<td>The bar marks an average.</td>
+</tr>
+<tr>
+<td>$\tilde X$, $X&#x27;$, $X^*$</td>
+<td>“X tilde”, “X prime”, “X star”</td>
+<td></td>
+</tr>
+<tr>
+<td>$\varepsilon$, $\delta$, $\lambda$</td>
+<td>“epsilon”, “delta”, “lambda”</td>
+<td></td>
+</tr>
+<tr>
+<td>$\beta_j$, $x_{ij}$</td>
+<td>“beta j” or “beta sub j”, “x i j”</td>
+<td>“Sub” is added only when needed for clarity.</td>
+</tr>
+<tr>
+<td>$x^2$, $x^3$, $x^k$</td>
+<td>“x squared”, “x cubed”, “x to the k”</td>
+<td></td>
+</tr>
+<tr>
+<td>$\sqrt{n}$, $1/\sqrt n$</td>
+<td>“root n”, “one over root n”</td>
+<td></td>
+</tr>
+<tr>
+<td>$e^{-x}$, $\exp(-2nt^2)$</td>
+<td>“e to the minus x”, “exp of minus two n t squared”</td>
+<td>Also “e to the minus two n t squared”.</td>
+</tr>
+<tr>
+<td>$\log n$</td>
+<td>“log n”</td>
+<td>In statistics usually the natural logarithm. Ask if the base matters.</td>
+</tr>
+<tr>
+<td>$n!$, $\binom{n}{k}$</td>
+<td>“n factorial”, “n choose k”</td>
+<td></td>
+</tr>
+<tr>
+<td>$\lvert x\rvert$, $\lVert x\rVert$, $\lVert x\rVert_2$</td>
+<td>“the absolute value of x”, “the norm of x”, “the two-norm of x”</td>
+<td></td>
+</tr>
+<tr>
+<td>$X^\top$, $A^{-1}$</td>
+<td>“X transpose”, “A inverse”</td>
+<td></td>
+</tr>
+</tbody>
+</table></div><h3>Relations and logic</h3>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Written</th>
+<th>One common way to say it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$a \le b$, $a &lt; b$</td>
+<td>“a is at most b” or “a is less than or equal to b”; “a is strictly less than b”</td>
+</tr>
+<tr>
+<td>$a \approx b$, $a \ne b$</td>
+<td>“a is approximately b”, “a is not equal to b”</td>
+</tr>
+<tr>
+<td>$a \lesssim b$</td>
+<td>“a is less than b up to a constant”</td>
+</tr>
+<tr>
+<td>$a_n = O(b_n)$, $a_n = o(b_n)$</td>
+<td>“a n is big O of b n”, “a n is little o of b n”</td>
+</tr>
+<tr>
+<td>$x \in A$, $A \subset B$</td>
+<td>“x in A”, “A is a subset of B”</td>
+</tr>
+<tr>
+<td>$A \cup B$, $A \cap B$, $A^c$</td>
+<td>“A union B”, “A intersect B”, “A complement”</td>
+</tr>
+<tr>
+<td>$\forall \varepsilon &gt; 0$</td>
+<td>“for every epsilon greater than zero” (also “for all”, “for any”)</td>
+</tr>
+<tr>
+<td>$\exists\, n_0$</td>
+<td>“there exists an n zero” or “there is an n nought”</td>
+</tr>
+<tr>
+<td>$p \Rightarrow q$, $p \iff q$</td>
+<td>“p implies q”, “p if and only if q”</td>
+</tr>
+<tr>
+<td>$f: \mathbb{R}^d \to \mathbb{R}$</td>
+<td>“f from R d to R”</td>
+</tr>
+<tr>
+<td>$x \mapsto x^2$</td>
+<td>“x maps to x squared”</td>
+</tr>
+<tr>
+<td>$:=$</td>
+<td>“is defined as”</td>
+</tr>
+</tbody>
+</table></div><h3>Probability and statistics</h3>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Written</th>
+<th>One common way to say it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\mathbb{P}(A)$, $\mathbb{P}(A \mid B)$</td>
+<td>“the probability of A”, “the probability of A given B”</td>
+</tr>
+<tr>
+<td>$\mathbb{E}X$, $\mathbb{E}[X \mid Y]$</td>
+<td>“the expectation of X” or “E of X”, “the expectation of X given Y”</td>
+</tr>
+<tr>
+<td>$\operatorname{Var}(X)$, $\operatorname{Cov}(X,Y)$</td>
+<td>“the variance of X”, “the covariance of X and Y”</td>
+</tr>
+<tr>
+<td>$X \sim N(\mu, \sigma^2)$</td>
+<td>“X is distributed as normal mu, sigma squared” or “X is normal with mean mu and variance sigma squared”</td>
+</tr>
+<tr>
+<td>$X_1, \dots, X_n \overset{\text{iid}}{\sim} F$</td>
+<td>“X one through X n are i.i.d. from F” (say the letters: “eye eye dee”)</td>
+</tr>
+<tr>
+<td>$X \perp Y$</td>
+<td>“X is independent of Y”</td>
+</tr>
+<tr>
+<td>$X_n \xrightarrow{P} X$</td>
+<td>“X n converges in probability to X”</td>
+</tr>
+<tr>
+<td>$X_n \xrightarrow{d} X$</td>
+<td>“X n converges in distribution to X”</td>
+</tr>
+<tr>
+<td>$X_n \to X$ a.s.</td>
+<td>“X n converges to X almost surely”</td>
+</tr>
+<tr>
+<td>$\sum_{i=1}^n x_i$</td>
+<td>“the sum from i equals one to n of x i”</td>
+</tr>
+<tr>
+<td>$\int_0^1 f(x)\,dx$</td>
+<td>“the integral from zero to one of f of x, d x”</td>
+</tr>
+<tr>
+<td>$\arg\min_\theta L(\theta)$</td>
+<td>“the arg min over theta of L of theta”</td>
+</tr>
+<tr>
+<td>$\mathbb{1}\{x &gt; 0\}$</td>
+<td>“the indicator that x is greater than zero”</td>
+</tr>
+<tr>
+<td>$\partial L/\partial w$</td>
+<td>“the partial derivative of L with respect to w” or “partial L over partial w”</td>
+</tr>
+</tbody>
+</table></div><h3>Saying a whole formula</h3>
+<p>Say a formula in the order of its structure, not character by character. Name the outermost operation first, and pause where a bracket closes. For</p>
+<div class="math">$$\mathbb{P}\big(|\bar X_n - \mu| \ge t\big) \le 2\exp(-2nt^2), \qquad t &gt; 0,$$</div><p>say: “For every t greater than zero, the probability that X bar n differs from mu by at least t is at most two exp of minus two n t squared.” Compare the character-by-character version: “P, open bracket, absolute value, X bar n minus mu, absolute value, greater or equal t, close bracket...” The listener has lost the meaning before the inequality sign arrives.</p>
+<p>Three small habits help the listener.</p>
+<ul>
+<li>Say <strong>“at most”</strong> and <strong>“at least”</strong> for $\le$ and $\ge$. They are shorter than “less than or equal to” and harder to mishear.</li>
+<li>Say <strong>“over”</strong> for a fraction and finish the numerator first: “sigma squared, over n”.</li>
+<li>Say <strong>“the quantity”</strong> to announce a bracket: “the quantity X minus mu, squared” is $(X - \mu)^2$, while “X minus mu squared” is $X - \mu^2$. Say <strong>“all divided by”</strong> to close one: “root n times the quantity x minus mu, all divided by sigma” is $\sqrt n\,(x - \mu)/\sigma$. A pause alone is not reliable.</li>
+</ul>
+<div class="quiz-box" id="quiz2"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A classmate reads a formula to you over the phone: “the expectation of the quantity X minus mu, squared, over n”. You write it down. Which formula did she most probably mean?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>$\mathbb{E}[X - \mu^2]/n$</span></button><template>“The quantity X minus mu, squared” announces a bracket around $X - \mu$ that is then squared. Without “the quantity”, this reading would be possible.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>$\mathbb{E}[X] - \mu^2/n$</span></button><template>“The expectation of the quantity” puts everything up to the pause inside the expectation, so the expectation does not end after $X$.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>$\mathbb{E}[(X-\mu)^2]/n$</span></button><template>The bracket is announced by “the quantity”, squared as a whole, and “over n” comes after the numerator is complete. For $n$ independent copies of $X$ with mean $\mu$, this is the variance of their average.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>$\mathbb{E}\big[(X-\mu)^{2/n}\big]$</span></button><template>“Squared, over n” divides by $n$ after squaring. An exponent of $2/n$ would be said “to the power two over n”.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 1</div><h4>From symbols to speech and back</h4><p>(a) Write out, in words, how you would say each formula.</p>
+<ol>
+<li>$\hat\beta = (X^\top X)^{-1}X^\top y$</li>
+<li>For every $\varepsilon &gt; 0$: $\mathbb{P}(|\bar X_n - \mu| &gt; \varepsilon) \to 0$ as $n \to \infty$</li>
+<li>$\hat\theta_n = \arg\max_\theta \sum_{i=1}^n \log f(X_i;\theta)$</li>
+</ol>
+<p>(b) Write the formula for each spoken sentence.</p>
+<ol start="4">
+<li>“For every epsilon greater than zero there exists an n zero such that, for all n at least n zero, the absolute value of a n minus a is less than epsilon.”</li>
+<li>“The risk of f is the expectation of the loss of f of X and Y.”</li>
+</ol>
+<details class="sol"><summary>Show a solution</summary><p>(a) One good version of each. Yours may differ in small words.</p>
+<ol>
+<li>“Beta hat equals the inverse of X transpose X, times X transpose y.” Saying “the inverse of” first tells the listener what is inverted.</li>
+<li>“For every epsilon greater than zero, the probability that X bar n differs from mu by more than epsilon tends to zero as n tends to infinity.” This is the definition of convergence in probability, and the short form is “X bar n converges in probability to mu”.</li>
+<li>“Theta hat n is the arg max over theta of the sum from i equals one to n of log f of X i, theta.” For independent observations with density $f$, a lecturer usually shortens this to “theta hat maximises the log-likelihood”.</li>
+</ol>
+<p>(b)</p>
+<ol start="4">
+<li>$\forall \varepsilon &gt; 0\ \ \exists\, n_0\ \ \forall n \ge n_0:\ |a_n - a| &lt; \varepsilon$. This is the definition of $a_n \to a$. The order of the quantifiers matters: $n_0$ is chosen <em>after</em> $\varepsilon$ and may depend on it.</li>
+<li>$R(f) = \mathbb{E}\,\ell\big(f(X), Y\big)$. The expectation is over the joint distribution of $X$ and $Y$, which the sentence leaves implicit.</li>
+</ol>
+<p>Notice in items 2 and 3 that fluent speakers replace the long form by a named concept (“converges in probability”, “maximises the log-likelihood”). To follow a lecture you need both directions: the long form to write the formula, and the name to recognise it when it is spoken quickly.</p>
+</details></div></section><section id="patterns" data-tag=""><div class="section-number">03</div><h2>The anatomy of a statement</h2><p>A mathematical statement has a small number of parts, and English marks each part with fixed phrases. If you know the phrases, you know which part you are hearing, even when you have not understood every word. This helps most when a lecturer states a theorem quickly and without a pause, and when a theorem in a paper runs over six lines.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+<th>Signal phrases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objects</td>
+<td>Names things, and may restrict them at once (“let X be i.i.d.”).</td>
+<td>“Let ... be”, “Consider”, “Fix”, “Given”, “Denote by”, “Write ... for”</td>
+</tr>
+<tr>
+<td>Definition</td>
+<td>Gives a name to a property.</td>
+<td>“We say that ... is ... if”, “is called”, “is defined as”, “by ... we mean”</td>
+</tr>
+<tr>
+<td>Assumption</td>
+<td>Restricts the situation.</td>
+<td>“Suppose”, “Assume”, “Under the condition that”, “provided that”, “as long as”, “whenever”</td>
+</tr>
+<tr>
+<td>Quantifier</td>
+<td>Says how many cases.</td>
+<td>“for every”, “for all”, “for any”, “there exists”, “for some”, “for all sufficiently large n”</td>
+</tr>
+<tr>
+<td>Conclusion</td>
+<td>States the claim.</td>
+<td>“Then”, “it follows that”, “we have”, “we obtain”, “this implies”, “hence”, “therefore”, “in particular”</td>
+</tr>
+<tr>
+<td>Scope and limits</td>
+<td>Says how far the claim reaches.</td>
+<td>“in general”, “at most”, “at least”, “up to”, “cannot be improved”, “the converse fails”</td>
+</tr>
+</tbody>
+</table></div><div class="viz-panel" id="w-eng-anatomy"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>Take a theorem apart, one phrase at a time</h4></div><div class="controls" id="eng-anatomy-m" style="margin:0 0 .6rem"></div><div id="eng-anatomy-v"></div><div id="eng-anatomy-r"></div>
+<script>(()=>{const ROLE={o:['objects','#e6e9f3',DS.C.blue],a:['assumption','#f5dbd2',DS.C.red],d:['definition','#ece3f3',DS.C.purple],q:['quantifier','#f8e8bf',DS.C.amber],c:['conclusion','#dfeee0',DS.C.green]};
+const T=[{name:'Hoeffding bound',count:'2 assumptions (independent, bounded)',rows:[['o','Let X\u2081, \u2026, X\u2099 be random variables','Names the objects. Say: <i>let X one up to X n be random variables</i>. Nothing is claimed yet. Ask: how many are there, and is n fixed?'],
+['a','that are independent','First assumption. Say: <i>that are independent</i>. Ask: where will the proof use this? If the variables depend on each other, the bound can fail.'],
+['a','and take values in [0, 1].','Second assumption: boundedness. Say: <i>and take values in the closed interval from zero to one</i>. It excludes every unbounded distribution. There is no assumption that the variables have the same distribution.'],
+['d','Write \u03bc for the expectation of their average.','A definition, not an assumption: it only gives a name. Say: <i>write mu for the expectation of their average</i>.'],
+['q','Then, for every t > 0,','The word <b>Then</b> starts the conclusion. The quantifier says the claim holds for each positive t separately. Say: <i>then, for every t greater than zero</i>.'],
+['c','P(|average \u2212 \u03bc| \u2265 t) \u2264 2 exp(\u22122 n t\u00b2).','The conclusion. Say: <i>the probability that the average differs from mu by at least t is at most two times e to the minus two n t squared</i>. It is an inequality for every finite n, not a limit.']]},
+{name:'Central limit theorem',count:'3 assumptions (independent, identically distributed, finite positive variance)',rows:[['o','Let X\u2081, X\u2082, \u2026 be random variables','Names the objects: now an infinite sequence. Say: <i>let X one, X two, and so on be random variables</i>.'],
+['a','that are independent and identically distributed','This phrase contains two assumptions, often shortened to i.i.d. Say: <i>independent and identically distributed</i>. Ask which step needs each one.'],
+['a','with mean \u03bc and finite variance \u03c3\u00b2 > 0.','A moment assumption. Say: <i>with mean mu and finite variance sigma squared, greater than zero</i>. The word <b>finite</b> is easy to miss. It excludes distributions such as the Cauchy.'],
+['d','Write S\u2099 for \u221an (average of the first n \u2212 \u03bc) / \u03c3.','A definition: the standardised average. Say: <i>write S n for root n times the quantity average minus mu, all divided by sigma</i>.'],
+['q','Then, as n tends to infinity,','<b>Then</b> starts the conclusion, and the quantifier is a limit. The statement says nothing about any particular finite n. Say: <i>then, as n tends to infinity</i>.'],
+['c','S\u2099 converges in distribution to N(0, 1).','The conclusion. Say: <i>S n converges in distribution to a standard normal</i>. The mode of convergence is part of the claim: in distribution, not almost surely.']]}];let cur=0,st;
+function frames(){return T[cur].rows.map((r,i)=>({i,say:`<b>${ROLE[r[0]][0][0].toUpperCase()+ROLE[r[0]][0].slice(1)}.</b> `+r[2]})).concat([{i:6,say:`Whole statement: ${T[cur].count}, 1 definition, 1 quantifier, 1 conclusion. Before you read a proof, underline each assumption and ask where it is used. In a lecture, write the assumptions in the left margin as they are spoken.`}])}
+function draw(f){const R=T[cur].rows,s=DS.svg('eng-anatomy-v',640,262,'A theorem statement split into its parts');R.forEach((r,i)=>{const y=6+i*42,on=i<=f.i||f.i===6,now=i===f.i,[name,fill,edge]=ROLE[r[0]];DS.el(s,'rect',{x:4,y,width:120,height:34,rx:6,fill:on?edge:'#f1ede3'});DS.el(s,'text',{x:64,y:y+22,'text-anchor':'middle','font-size':13,'font-weight':700,fill:on?'#fff':DS.C.muted},on?name:'?');DS.el(s,'rect',{x:132,y,width:504,height:34,rx:6,fill:on?fill:'#faf7f0',stroke:now?edge:DS.C.line,'stroke-width':now?2.6:1});DS.el(s,'text',{x:144,y:y+22,'font-size':14,'font-weight':now?700:500,fill:on?DS.C.ink:DS.C.muted},r[1])})}
+const B=T.map((t,i)=>DS.button('eng-anatomy-m',t.name,()=>{cur=i;B.forEach((b,j)=>b.classList.toggle('on',j===i));st.set(frames())}));B[0].classList.add('on');st=DS.stepper('eng-anatomy-r',{frames:frames(),draw,delay:3800})})()</script>
+<div class="viz-cap"><p>Step through the Hoeffding bound and say each line aloud before you read the note under it. Then switch to the central limit theorem and compare the quantifier lines: “for every t” in one, “as n tends to infinity” in the other. That one line is the difference between a guarantee at your sample size and a statement about a limit.</p>
+</div></div><h3>Definitions</h3>
+<p>A definition introduces a word. Its English form is almost always one of two patterns.</p>
+<ul>
+<li>“We say that <em>(object)</em> is <em>(new word)</em> if <em>(condition)</em>.”</li>
+<li>“<em>(Object)</em> is called <em>(new word)</em> if <em>(condition)</em>.”</li>
+</ul>
+<p>“We say that an estimator $\hat\theta_n$ is <strong>consistent</strong> for $\theta$ if $\hat\theta_n$ converges in probability to $\theta$ as $n$ tends to infinity.”</p>
+<p>In a definition, “if” means “if and only if”. This is a convention of mathematical English, and it applies only in definitions. In a theorem, “if” goes one way only.</p>
+<h3>Assumptions and conditions</h3>
+<p>Assumptions are the part that listeners lose. They are often spoken once, quickly, at the start, or slipped in later with a small word. Learn the small words.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Phrase</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“provided (that)”</td>
+<td>if; what follows is a condition that is enough</td>
+<td>“The sample mean is unbiased for mu provided each observation has mean mu.”</td>
+</tr>
+<tr>
+<td>“as long as”</td>
+<td>if; often marks the range of a parameter</td>
+<td>“The bound holds as long as t is positive.”</td>
+</tr>
+<tr>
+<td>“unless”</td>
+<td>if not</td>
+<td>“A square matrix is invertible unless its columns are linearly dependent.”</td>
+</tr>
+<tr>
+<td>“whenever”</td>
+<td>in every case in which</td>
+<td>“The average of i.i.d. variables converges whenever their mean is finite.”</td>
+</tr>
+<tr>
+<td>“subject to”</td>
+<td>under the constraint</td>
+<td>“Minimise the loss subject to the norm being at most one.”</td>
+</tr>
+<tr>
+<td>“given”</td>
+<td>conditional on; or “we are provided with”</td>
+<td>“the distribution of Y given X”; “given a sample of size n”</td>
+</tr>
+<tr>
+<td>“necessary”</td>
+<td>the claim fails without it</td>
+<td>“Finite variance is necessary for this rate.”</td>
+</tr>
+<tr>
+<td>“sufficient”</td>
+<td>it is enough for the claim</td>
+<td>“Boundedness is sufficient, but not necessary.”</td>
+</tr>
+<tr>
+<td>“under mild conditions”</td>
+<td>assumptions exist and are not being stated</td>
+<td>Ask which, or look in the notes.</td>
+</tr>
+<tr>
+<td>“under regularity conditions”</td>
+<td>technical assumptions, usually smoothness and moments, not being stated</td>
+<td>Do not apply the result until you have found them.</td>
+</tr>
+</tbody>
+</table></div><p>“Necessary” and “sufficient” are a pair that second-language speakers often exchange. $A$ is <strong>sufficient</strong> for $B$ when $A \Rightarrow B$. $A$ is <strong>necessary</strong> for $B$ when $B \Rightarrow A$. “If and only if” means both.</p>
+<h3>Conclusions and their strength</h3>
+<p>The verb in the conclusion tells you what kind of claim it is.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Kind</th>
+<th>Typical phrases</th>
+<th>What is being claimed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proved, exact</td>
+<td>“equals”, “is”, “we have”, “holds”</td>
+<td>A theorem, for every case covered by the assumptions</td>
+</tr>
+<tr>
+<td>Proved, one-sided</td>
+<td>“is at most”, “is bounded by”, “does not exceed”</td>
+<td>An inequality. It may be far from equality</td>
+</tr>
+<tr>
+<td>Proved in a limit</td>
+<td>“converges to”, “is asymptotically”, “for large n”</td>
+<td>A statement as $n \to \infty$. No promise at $n = 50$</td>
+</tr>
+<tr>
+<td>Random guarantee</td>
+<td>“with probability at least”, “with high probability”, “almost surely”, “in expectation”</td>
+<td>Holds for most samples, or for the average sample</td>
+</tr>
+<tr>
+<td>Empirical</td>
+<td>“we observe”, “in our experiments”, “on this dataset”</td>
+<td>Evidence from specific data</td>
+</tr>
+<tr>
+<td>Heuristic</td>
+<td>“roughly”, “morally”, “one expects”, “it is believed”, “typically”</td>
+<td>Not proved. An intuition or a conjecture</td>
+</tr>
+</tbody>
+</table></div><p>The last row matters. When a lecturer says “morally, this is just the central limit theorem” or “roughly speaking”, the sentence is a guide to intuition and is <em>not</em> a statement you can cite. Mark such sentences in your notes with a wavy line, so that you do not later mistake them for theorems.</p>
+<h3>Sentences for your own uncertainty</h3>
+<p>You need the same range when you speak or write about your results. These patterns state a claim exactly as strongly as the evidence allows.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Evidence you have</th>
+<th>A sentence that matches it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A proof</td>
+<td>“We show that ...” / “It follows that ...”</td>
+</tr>
+<tr>
+<td>One dataset, one seed</td>
+<td>“On this dataset, with this seed, the error was 0.12.”</td>
+</tr>
+<tr>
+<td>Several seeds</td>
+<td>“Over ten seeds the error ranged from 0.10 to 0.15.”</td>
+</tr>
+<tr>
+<td>A confidence interval</td>
+<td>“A 95 percent confidence interval for the difference is 0.01 to 0.07.”</td>
+</tr>
+<tr>
+<td>A pattern without a test</td>
+<td>“The plot suggests that ...” / “This is consistent with ...”</td>
+</tr>
+<tr>
+<td>A plausible cause, not tested</td>
+<td>“One possible explanation is ...” / “We did not test whether ...”</td>
+</tr>
+<tr>
+<td>No evidence against</td>
+<td>“We found no evidence of ...” (not “there is no ...”)</td>
+</tr>
+</tbody>
+</table></div><p>Two cautions. “This is consistent with” is the everyday meaning of <em>consistent</em> (it does not contradict), and it is weaker than it sounds: data are consistent with many explanations. And “we found no evidence of a difference” is not “there is no difference”. The first reports your study. The second is a claim about the world that a small study cannot support.</p>
+<div class="quiz-box" id="quiz3"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A lecturer says: “The lasso recovers the true support, at least morally, when the design is nice.” You want to use this in your project report. What is the status of the sentence?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>A theorem that you may cite, with “nice” as its assumption.</span></button><template>“Nice” is not a mathematical condition and “morally” signals that precision is being left out. There is a theorem behind the sentence, but this is not its statement.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>An empirical finding from the lecturer’s experiments.</span></button><template>Nothing in the sentence refers to data or experiments. The words “morally” and “nice” mark an informal summary of a theoretical result.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>A heuristic summary. Before using it you must find the exact statement: which condition on the design, which sample size, and with what probability.</span></button><template>“At least morally” and “nice” both announce that conditions are omitted. The right next step is a question or a look at the notes: “Which condition on the design do we need?”</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>A definition of the word “support”.</span></button><template>A definition would have the form “we say that ... if” or “is called”. This sentence makes a claim about what the lasso does.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz4"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Which sentence states a result at the right strength for this evidence: one train and test split, one random seed, model A has test error 0.118 and model B has 0.124, on 500 test points?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>“Model A is better than model B.”</span></button><template>This is a general claim. Three errors fewer out of 500, on one split with one seed, is weak evidence for it.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>“Model A significantly outperforms model B.”</span></button><template>“Significantly” announces a statistical test that was not done.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>“There is no difference between the models.”</span></button><template>Failing to see a clear difference in one small comparison does not show that none exists.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">D</span><span>“On this split, model A had a test error of 0.118 and model B 0.124, three errors fewer out of 500. One split and one seed do not show that the difference would appear again.”</span></button><template>It reports what was measured and names the limitation. To put a number on the uncertainty you would compare the two models’ predictions point by point.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 2</div><h4>Label the parts</h4><p>Label each numbered phrase of the statement below as objects, definition, assumption, quantifier, conclusion, or scope. Then answer: does the statement promise anything for $n = 30$? You can label the phrases without knowing the objects in them. <a href="inference.html#likelihood">Likelihood and information</a> explains the maximum likelihood estimator and the Fisher information.</p>
+<p>“(1) Let $\hat\theta_n$ be the maximum likelihood estimator from $n$ i.i.d. observations. (2) Suppose the model is correctly specified (3) and the usual regularity conditions hold. (4) Write $I(\theta)$ for the Fisher information of one observation. (5) Then, as $n$ tends to infinity, (6) $\sqrt n(\hat\theta_n - \theta)$ converges in distribution to a normal distribution with mean zero and variance $I(\theta)^{-1}$. (7) In general the convergence can be slow when $\theta$ is near the boundary of the parameter space.”</p>
+<details class="sol"><summary>Show a solution</summary><p>(1) Objects: it names the estimator. (2) Assumption: the data really come from a member of the model family. (3) Assumption, but unstated in content: “the usual regularity conditions” is a pointer to a list (smoothness of the likelihood, an identifiable parameter, an interior parameter value, finite and positive Fisher information) that you must look up before you rely on the result. (4) Definition: a name for a quantity, no claim. (5) Quantifier: a limit in $n$. (6) Conclusion: asymptotic normality with a stated variance. (7) Scope: a warning about where the approximation is poor.</p>
+<p>For $n = 30$ the statement promises nothing. It describes a limit. Whether the normal approximation is good at $n = 30$ depends on the model and on $\theta$, and phrase (7) says explicitly that it can be poor. A question that fits: “Is there a finite-sample version of this result, or a rule for when the approximation is acceptable?” The exercise also shows why phrase (3) deserves a mark in your notes: two of the most important conditions of the theorem are hidden inside the word “usual”.</p>
+</details></div></section><section id="words" data-tag=""><div class="section-number">04</div><h2>Ordinary words with exact meanings</h2><p>The hardest vocabulary in statistics is not the long words. Nobody thinks they understand “heteroscedasticity” without looking it up. The hard words are short and familiar: you know them from everyday English, so you do not notice that the lecturer is using a different, exact meaning. This page calls them <strong>false friends</strong>: familiar words whose everyday meaning misleads you. They matter most when you read the results sentence of a paper or hear a lecturer summarise a result, because one adjective then carries the whole claim. Several of the exact meanings use the words test, null hypothesis and p-value, which <a href="week4.html#permutation">Permutation tests</a> and <a href="inference.html#tests">Intervals and tests</a> explain.</p>
+<details class="reveal"><summary><span class="rv-tag">Predict first</span>A paper says: “The effect of the treatment was significant, and the estimator is robust and efficient.” How many of the three adjectives have their everyday meaning?<span class="rv-hint">Commit to an answer, then open</span></summary><div class="rv-body"><p>None. <em>Significant</em> means that a test rejected a null hypothesis at a chosen level. It says nothing about whether the effect is large or important. <em>Robust</em> means that the estimator still behaves well when some stated assumption fails, and you must ask which assumption. <em>Efficient</em> means that the estimator has the smallest possible variance in a stated class, such as unbiased estimators, at least asymptotically. It has nothing to do with speed or cost of computation.</p>
+</div></details><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Word</th>
+<th>Everyday meaning</th>
+<th>Meaning in statistics</th>
+<th>A check question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>significant</strong></td>
+<td>important, large</td>
+<td>A test rejected the null hypothesis at a stated level (for example, p-value below 0.05). With a large sample a tiny effect can be significant.</td>
+<td>“How large is the effect, and what is its interval?”</td>
+</tr>
+<tr>
+<td><strong>bias</strong></td>
+<td>prejudice, unfairness</td>
+<td>$\mathbb{E}\hat\theta - \theta$: the difference between the average of an estimator over samples and its target. Also, in neural networks, the constant term $b$.</td>
+<td>“Bias of which estimator, for which target?”</td>
+</tr>
+<tr>
+<td><strong>risk</strong></td>
+<td>danger</td>
+<td>Expected loss, $\mathbb{E}\,\ell(f(X),Y)$. A number to minimise.</td>
+<td>“With respect to which loss and which distribution?”</td>
+</tr>
+<tr>
+<td><strong>consistent</strong></td>
+<td>not contradicting; steady</td>
+<td>An estimator that converges in probability to its target as $n \to \infty$.</td>
+<td>“Consistent for what, and under which assumptions?”</td>
+</tr>
+<tr>
+<td><strong>normal</strong></td>
+<td>usual, ordinary</td>
+<td>Having a Gaussian distribution. In linear algebra: perpendicular (“normal vector”, “normal equations”).</td>
+<td>“Normal as in Gaussian?”</td>
+</tr>
+<tr>
+<td><strong>efficient</strong></td>
+<td>fast, not wasteful</td>
+<td>Having the smallest variance attainable in a stated class of estimators, for example unbiased estimators that reach the Cramer-Rao lower bound, often only asymptotically.</td>
+<td>“Efficient in the statistical or the computational sense?”</td>
+</tr>
+<tr>
+<td><strong>confidence</strong></td>
+<td>a feeling of certainty</td>
+<td>A property of a procedure: an interval built this way contains the true value in a stated fraction of repeated samples.</td>
+<td>“Is that a confidence interval or a credible interval?”</td>
+</tr>
+<tr>
+<td><strong>robust</strong></td>
+<td>strong, healthy</td>
+<td>Not much affected when a stated assumption fails: outliers, a wrong model, heavy tails.</td>
+<td>“Robust to what?”</td>
+</tr>
+<tr>
+<td><strong>power</strong></td>
+<td>strength, electricity</td>
+<td>The probability that a test rejects when the null hypothesis is false, for a given alternative.</td>
+<td>“Power against which alternative?”</td>
+</tr>
+<tr>
+<td><strong>error</strong></td>
+<td>a mistake</td>
+<td>The difference between an estimate and the truth, or the noise term $\varepsilon$ in a model. No one made a mistake.</td>
+<td>“Estimation error or noise term?”</td>
+</tr>
+<tr>
+<td><strong>population</strong></td>
+<td>the people of a country</td>
+<td>The distribution, or the full set of units, from which the data are drawn.</td>
+<td>“What is the population here?”</td>
+</tr>
+<tr>
+<td><strong>likelihood</strong></td>
+<td>probability, chance</td>
+<td>The probability (or density) of the observed data, read as a function of the parameter. It is not the probability that the parameter is right.</td>
+<td>“Likelihood of the data under which parameter?”</td>
+</tr>
+<tr>
+<td><strong>regression</strong></td>
+<td>going backwards</td>
+<td>A model for how an outcome depends on inputs, most often for its conditional mean.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>independent</strong></td>
+<td>free, separate</td>
+<td>$\mathbb{P}(A \cap B) = \mathbb{P}(A)\mathbb{P}(B)$. Also “independent variable”, an input of a model, which is a different use.</td>
+<td>“Independent of what?”</td>
+</tr>
+<tr>
+<td><strong>moment</strong></td>
+<td>a short time</td>
+<td>$\mathbb{E}X^k$. “Finite second moment” means $\mathbb{E}X^2 &lt; \infty$.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>support</strong></td>
+<td>help</td>
+<td>The smallest closed set that has probability 1 under a distribution, or the set of non-zero coefficients.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div><h3>Sample and samples</h3>
+<p>One pair causes confusion between fields. In statistics, <strong>a sample</strong> is the whole dataset: “a sample of size $n$” contains $n$ observations, and “two samples” means two datasets, as in a two-sample test. In machine learning, each observation is often called <strong>a sample</strong>, so “ten thousand samples” means ten thousand observations. When someone says “we used 50 samples”, ask: “Fifty observations, or fifty datasets?”</p>
+<h3>Four phrases about how sure</h3>
+<p>These four phrases sound similar and differ exactly.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Phrase</th>
+<th>Exact meaning</th>
+<th>What it does not mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>almost surely</strong> (a.s.)</td>
+<td>With probability exactly 1. The exceptions form an event of probability 0.</td>
+<td>“Very probably”. It is not a hedge.</td>
+</tr>
+<tr>
+<td><strong>with probability at least $1-\delta$</strong></td>
+<td>The event has probability $\ge 1-\delta$ for the stated $\delta$. Usually the bound gets weaker as $\delta$ gets smaller.</td>
+<td>That the event is certain. It fails for a fraction up to $\delta$ of samples.</td>
+</tr>
+<tr>
+<td><strong>with high probability</strong> (w.h.p.)</td>
+<td>Depends on the speaker. Usually either “with probability at least $1-\delta$ for a small $\delta$ that appears in the bound” or “with probability tending to 1 as $n \to \infty$”.</td>
+<td>A fixed number. Always ask which of the two is meant.</td>
+</tr>
+<tr>
+<td><strong>in expectation</strong> / <strong>on average</strong></td>
+<td>The mean over samples satisfies the statement.</td>
+<td>That it holds for most samples. A mean can be dominated by rare large values.</td>
+</tr>
+</tbody>
+</table></div><p>“Almost surely” surprises many students. In everyday English “almost” weakens a statement. In probability, “almost surely” is as strong as a random statement can be: the event fails only on a set of probability zero. A fair coin tossed for ever shows heads at least once almost surely. The sequence of all tails is possible in the sense that it is a sequence, and it has probability zero.</p>
+<h3>Two phrases about what is being ignored</h3>
+<p><strong>Up to constants.</strong> “The error is $1/\sqrt n$ up to constants” means: there is a constant $C$, not depending on $n$, such that the error is at most $C/\sqrt n$. The same idea is written $\lesssim$ or $O(\cdot)$. “The rate is $1/\sqrt n$ up to constants” usually says more: the error is also at least a constant times $1/\sqrt n$. The phrase hides what $C$ depends on. It might depend on the dimension, the noise level, or $\delta$, and a “constant” of $10^6$ is still a constant. The check question is always: “Constant with respect to what?” “Up to logarithmic factors” additionally ignores powers of $\log n$.</p>
+<p><strong>Without loss of generality</strong> (WLOG). “Without loss of generality, assume $\mu = 0$” means: I will prove only the case $\mu = 0$, and the general case follows from it by an easy step that I am not showing (here: subtract $\mu$ from every variable). It is a claim, and occasionally a wrong one. When you read it, pause and find the easy step. If you cannot, that is a good question: “Why is it enough to consider mean zero?”</p>
+<div class="viz-panel" id="w-eng-cover"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>What the word “confidence” promises</h4></div><div id="eng-cover-c"></div><div class="controls" id="eng-cover-m"></div><div id="eng-cover-v"></div><div class="status" id="eng-cover-s" aria-live="polite"></div>
+<script>(()=>{let level=.95,n=25,seed=1;const K=40,erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y},Phi=x=>.5*(1+erf(x/Math.SQRT2)),zq=q=>{let a=0,b=6;for(let i=0;i<50;i++){const m=(a+b)/2;if(Phi(m)<q)a=m;else b=m}return(a+b)/2};
+function draw(){const r=DS.rng(900+seed),z=zq(1-(1-level)/2),half=z/Math.sqrt(n),M=Array.from({length:K},()=>{let s=0;for(let i=0;i<n;i++)s+=r.n();return s/n}),s=DS.svg('eng-cover-v',640,356,'Forty confidence intervals from forty simulated samples'),X=u=>320+u/2*300,cl=u=>Math.max(-2.06,Math.min(2.06,u));let miss=0,cut=0;[-2,-1.5,-1,-.5,0,.5,1,1.5,2].forEach(t=>{DS.el(s,'line',{x1:X(t),x2:X(t),y1:22,y2:310,stroke:DS.C.line,'stroke-width':1});DS.el(s,'text',{x:X(t),y:324,'text-anchor':'middle','font-size':12,fill:DS.C.muted},DS.fmt(t,1))});
+DS.el(s,'line',{x1:320,x2:320,y1:22,y2:304,stroke:DS.C.green,'stroke-width':2});DS.el(s,'text',{x:320,y:14,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:DS.C.green},'true mean 0 (fixed, unknown to the analyst)');
+M.forEach((m,k)=>{const y=28+k*6.9,out=Math.abs(m)>half;miss+=out;DS.el(s,'line',{x1:X(cl(m-half)),x2:X(cl(m+half)),y1:y,y2:y,stroke:out?DS.C.red:DS.C.blue,'stroke-width':out?3:1.8,'stroke-dasharray':out?'5 3':'none'});const col=out?DS.C.red:DS.C.blue;if(m-half<-2.06){cut++;DS.el(s,'path',{d:`M${X(-2.06)-7} ${y}l7 -3v6z`,fill:col})}if(m+half>2.06){cut++;DS.el(s,'path',{d:`M${X(2.06)+7} ${y}l-7 -3v6z`,fill:col})}DS.el(s,'circle',{cx:X(m),cy:y,r:2.4,fill:col});});
+DS.el(s,'text',{x:6,y:348,'font-size':12.5,fill:DS.C.blue,'font-weight':600},'solid blue: interval contains the true mean');DS.el(s,'text',{x:634,y:348,'text-anchor':'end','font-size':12.5,fill:DS.C.red,'font-weight':600},'dashed red: interval misses it');
+DS.$('eng-cover-s').innerHTML=`Each line comes from one sample of ${n} independent observations from a normal distribution with mean 0 and standard deviation 1. Its ${DS.fmt(100*level,0)}% interval is the sample mean plus or minus ${DS.fmt(z,2)}/&radic;${n} = ${DS.fmt(half,3)}, so every interval has width <b>${DS.fmt(2*half,3)}</b> on the fixed scale${cut?' (a triangle marks an end outside the frame)':''}. The top one runs from ${DS.fmt(M[0]-half,2)} to ${DS.fmt(M[0]+half,2)}. <b>${miss} of ${K}</b> intervals miss the true mean; the procedure misses ${DS.fmt(100*(1-level),0)}% of the time in the long run, which would be ${DS.fmt(K*(1-level),1)} of ${K} on average. <b>Confidence</b> describes this long-run behaviour. For one computed interval, the true mean is either inside or outside.`}
+DS.slider('eng-cover-c',{label:'Confidence level',min:.5,max:.99,step:.01,value:level,fmt:u=>DS.fmt(100*u,0)+'%',on:u=>{level=u;draw()}});DS.slider('eng-cover-c',{label:'Observations per sample',min:5,max:200,step:5,value:n,fmt:u=>DS.fmt(u,0),on:u=>{n=u;draw()}});
+const B=[1,2,3,4].map(k=>DS.button('eng-cover-m','Samples '+'ABCD'[k-1],()=>{seed=k;B.forEach((b,j)=>b.classList.toggle('on',j===k-1));draw()}));B[0].classList.add('on');draw()})()</script>
+<div class="viz-cap"><p>Simulated samples. Count the dashed red intervals at 95%, then press the other three sample buttons: the number of misses changes from one set of samples to the next, around 2 in 40. Lower the level to 60% and count again. Then raise the observations per sample and read the width in the status line: the intervals get shorter. The long-run share that misses stays the same, and the count among these 40 still moves by chance.</p>
+</div></div><p>The widget shows why “we are 95 percent confident that the mean lies between 2.1 and 2.9” is a delicate sentence. The 95 percent is a property of the method over many samples. For the one interval you computed, the true mean is inside or it is not, and nothing random remains. A careful spoken form is: “A 95 percent confidence interval for the mean is 2.1 to 2.9.” It names the procedure and makes no probability claim about this particular interval (<a href="inference.html#tests">Intervals and tests</a>).</p>
+<div class="quiz-box" id="quiz5"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A study with 7 million users, half of whom saw each colour, reports: “The new button colour had a significant effect on clicks (p = 0.002). The click rate rose from 3.10 percent to 3.14 percent.” A manager says: “Significant! Ship it everywhere, this is a big win.” Which reply uses the word correctly?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>“Yes: p = 0.002 means the effect is large.”</span></button><template>The p-value measures how surprising the data would be if there were no effect. It is small here because the sample is huge, not because the effect is large.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>“No: an increase of 0.04 percentage points cannot be significant.”</span></button><template>It can, and here it is. With millions of users a very small difference is distinguishable from zero. Significance is about detectability.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>“Significant means we can distinguish the effect from zero. Its size is 0.04 percentage points, and whether that matters is a separate, practical question.”</span></button><template>Statistical significance and practical importance are different properties. The report should give the effect size and an interval, and the decision should rest on those.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>“The result is not robust.”</span></button><template>Robustness concerns what happens when an assumption fails. Nothing in the report speaks about assumptions.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><p>Check the numbers of the button report yourself. The test compares two proportions. The standard error in the code is the standard deviation of an estimate over repeated samples (<a href="week4.html#sampling">Sampling distributions</a>).</p>
+<figure class="code"><figcaption><span>The button experiment: tiny and significant</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">from</span> scipy.stats <span class="kw">import</span> norm
+n = <span class="num">3_500_000</span>                                             <span class="com"># users who saw each colour</span>
+p_old, p_new = <span class="num">0.0310</span>, <span class="num">0.0314</span>
+pooled = (p_old + p_new) / <span class="num">2</span>
+se = np.sqrt(<span class="num">2</span> * pooled * (<span class="num">1</span> - pooled) / n)               <span class="com"># standard error of the difference</span>
+z = (p_new - p_old) / se
+<span class="fn">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">difference </span><span class="str">{</span>p_new - p_old<span class="str">:</span><span class="str">.4f</span><span class="str">}</span><span class="str">   standard error </span><span class="str">{</span>se<span class="str">:</span><span class="str">.5f</span><span class="str">}</span><span class="str">   z = </span><span class="str">{</span>z<span class="str">:</span><span class="str">.2f</span><span class="str">}</span><span class="str">   two-sided p = </span><span class="str">{</span><span class="num">2</span> * norm.sf(z)<span class="str">:</span><span class="str">.4f</span><span class="str">}</span><span class="str">&quot;</span>)
+<span class="fn">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">95% interval for the difference: </span><span class="str">{</span>p_new - p_old - <span class="num">1.96</span> * se<span class="str">:</span><span class="str">.5f</span><span class="str">}</span><span class="str"> to </span><span class="str">{</span>p_new - p_old + <span class="num">1.96</span> * se<span class="str">:</span><span class="str">.5f</span><span class="str">}</span><span class="str">&quot;</span>)</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">difference 0.0004   standard error 0.00013   z = 3.04   two-sided p = 0.0023
+95% interval for the difference: 0.00014 to 0.00066</pre></div></figure><p>Say it aloud: “The click rate rose by zero point zero four percentage points. The difference is about three standard errors from zero, so it is significant at the five percent level. A ninety-five percent confidence interval for the difference runs from about zero point zero one to zero point zero seven percentage points.”</p>
+<div class="quiz-box" id="quiz6"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A theorem in your notes reads: “With probability at least $1 - \delta$, $|\bar X_n - \mu| \le \sqrt{\log(2/\delta)/(2n)}$.” A classmate summarises it as: “So the error is almost surely below $\sqrt{\log(2/\delta)/(2n)}$.” What is wrong?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Nothing: “with probability at least $1-\delta$” and “almost surely” are two ways to say the same thing.</span></button><template>Almost surely means probability exactly 1. The theorem allows the bound to fail with probability up to $\delta$.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>“Almost surely” means with probability 1, which is stronger than the theorem. The bound may fail for a fraction up to $\delta$ of samples, and making $\delta$ smaller makes the bound wider.</span></button><template>The two phrases differ exactly by the allowed failure probability. There is a trade-off inside the theorem: more certainty costs a larger bound, through $\log(2/\delta)$.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>The summary is too weak: the theorem holds for every sample.</span></button><template>A statement for every sample would have no $\delta$ in it. The $\delta$ is an upper bound on the probability of the samples for which the bound fails.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>“Almost surely” can only be used for limits as $n \to \infty$.</span></button><template>It is often used for limits, but it can describe any event of probability 1. The problem here is the probability, not the limit.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz7"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A speaker says: “We trained on a thousand samples and report the mean over five samples.” You want to reproduce the experiment. What must you ask?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Nothing: a sample is always one observation.</span></button><template>In statistical usage a sample is a whole dataset. The sentence uses the word twice, and the two uses probably differ.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>Whether the samples were normal.</span></button><template>The distribution of the data is a different question. The ambiguity here is what one “sample” is.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>Whether “mean” is the arithmetic mean.</span></button><template>That is rarely in doubt. The unclear word is “samples”.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">D</span><span>“Is that a thousand observations per training set, and five independent datasets or five random seeds?”</span></button><template>“Samples” may mean observations in the first use and datasets, splits or seeds in the second. Reproduction needs the number of observations and what was repeated.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 3</div><h4>Rewrite four sentences</h4><p>Each sentence uses a technical word in its everyday sense, or hides something. Rewrite it so that a statistician could not misread it. Invent reasonable details where you need them.</p>
+<ol>
+<li>“Our estimator is very consistent: it gave almost the same value on three datasets.”</li>
+<li>“The algorithm is efficient, so we recommend it.”</li>
+<li>“The error is $O(1/n)$, so with $n = 100$ the error is about 0.01.”</li>
+<li>“The difference between the groups was not significant, so the treatment has no effect.”</li>
+</ol>
+<details class="sol"><summary>Show a solution</summary><ol>
+<li>
+<p><em>Consistent</em> is a property as $n \to \infty$, not agreement between three datasets. Rewrite: “The estimates on three datasets were 2.31, 2.28 and 2.35, a range of 0.07.” If you mean stability, say stable, and give the numbers.</p>
+</li>
+<li>
+<p><em>Efficient</em> has two meanings. Rewrite for the one you mean: “The algorithm runs in time proportional to $n\log n$, against $n^2$ for the alternative” (computational), or “The estimator attains the Cramer-Rao lower bound asymptotically” (statistical).</p>
+</li>
+<li>
+<p>$O(1/n)$ means “at most $C/n$ for some constant $C$ and all large $n$”. It gives no number until $C$ is known. Rewrite: “The error is at most $C/n$ for a constant $C$ that depends on the noise variance. In our simulation with $n = 100$ the measured error was 0.04.” The original sentence silently set $C = 1$.</p>
+</li>
+<li>
+<p>Failing to reject is not evidence of absence, especially in a small study. Rewrite: “The estimated difference was 1.2 units, with a 95 percent confidence interval from $-0.8$ to 3.2. The data do not distinguish the effect from zero, and they are also compatible with an effect as large as 3.” The interval shows what the study could and could not exclude.</p>
+</li>
+</ol>
+<p>The pattern in all four: replace the adjective by the number or the definition behind it. An adjective lets the reader choose the meaning. A number does not.</p>
+</details></div></section><section id="lecture" data-tag=""><div class="section-number">05</div><h2>Following a fifty-minute lecture</h2><p>A lecture in mathematical statistics moves faster than you can write, in a language that costs you effort. You cannot fix this by concentrating harder for fifty minutes. You fix it by deciding in advance what to catch and what to let go.</p>
+<h3>Before: fifteen minutes that change the hour</h3>
+<ul>
+<li><strong>Read the statement of the main result</strong>, not the proofs. If notes or slides are available, find the two or three theorems and read them with the anatomy table: objects, assumptions, conclusion.</li>
+<li><strong>Make a notation list.</strong> Write down each symbol and its meaning on one page. In the lecture you will not have time to wonder what $\mathcal{F}$ is.</li>
+<li><strong>Prepare one question.</strong> Choose an assumption and write: “Where is this used?” If the lecture answers it, cross it out. If not, you have a question ready.</li>
+</ul>
+<h3>During: catch the structure, not the sentences</h3>
+<p>Lecturers announce the structure with fixed phrases called <strong>signposts</strong>. They tell you what kind of sentence is coming.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>You hear</th>
+<th>It means</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“The goal today is ...” / “What we want to show is ...”</td>
+<td>The destination</td>
+<td>Write it at the top of the page</td>
+</tr>
+<tr>
+<td>“Recall that ...” / “As we saw last time ...”</td>
+<td>Old material, needed now</td>
+<td>Note the name. Look it up later if needed</td>
+</tr>
+<tr>
+<td>“The key idea is ...” / “The point is ...” / “The trick is ...”</td>
+<td>The one step that is not routine</td>
+<td>Write the whole sentence. Mark it with a star</td>
+</tr>
+<tr>
+<td>“Here is where we use ...”</td>
+<td>An assumption enters</td>
+<td>Write the assumption in the margin beside this line</td>
+</tr>
+<tr>
+<td>“It is not hard to see that ...” / “One can check ...”</td>
+<td>A step is being skipped</td>
+<td>Write “(skipped)” and continue</td>
+</tr>
+<tr>
+<td>“Note that ...” / “Observe that ...”</td>
+<td>A fact needed two lines later</td>
+<td>Write it</td>
+</tr>
+<tr>
+<td>“In other words ...” / “That is to say ...”</td>
+<td>The same thing again, more simply</td>
+<td>Listen. This is your second chance</td>
+</tr>
+<tr>
+<td>“On the other hand ...” / “However ...”</td>
+<td>A limitation or a contrast</td>
+<td>Write it. Limitations are examined</td>
+</tr>
+<tr>
+<td>“Roughly speaking ...” / “Morally ...”</td>
+<td>Intuition, not a statement</td>
+<td>Wavy underline</td>
+</tr>
+<tr>
+<td>“To summarise ...” / “The takeaway is ...”</td>
+<td>The lecturer’s own summary</td>
+<td>Write it word for word</td>
+</tr>
+<tr>
+<td>“Any questions?”</td>
+<td>A pause of about three seconds</td>
+<td>Ask the question you prepared</td>
+</tr>
+</tbody>
+</table></div><p>A page of notes with a fixed layout makes this manageable. Draw it before the lecture starts.</p>
+<pre class="term-out" tabindex="0">+------------------+-----------------------------------------------+
+| ASSUMPTIONS      |  Date, topic, goal of the lecture             |
+| (as they are     +-----------------------------------------------+
+|  spoken)         |  MAIN LINE                                    |
+|                  |  statement of each result, in symbols         |
+| 1. independent   |  * key idea of each proof, one sentence       |
+| 2. bounded       |  (skipped) where a step was left out          |
+| 3. ...           |  ~~~ under anything said &quot;roughly&quot;            |
+|                  |                                               |
++------------------+-----------------------------------------------+
+| QUESTIONS        |  SUMMARY (write within one hour, 3 sentences) |
+| ? where is 2     |  1. What was shown                            |
+|   used           |  2. Under which assumptions                   |
+| ? const depends  |  3. What it is good for                       |
+|   on d           |                                               |
++------------------+-----------------------------------------------+</pre><p>The left column is the important one. Assumptions are spoken once and used silently for the rest of the hour. If they are in the margin, you can check each step against them.</p>
+<p><strong>When you are lost</strong>, and you will be, do not try to recover the lost step. Leave a gap, write the <em>next</em> statement that the lecturer puts on the board, and continue from there. A mathematical lecture restarts every time a new statement begins. A student who keeps struggling with minute 12 misses minutes 13 to 20 as well.</p>
+<h3>After: one hour, three sentences</h3>
+<p>Within an hour of the lecture, fill the summary box: what was shown, under which assumptions, what it is good for. Then fill the gaps you marked “(skipped)” from the notes or with a classmate. The three sentences are worth more than a clean copy of the board. They are also what you would say if someone asked, “What was the lecture about?”</p>
+<h3>Practice: an assumption hunt</h3>
+<p>Read the passage once at speaking pace. Then do the exercise below it without looking back more than once.</p>
+<div class="info-box "><div class="info-label">Note</div><p class="box-title">Practice passage 2 (written for practice)</p><p>“So today the goal is a bound for the sample mean that holds for every n, not just in the limit. Recall that last time the central limit theorem gave us a normal approximation, but said nothing about a fixed sample size. So. Let X one through X n be independent. I am not assuming they have the same distribution. What I do need is that they are bounded, say each X i takes values in the interval from zero to one. Write X bar for their average and mu for the expectation of X bar. Then for every t greater than zero, the probability that X bar deviates from mu by at least t is at most two exp of minus two n t squared. This is Hoeffding’s inequality. The key idea of the proof is to bound the moment generating function of each bounded variable, and here is where we use independence: the moment generating function of the sum factorises into a product. Roughly speaking, bounded variables behave like Gaussians with variance at most one quarter. Note that nothing here depends on the dimension or on the particular distribution. On the other hand, if the variables are unbounded, even with finite variance, this argument breaks down, and one needs a different condition on the tails. In other words: independence plus boundedness gives exponential concentration at every sample size.”</p>
+</div><div class="exercise"><div class="ex-label">Exercise 4</div><h4>Assumption hunt</h4><p>From passage 2, without the text in front of you if you can: (a) List every assumption, and for each say whether the lecturer said where it is used. (b) List one thing the lecturer explicitly did <em>not</em> assume. (c) Write the conclusion in symbols. (d) Which sentence is intuition and not a statement? (e) Write the three-sentence summary. (f) Write one question you could ask.</p>
+<details class="sol"><summary>Show a solution</summary><p>(a) Two assumptions. <em>Independence</em>: the lecturer said where it is used (“here is where we use independence: the moment generating function of the sum factorises”). <em>Boundedness in $[0,1]$</em>: used to bound the moment generating function of each variable (“the key idea”). The positivity of $t$ is a range for a parameter, not an assumption on the data.</p>
+<p>(b) Identical distribution: “I am not assuming they have the same distribution.” Also not assumed: anything about the dimension or the shape of the distribution.</p>
+<p>(c) For every $t &gt; 0$: $\ \mathbb{P}\big(|\bar X - \mu| \ge t\big) \le 2\exp(-2nt^2)$, where $\mu = \mathbb{E}\bar X$.</p>
+<p>(d) “Roughly speaking, bounded variables behave like Gaussians with variance at most one quarter.” The words “roughly speaking” mark it. It explains why the exponent has the form it has, and it is not a claim you can cite.</p>
+<p>(e) One version: “Hoeffding’s inequality bounds the probability that the average of $n$ variables deviates from its mean by at least $t$ by $2\exp(-2nt^2)$. It needs independence and values in $[0,1]$, and not identical distributions. Unlike the central limit theorem it holds at every sample size, and it fails as an argument for unbounded variables.”</p>
+<p>(f) Possible questions: “If the variables take values in an interval from a to b, how does the bound change?” (consequence), “Is boundedness necessary, or is there a weaker condition on the tails?” (assumption), “Could we see the bound for n equal to 100 and t equal to 0.1?” (example). The passage itself invites the second one with “one needs a different condition on the tails” (<a href="highdim.html#exponential">Exponential bounds</a>).</p>
+</details></div><p>The next widget lets you remove assumptions from a statement and watch the conclusion fail. The statement is the law of large numbers: if $X_1, X_2, \dots$ are independent and identically distributed with a finite mean, then their running average converges to that mean almost surely.</p>
+<div class="viz-panel" id="w-eng-hunt"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>Remove an assumption and watch the conclusion</h4></div><div class="controls" id="eng-hunt-m" style="margin:0 0 .6rem"></div><p class="legend">Each solid line is the running average of one sequence. Dashed green: the number in the statement, 1. A triangle marks where a line leaves the frame.</p><div id="eng-hunt-v"></div><div class="status" id="eng-hunt-s" aria-live="polite"></div>
+<script>(()=>{let mode=0;const N=2000,LO=-1,HI=4,names=['All three assumptions hold','Remove: independent','Remove: identically distributed','Remove: finite mean'];
+function path(seed){const r=DS.rng(seed),one=()=>mode===3?1+Math.tan(Math.PI*(r.u()-.5)):r.exp(1),first=one(),out=[];let sum=0;for(let i=1;i<=N;i++){let x=mode===1?first:one();if(mode===2&&i>N/4)x+=2;sum+=x;if(i%10===0||i<10)out.push([i,sum/i])}return out}
+function draw(){const P=[1,2,3,4,5].map(k=>path(40+k)),p=DS.plot('eng-hunt-v',{x:[1,N],y:[LO,HI],h:300,xlog:true,xlabel:'number of observations n (logarithmic scale)',ylabel:'average of the first n',label:'Running averages of five simulated sequences'});
+p.hline(1,{color:DS.C.green,width:1.6,dash:'6 4',text:''});const cols=[DS.C.blue,DS.C.purple,DS.C.amber,DS.C.red,DS.C.ink];let left=0;
+P.forEach((q,k)=>{let run=[],was=false;const flush=()=>{if(run.length>1)p.line(run,{color:cols[k],width:1.7,opacity:.85});run=[]};
+q.forEach((u,j)=>{const inside=u[1]>=LO&&u[1]<=HI;if(inside){if(!run.length&&j>0){const v=q[j-1],e=v[1]>HI?HI:LO,f=(e-v[1])/(u[1]-v[1]);run.push([Math.exp(Math.log(v[0])+f*(Math.log(u[0])-Math.log(v[0]))),e])}run.push(u)}else{if(run.length){const v=q[j-1],e=u[1]>HI?HI:LO,f=(e-v[1])/(u[1]-v[1]);run.push([Math.exp(Math.log(v[0])+f*(Math.log(u[0])-Math.log(v[0]))),e]);flush()}else if(was&&(q[j-1][1]>HI)!==(u[1]>HI)){const v=q[j-1],at=e=>[Math.exp(Math.log(v[0])+(e-v[1])/(u[1]-v[1])*(Math.log(u[0])-Math.log(v[0]))),e];p.line([at(v[1]>HI?HI:LO),at(u[1]>HI?HI:LO)],{color:cols[k],width:1.7,opacity:.85})}if(!was||j===q.length-1){const up=u[1]>HI,x=p.X(u[0]),y=p.Y(up?HI:LO);DS.el(p.layer,'path',{d:up?`M${x-6} ${y+11} L${x} ${y+1} L${x+6} ${y+11} Z`:`M${x-6} ${y-11} L${x} ${y-1} L${x+6} ${y-11} Z`,fill:cols[k],stroke:'#fff','stroke-width':1})}}was=!inside});flush();if(q.some(u=>u[1]<LO||u[1]>HI))left++});
+const end=P.map(q=>q[q.length-1][1]),far=end.filter(u=>Math.abs(u-1)>.15).length,why=['The five averages settle near 1, as the law of large numbers says.',
+'Every observation equals the first one. Each observation still has the right distribution, and the average never moves: more data adds no information.',
+'After observation 500 every value is larger by 2. The observations no longer share one mean, so the target itself changes: the averages leave 1 and move towards 3.',
+'The observations come from a Cauchy distribution centred at 1. Its centre is not a mean, because no mean exists, and the average of n such observations is as spread out as one observation, for every n.'][mode],
+ask=['','Where does the proof use the assumption that the variables are independent?','What does the average estimate when the variables have different means?','Where does the proof use the assumption that the mean is finite?'][mode];
+DS.$('eng-hunt-s').innerHTML=`<b>${names[mode]}.</b> ${why} The averages at n = ${N} are ${end.map(u=>DS.fmt(u,2)).join(', ')}: <b>${far} of 5</b> are farther than 0.15 from 1.`+(left?` <b>${left} of 5</b> lines leave the frame at some point.`:'')+(ask?` A question for the lecturer: <b>&ldquo;${ask}&rdquo;</b>`:'')}
+const B=names.map((t,i)=>DS.button('eng-hunt-m',t,()=>{mode=i;B.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)});draw()}));B[0].classList.add('on');draw()})()</script>
+<div class="viz-cap"><p>Simulated sequences, five of them, with mean 1 when all assumptions hold. Press “Remove: independent” and read the status line: the five averages become five flat lines at different heights, and a triangle marks one that lies above the frame. Then remove “identically distributed”: the target itself moves. Then “finite mean”: the averages never settle. Each button suggests a different question.</p>
+</div></div><p>The same experiment in code, with a normal distribution and a Cauchy distribution, both centred at 1.</p>
+<figure class="code"><figcaption><span>An average that settles and one that does not</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">r = np.random.default_rng(<span class="num">2027</span>)
+normal, cauchy = <span class="num">1</span> + r.standard_normal(<span class="num">1_000_000</span>), <span class="num">1</span> + r.standard_cauchy(<span class="num">1_000_000</span>)
+<span class="kw">for</span> n <span class="kw">in</span> (<span class="num">100</span>, <span class="num">10_000</span>, <span class="num">1_000_000</span>):
+    <span class="fn">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">n = </span><span class="str">{</span>n<span class="str">:</span><span class="str">9,d</span><span class="str">}</span><span class="str">   average of normal: </span><span class="str">{</span>normal[:n].mean()<span class="str">:</span><span class="str">6.3f</span><span class="str">}</span><span class="str">   average of Cauchy: </span><span class="str">{</span>cauchy[:n].mean()<span class="str">:</span><span class="str">7.3f</span><span class="str">}</span><span class="str">&quot;</span>)</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">n =       100   average of normal:  0.884   average of Cauchy:   2.247
+n =    10,000   average of normal:  1.011   average of Cauchy:  -1.302
+n = 1,000,000   average of normal:  1.000   average of Cauchy:   0.912</pre></div></figure><p>Say it aloud: “The normal average converges to one. The Cauchy average does not converge, because the Cauchy distribution has no mean.” The Cauchy average at a million observations is no more reliable than at a hundred. Another seed gives quite different values.</p>
+<p>One caution about the widget. It shows that the conclusion <em>can</em> fail when an assumption is removed. It does not show that each assumption is necessary in the stated form. The law of large numbers also holds under weaker conditions than full independence, for example. “Is this assumption necessary, or only convenient for the proof?” is one of the best questions you can ask.</p>
+<div class="quiz-box" id="quiz8"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Twenty minutes into a lecture you realise that you did not understand the last three lines of a proof. The lecturer says “So that proves the lemma” and starts writing “Theorem 2”. Which response serves you best?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Reread your notes of the last three lines until they make sense.</span></button><template>While you reread, the statement of Theorem 2 passes, and you lose the one thing you most need from the next ten minutes.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>Stop writing and listen, hoping the proof will be repeated.</span></button><template>Proofs are rarely repeated. Without notes of the new statement you will be lost twice.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>Mark the gap, write down the statement of Theorem 2 with its assumptions, and return to the gap after the lecture or in a question.</span></button><template>A new statement is a restart point. Its assumptions and conclusion can be understood without the lost proof, and the gap can be filled later.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>Interrupt at once to ask for the last three lines again.</span></button><template>Asking for a whole passage to be repeated costs everyone time and often does not help. A specific question about one step, at the next pause, works better.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="asking" data-tag=""><div class="section-number">06</div><h2>Asking a question that gets an answer</h2><p>Many visiting students never ask a question in a lecture. The reasons are understandable: fear of bad English, fear that the question is stupid, a habit of not interrupting a teacher. Customs differ between lecturers, so find out on the first day whether questions are welcome during the lecture or at the end. In many small classes they are welcome at any time, and a lecturer may read silence as “everybody follows”. A short, specific question helps the whole room.</p>
+<p>A good question has three properties. It is <strong>anchored</strong>: it says which line or which object it is about. It is <strong>narrow</strong>: it can be answered in a sentence or two. And it shows <strong>what you already understood</strong>, so the answer can start from there.</p>
+<p>Compare:</p>
+<ul>
+<li>“I don’t understand.” (No anchor. The lecturer must guess.)</li>
+<li>“Can you explain the proof again?” (Too wide.)</li>
+<li>“In the second line, where does the factor of two come from?” (Anchored and narrow.)</li>
+</ul>
+<h3>Four kinds of question</h3>
+<p>Almost every useful question in a theory lecture is one of four kinds, and each kind points at one part of the statement.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Kind</th>
+<th>Points at</th>
+<th>Pattern</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clarifying</strong></td>
+<td>notation, objects</td>
+<td>“When you write ..., do you mean ...?” / “Is ... the same as ...?”</td>
+<td>“Is n the number of observations or the dimension?”</td>
+</tr>
+<tr>
+<td><strong>Assumption</strong></td>
+<td>conditions</td>
+<td>“Where do we use ...?” / “Is ... necessary?” / “What happens if ... fails?”</td>
+<td>“Where does the proof use independence?”</td>
+</tr>
+<tr>
+<td><strong>Example</strong></td>
+<td>the whole statement</td>
+<td>“Could you give an example where ...?” / “What does this look like for ...?”</td>
+<td>“What does the bound give for a fair coin and n equal to 100?”</td>
+</tr>
+<tr>
+<td><strong>Consequence</strong></td>
+<td>the conclusion</td>
+<td>“Does this imply ...?” / “How does ... scale with ...?” / “Is the rate optimal?”</td>
+<td>“Does this tell us how many samples we need?”</td>
+</tr>
+</tbody>
+</table></div><div class="viz-panel" id="w-eng-question"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>Build a question from the part you did not understand</h4></div><div class="controls" id="eng-question-a" style="margin:0 0 .4rem"></div><div class="controls" id="eng-question-b" style="margin:0 0 .4rem"></div><div class="controls" id="eng-question-c" style="margin:0 0 .6rem"></div><div id="eng-question-v"></div><div class="status" id="eng-question-s" aria-live="polite"></div>
+<script>(()=>{const S=[{name:'Law of large numbers',seg:[['X1, X2, ... and their','running average A(n)'],['independent, identically','distributed, finite mean mu'],['A(n) converges to mu','almost surely']],
+q:[[0,'when you write the running average, is that the average of the first n variables, or of all of them?','the meaning of a symbol, in one sentence. Ask it early: every later line depends on it.'],
+[1,'where does the proof use the assumption that the mean is finite?','the step that breaks without the assumption, and often a hint about how to weaken it.'],
+[1,'could you give an example of a distribution for which the average does not converge?','a counterexample to keep in mind, such as the Cauchy distribution, which makes the assumption concrete.'],
+[2,'does this result say how large n must be for the average to be within 0.1 of mu?','the limit of the theorem. Here the answer is no: a law of large numbers has no rate, and a concentration bound is needed.']]},
+{name:'Hoeffding bound',seg:[['X1, ..., Xn, their average A,','mu = E[A], a number t'],['independent, values in','[0, 1], and t > 0'],['P(|A - mu| >= t) is at','most 2 exp(-2 n t^2)']],
+q:[[0,'is mu the mean of each variable, or the mean of the average?','the exact definition. Here it is the mean of the average, because the variables may have different means.'],
+[1,'do the variables need the same distribution, or only independence and the bounds?','which assumptions are really used. Here independence and boundedness are enough.'],
+[1,'could we work out the bound for n equal to 100 and t equal to 0.1?','a number you can check: 2 exp(-2), about 0.27. A worked case shows whether the bound is useful at your sample size.'],
+[2,'if the probability must stay below 5 percent, how does the required n grow as t gets smaller?','the scaling law hidden in the formula: n grows like 1 over t squared, so halving t needs four times the data.']]},
+{name:'Least squares',seg:[['y = X beta + error, X fixed,','n rows, d columns'],['X has full column rank,','each error has mean zero'],['the least-squares','estimator is unbiased']],
+q:[[0,'is d the number of columns of X including the column of ones for the intercept?','a convention fixed. Counting conventions differ between books, and a wrong d changes every degrees-of-freedom formula.'],
+[1,'what goes wrong in the formula if two columns of X are identical?','the role of the rank assumption: X transpose X has no inverse, so the estimator is not unique.'],
+[1,'could you show a small case in which the errors do not have mean zero?','a concrete failure, for example a variable that was left out, and how far the estimator then is from beta on average.'],
+[2,'does unbiased mean that the estimate from my one sample is close to beta?','a consequence that is often assumed wrongly. Unbiased is a statement about the average over samples, and the variance can still be large.']]}],
+TYPE=['Clarify a symbol','Ask about an assumption','Ask for an example','Ask about a consequence'],OPEN=[['Plain','Could I ask a question:'],['After an interruption','Sorry to interrupt. Could I check something:'],['When you are lost','I am not sure I followed the last step. To check my understanding:']],HEAD=['what is given','what is assumed','what is concluded'];let a=0,b=1,c=0;
+const wrap=(t,m)=>{const L=[];let cur='';t.split(' ').forEach(w=>{if((cur+' '+w).trim().length>m){L.push(cur);cur=w}else cur=(cur+' '+w).trim()});if(cur)L.push(cur);return L};
+function draw(){const st=S[a],[tg,ques,gain]=st.q[b],s=DS.svg('eng-question-v',640,218,'A lecture statement and the question built from one of its parts'),E=DS.el;
+st.seg.forEach((g,i)=>{const x=6+i*212,on=i===tg;E(s,'rect',{x,y:4,width:204,height:82,rx:8,fill:on?'#fbf4e3':DS.C.paper,stroke:on?DS.C.amber:DS.C.line,'stroke-width':on?3:1.2});E(s,'text',{x:x+102,y:23,'text-anchor':'middle','font-size':12,'font-weight':700,fill:on?DS.C.red:DS.C.muted},HEAD[i]+(on?' (your target)':''));g.forEach((t,k)=>E(s,'text',{x:x+102,y:47+k*20,'text-anchor':'middle','font-size':13.5,fill:DS.C.ink},t))});
+const cx=6+tg*212+102;E(s,'path',{d:`M${cx} 88 L${cx} 112`,stroke:DS.C.amber,'stroke-width':3});E(s,'path',{d:`M${cx-8} 104 L${cx} 116 L${cx+8} 104 Z`,fill:DS.C.amber});
+const lines=wrap(OPEN[c][1]+' '+ques,74);E(s,'rect',{x:6,y:118,width:628,height:30+lines.length*21,rx:10,fill:'#fff',stroke:DS.C.blue,'stroke-width':1.8});E(s,'text',{x:20,y:137,'font-size':12,'font-weight':700,fill:DS.C.blue},TYPE[b].toUpperCase()+':  WHAT YOU SAY');lines.forEach((t,k)=>E(s,'text',{x:20,y:159+k*21,'font-size':14.5,'font-weight':600,fill:DS.C.ink},t));
+DS.$('eng-question-s').innerHTML=`Statement: <b>${st.name}</b>. The question points at <b>${HEAD[tg]}</b>. What a good answer gives you: ${gain}`}
+const mk=(id,labels,get,set)=>{const B=labels.map((t,i)=>DS.button(id,t,()=>{set(i);B.forEach((x,j)=>x.classList.toggle('on',j===i));draw()}));B[get()].classList.add('on')};
+mk('eng-question-a',S.map(x=>x.name),()=>a,i=>a=i);mk('eng-question-b',TYPE,()=>b,i=>b=i);mk('eng-question-c',OPEN.map(x=>x[0]),()=>c,i=>c=i);draw()})()</script>
+<div class="viz-cap"><p>Pick a statement, then press the four kinds of question in turn and watch which box of the statement each one points at. Read every finished question aloud. Then change the opening: the words before the colon change, and the question itself does not need to.</p>
+</div></div><p>The pattern “a short opening, then the question” is worth memorising, because the opening buys you a second to form the sentence.</p>
+<h3>Interrupting politely</h3>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Situation</th>
+<th>What you can say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>To get attention</td>
+<td>“Excuse me, could I ask a question?” / “Sorry, a quick question.”</td>
+</tr>
+<tr>
+<td>You missed something on the board</td>
+<td>“Sorry, what is the exponent in the last line?” / “Could you scroll back for a moment?”</td>
+</tr>
+<tr>
+<td>You did not hear</td>
+<td>“Sorry, could you say the last condition again?”</td>
+</tr>
+<tr>
+<td>The pace is too fast</td>
+<td>“Could you go through that last step once more, a little more slowly?”</td>
+</tr>
+<tr>
+<td>You want to check your understanding</td>
+<td>“Just to check: so the bound does not depend on the dimension?”</td>
+</tr>
+<tr>
+<td>You think there is a mistake</td>
+<td>“Should that be a minus sign in the exponent?” (a question, not an accusation)</td>
+</tr>
+<tr>
+<td>The answer did not help</td>
+<td>“Thank you. I think my question was a bit different: ...”</td>
+</tr>
+<tr>
+<td>You need more time than the lecture allows</td>
+<td>“Could I ask you about this after class?”</td>
+</tr>
+</tbody>
+</table></div><p>“Just to check: so ...” deserves special mention. You state what you understood, as a question. If you are right, the lecturer says “yes, exactly” and you have lost five seconds. If you are wrong, you find out at once. It is the cheapest question there is, and it works even when you could not form any other.</p>
+<p>“Should that be ...?” is the polite form for a suspected error on the board. Lecturers make sign errors, and they are glad to have them caught early. Say what you expected, and let the lecturer decide.</p>
+<h3>Practice dialogues</h3>
+<p>Read these aloud with a partner, then exchange roles. They were written for practice.</p>
+<div class="info-box "><div class="info-label">Note</div><p class="box-title">Dialogue 1: a clarifying question</p><p><strong>Lecturer:</strong> ... so the risk of the estimator is of order d over n.</p>
+<p><strong>Student:</strong> Excuse me, a quick question. Is d the number of parameters here, or the dimension of the data?</p>
+<p><strong>Lecturer:</strong> Good point, in this model they are the same. In general I mean the number of parameters.</p>
+<p><strong>Student:</strong> Thank you.</p>
+</div><div class="info-box "><div class="info-label">Note</div><p class="box-title">Dialogue 2: an assumption question</p><p><strong>Lecturer:</strong> ... and that completes the proof. Any questions?</p>
+<p><strong>Student:</strong> Yes. Where did we use that the noise is Gaussian? I saw that we used mean zero, but I did not see the Gaussian part.</p>
+<p><strong>Lecturer:</strong> In the third line, where I wrote the tail bound. For that step sub-Gaussian noise would be enough.</p>
+<p><strong>Student:</strong> So the result holds for bounded noise as well?</p>
+<p><strong>Lecturer:</strong> Yes, with a different constant.</p>
+</div><div class="info-box "><div class="info-label">Note</div><p class="box-title">Dialogue 3: checking understanding, and being wrong</p><p><strong>Student:</strong> Just to check: so with ten times as many observations, the interval is one tenth as long?</p>
+<p><strong>Lecturer:</strong> Not quite. The width goes like one over root n, so with ten times the data the interval is about one third as long.</p>
+<p><strong>Student:</strong> I see. One over root ten. Thank you.</p>
+</div><div class="info-box "><div class="info-label">Note</div><p class="box-title">Dialogue 4: after class</p><p><strong>Student:</strong> Excuse me, Professor Lee, do you have two minutes? I have a question about today’s lecture.</p>
+<p><strong>Lecturer:</strong> Sure.</p>
+<p><strong>Student:</strong> In the consistency proof you said “under regularity conditions”. I looked in the notes and found three conditions. Is the one about the parameter being in the interior really needed? In my project the parameter is a variance, and its true value may be zero.</p>
+<p><strong>Lecturer:</strong> That is exactly the case where it matters. Come to office hours on Thursday and bring the model.</p>
+<p><strong>Student:</strong> Thank you, I will.</p>
+</div><figure class="code"><figcaption><span>Ten times the data</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">for</span> n <span class="kw">in</span> (<span class="num">100</span>, <span class="num">1000</span>):
+    <span class="fn">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">n = </span><span class="str">{</span>n<span class="str">:</span><span class="str">4d</span><span class="str">}</span><span class="str">   95% interval for a mean, standard deviation 1: plus or minus </span><span class="str">{</span><span class="num">1.96</span> / np.sqrt(n)<span class="str">:</span><span class="str">.3f</span><span class="str">}</span><span class="str">&quot;</span>)
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">ratio of the two widths:</span><span class="str">&quot;</span>, <span class="fn">round</span>(<span class="fn">float</span>(np.sqrt(<span class="num">100</span> / <span class="num">1000</span>)), <span class="num">3</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">n =  100   95% interval for a mean, standard deviation 1: plus or minus 0.196
+n = 1000   95% interval for a mean, standard deviation 1: plus or minus 0.062
+ratio of the two widths: 0.316</pre></div></figure><p>Say it aloud: “With ten times as many observations the interval is about one third as long, not one tenth.”</p>
+<p>In Dialogue 3 the student was wrong, and nothing bad happened. In Dialogue 4 the student did three things right: asked whether the lecturer had time, quoted the lecturer’s own words, and said why the question mattered.</p>
+<div class="quiz-box" id="quiz9"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A lecturer writes: “Assume the $X_i$ are independent with mean $\mu$ and sub-Gaussian with parameter $\sigma$. Then with probability at least $1 - \delta$, $\bar X_n - \mu \le \sigma\sqrt{2\log(1/\delta)/n}$.” You do not know the word “sub-Gaussian”. Which question is the most useful to ask at this moment?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>“I don’t understand this theorem.”</span></button><template>There is no anchor. The lecturer cannot tell whether the problem is a word, the inequality or the whole topic.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>“Can you prove it?”</span></button><template>The proof is probably coming next. The question does not address what blocks you, which is one word in the assumption.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>“What does sub-Gaussian mean here? Is a bounded variable an example?”</span></button><template>It is anchored on one word, narrow, and offers a guess. The answer (roughly, tails that fall at least as fast as those of a Gaussian, made exact by a condition on the moment generating function; yes, bounded variables qualify) unlocks the rest of the statement.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>“Is this on the exam?”</span></button><template>It does not help you follow the next ten minutes, and it is poorly received in the middle of a statement.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz10"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You believe the lecturer has written $\exp(2nt^2)$ on the board where it should be $\exp(-2nt^2)$. A probability bound larger than 1 would be useless. Which sentence is appropriate?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>“That is wrong.”</span></button><template>It may be right and you may have misread. A flat statement gives the lecturer nothing to check and sounds like an accusation.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>Say nothing and correct it in your notes.</span></button><template>If you are right, the whole class copies the error. If you are wrong, you have now introduced an error into your own notes.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>“I think you made a mistake somewhere in the proof.”</span></button><template>“Somewhere” has no anchor. The lecturer must search the whole board.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">D</span><span>“Should there be a minus sign in the exponent of the last line? Otherwise the bound grows with n.”</span></button><template>It is anchored, it is a question, and it gives the reason for your doubt. The lecturer can confirm in two seconds.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 5</div><h4>Turn confusion into questions</h4><p>For each situation, write one question of the stated kind. Keep each under 25 words and anchor it.</p>
+<ol>
+<li>The lecturer writes $\hat f = \arg\min_{f\in\mathcal F}\frac1n\sum_i \ell(f(x_i), y_i)$ and you do not know what $\mathcal F$ is. (Clarifying)</li>
+<li>A theorem assumes that the loss is bounded in $[0,1]$. Your project uses squared error, and your outcomes are not bounded. (Assumption)</li>
+<li>The lecturer states “the excess risk is at most $C\sqrt{\log|\mathcal F|/n}$ with high probability”. (Consequence)</li>
+<li>The lecturer defines a “convex” function with a formula and moves on. (Example)</li>
+</ol>
+<details class="sol"><summary>Show a solution</summary><p>One good answer for each. Many others are possible.</p>
+<ol>
+<li>“What is script F in the arg min: the set of all functions, or a fixed class that we choose?” The usual answer is a class chosen before seeing the data, the hypothesis class, and the theory depends on its size.</li>
+<li>“The theorem assumes a bounded loss. What changes for squared error, which is unbounded?” This is an assumption question that states why you care. A typical answer: bound both the outcomes and the predictions, or use a condition on the tails.</li>
+<li>“Does the constant C depend on delta, and how does the number of observations needed grow with the size of the class?” The first half finds what “high probability” hides. The second reads the scaling: for a fixed accuracy and a fixed $\delta$, the $n$ that is needed grows like $\log|\mathcal F|$, so doubling the class adds a fixed number of observations (<a href="risk.html#bound">A finite-class guarantee</a>).</li>
+<li>“Could you give one function that is convex and one that is not, for comparison?” A contrast pair is the fastest way to make a definition concrete.</li>
+</ol>
+<p>Check your own versions against three tests. Is there an anchor (a symbol, a line, a word the lecturer used)? Could the lecturer answer in two sentences? Does the question show what you already know? A question that passes all three is a good question, whatever its grammar.</p>
+</details></div></section><section id="reading" data-tag=""><div class="section-number">07</div><h2>Reading an abstract and a theorem</h2><p>Before a course abroad you may be given papers or lecture notes. The same anatomy works for reading, with one addition: read in passes, and decide after each pass whether to continue.</p>
+<h3>An abstract in four moves</h3>
+<p>Most abstracts in statistics and machine learning make four moves in the same order: the <strong>problem</strong>, the <strong>gap</strong> in what is known, the <strong>contribution</strong>, and the <strong>evidence</strong>. The abstract below was written for practice. It does not describe a real paper. Its topic, permutation importance, is explained in <a href="week5.html#importance">Which feature does the model use?</a>.</p>
+<div class="info-box "><div class="info-label">Note</div><p class="box-title">Practice abstract (written for practice)</p><p>“(1) Permutation-based measures of feature importance are widely used to interpret prediction models. (2) However, when features are dependent, permuting one feature creates combinations of values that are rare or impossible in the data, and little is known about how this affects the resulting importance scores. (3) We show that, for a linear model under squared error loss whose error is uncorrelated with the feature, the permutation importance of a feature equals twice its squared coefficient times its variance, whatever the correlation between features, and we propose a conditional variant that respects the dependence between features. (4) In simulations and on three public datasets, the conditional variant ranks correlated features more stably across resamples, at the cost of wider uncertainty for each score. (5) Our results suggest that marginal permutation importance should be reported together with a measure of feature dependence.”</p>
+</div><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Sentence</th>
+<th>Move</th>
+<th>Signal words</th>
+<th>What to ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(1)</td>
+<td>Problem</td>
+<td>“are widely used”</td>
+<td>Do I care about this problem?</td>
+</tr>
+<tr>
+<td>(2)</td>
+<td>Gap</td>
+<td>“However”, “little is known”</td>
+<td>Is the gap real, or only claimed?</td>
+</tr>
+<tr>
+<td>(3)</td>
+<td>Contribution</td>
+<td>“We show that”, “we propose”</td>
+<td>What exactly is proved, and under which assumptions?</td>
+</tr>
+<tr>
+<td>(4)</td>
+<td>Evidence</td>
+<td>“In simulations and on ... datasets”</td>
+<td>How strong is the evidence? What was the cost?</td>
+</tr>
+<tr>
+<td>(5)</td>
+<td>Implication</td>
+<td>“Our results suggest”</td>
+<td>Is this a result or a recommendation?</td>
+</tr>
+</tbody>
+</table></div><p>Now read the verbs. “We show that” in (3) announces a theorem, and its assumptions are in the same sentence: <em>a linear model, squared error loss, an error uncorrelated with the feature</em>. “We propose” announces a method, with no claim yet that it is good. In (4), “more stably” is a comparison from experiments, and “at the cost of” admits a disadvantage. In (5), “suggest” and “should” mark an opinion that goes beyond the results. These verbs tell you what kind of evidence to expect. They do not replace checking the theorem or the experiment.</p>
+<h3>A theorem in three passes</h3>
+<p><strong>Pass 1: the shape (one minute).</strong> Do not read the formulas. Find “Let”, “Suppose”, “Then”. Count the assumptions. Read the conclusion’s verb: equals, is at most, converges?</p>
+<p><strong>Pass 2: the content (five minutes).</strong> Read each symbol and say it aloud. For every assumption, write one object that satisfies it and one that does not. For the conclusion, put in numbers: what does the bound give for $n = 100$?</p>
+<p><strong>Pass 3: the limits (as long as it takes).</strong> Ask the four questions of the previous section of yourself. Where is each assumption used? What is a small example? What follows from it? What does the statement <em>not</em> say?</p>
+<p>Try pass 2 on Hoeffding’s inequality with numbers. For $n = 100$ and $t = 0.1$: $2\exp(-2 \cdot 100 \cdot 0.01) = 2e^{-2} \approx 0.27$. So the average of 100 independent variables with values in $[0,1]$ is within 0.1 of its mean with probability at least 0.729. For $n = 1000$: $2e^{-20} \approx 4 \times 10^{-9}$. Two numbers have told you more about the theorem than a second reading of its proof would.</p>
+<div class="quiz-box" id="quiz11"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>An abstract says: “We prove that our estimator is minimax optimal up to logarithmic factors, and we observe that it outperforms the baseline on four of five benchmarks.” Which reading is accurate?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>The estimator is the best possible, and it is better than the baseline on all realistic data.</span></button><template>“Up to logarithmic factors” allows the rate to be worse than optimal by powers of $\log n$, and “four of five” reports one benchmark on which it was not better.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>There is a theorem about the worst-case rate, exact except for constants and powers of $\log n$, and separate experimental evidence: better on four of five benchmarks, without saying whether the fifth was a tie or a loss.</span></button><template>“We prove” and “we observe” mark two different kinds of support. The first is a statement about rates, and the second is about five specific datasets.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>The estimator was tested on five benchmarks and the theory is still a conjecture.</span></button><template>“We prove” announces a theorem, not a conjecture. A conjecture would be marked with “we conjecture” or “we expect”.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>The logarithmic factors make the result useless.</span></button><template>Logarithmic factors grow slowly and are often accepted. Whether they matter depends on the sample size, and it is a fair question to ask.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="speaking" data-tag=""><div class="section-number">08</div><h2>Two minutes, and an email</h2><h3>A two-minute summary</h3>
+<p>In a reading group, in office hours, or when a classmate asks what a paper is about, you need to say the essential content in about two minutes. That is roughly 250 words. Use a fixed order so that you do not have to plan the structure while speaking.</p>
+<ol>
+<li><strong>The question</strong> (one sentence). “The paper asks how many observations are needed to ...”</li>
+<li><strong>The setting</strong> (one or two sentences). “They consider ... and assume ...”</li>
+<li><strong>The main result</strong> (two sentences, with one number or rate). “They show that ... The rate is ...”</li>
+<li><strong>The idea</strong> (one or two sentences). “The key step is ...”</li>
+<li><strong>The limits</strong> (one sentence). “The result needs ..., and it does not cover ...”</li>
+<li><strong>Your view or question</strong> (one sentence). “What I do not understand yet is ...”</li>
+</ol>
+<p>Step 5 is the one that shows you read carefully. Step 6 turns a report into a conversation.</p>
+<p>Useful sentence openings: “The main result is that ...”, “Under the assumption that ...”, “In contrast to earlier work, ...”, “The proof relies on ...”, “This does not apply when ...”, “One limitation is that ...”, “I was surprised that ...”.</p>
+<div class="exercise"><div class="ex-label">Exercise 6</div><h4>A two-minute summary of passage 2</h4><p>Write a summary of passage 2 (the Hoeffding lecture) in the six steps, in at most 130 words. Then say it aloud and time yourself: the target is under one minute.</p>
+<details class="sol"><summary>Show a solution</summary><p>One version, 126 words:</p>
+<p>“The lecture asks how far a sample mean can be from its expectation at a fixed sample size, not just in the limit. The setting is n independent variables with values between zero and one. They need not have the same distribution. The main result is Hoeffding’s inequality: the probability that the mean deviates by at least t is at most two exp of minus two n t squared, so for a fixed deviation it falls exponentially in n. The key step is to bound the moment generating function of a bounded variable and to use independence to factorise the moment generating function of the sum. The argument needs boundedness and does not cover unbounded variables. I would like to know which tail condition replaces boundedness.”</p>
+<p>Check your own version against the six steps: a question, a setting with its assumptions, a result with its rate, one idea, one limit, one open point. Notice what the model leaves out: the history, the definition of a moment generating function, and every step of the proof. A summary is defined by what it omits. If yours ran over a minute, cut the setting, not the limit.</p>
+</details></div><h3>An email to a professor</h3>
+<p>You will write to lecturers: to ask about a result, to arrange a meeting, to request a deadline. Academic emails in English are shorter and more direct than many students expect. A good one can be read in twenty seconds and answered in one line.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Part</th>
+<th>Guideline</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subject</td>
+<td>Specific. Include the course.</td>
+<td>“STAT lecture 4: question about the constant in Hoeffding’s bound”</td>
+</tr>
+<tr>
+<td>Greeting</td>
+<td>“Dear Professor <em>family name</em>,” unless told otherwise</td>
+<td>“Dear Professor Lee,”</td>
+</tr>
+<tr>
+<td>Who you are</td>
+<td>One sentence, only the first time</td>
+<td>“I am a visiting student from NSYSU in your summer course.”</td>
+</tr>
+<tr>
+<td>The request</td>
+<td>First or second sentence. One request per email</td>
+<td>“I have a short question about Tuesday’s lecture.”</td>
+</tr>
+<tr>
+<td>The detail</td>
+<td>What you understood, where exactly you are stuck</td>
+<td>“On slide 12, the bound has a factor 2. I can derive the bound without it for the one-sided event, but not ...”</td>
+</tr>
+<tr>
+<td>What you tried</td>
+<td>One sentence</td>
+<td>“I checked the notes and the textbook’s Section 2.2.”</td>
+</tr>
+<tr>
+<td>The ask, again</td>
+<td>Make a reply easy</td>
+<td>“Is the factor from the union of the two tails?”</td>
+</tr>
+<tr>
+<td>Close</td>
+<td>Thanks, name</td>
+<td>“Thank you for your time. Best regards, <em>your name</em>”</td>
+</tr>
+</tbody>
+</table></div><p>A complete example:</p>
+<pre class="term-out" tabindex="0">Subject: Summer course, lecture 4: factor 2 in Hoeffding&#x27;s inequality
+
+Dear Professor Lee,
+
+I am a visiting student from NSYSU in your summer course, and I have a
+short question about Tuesday&#x27;s lecture.
+
+On slide 12, the two-sided bound has a factor of 2 in front of the
+exponential. I can derive the one-sided bound exp(-2nt^2) from the notes,
+but I am not sure where the 2 comes from. Is it from applying the
+one-sided bound to both tails and adding the two probabilities?
+
+Thank you for your time.
+
+Best regards,
+Mei Lin</pre><p>Things to avoid: a subject line that says only “Question”; a long apology for your English; several unrelated questions in one message; “Please reply as soon as possible”; attaching a photo of the board with “I don’t understand this”. If a question needs more than five sentences, ask for a meeting: “Could I come to your office hours to discuss this?”</p>
+<div class="quiz-box" id="quiz12"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Which opening of an email to a lecturer is the most likely to get a quick, useful reply?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>“Dear Sir, I am very sorry to disturb you. My English is poor. I have many questions about the lecture and I hope you can kindly help me to understand everything.”</span></button><template>It has no specific question, apologises at length and asks for “everything”. The lecturer cannot answer it in a line and may put it aside.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>“Dear Professor Lee, I have a short question about lecture 4. On slide 12, is the factor 2 in the bound from adding the two one-sided tails?”</span></button><template>The request is in the first sentence, the anchor is exact, and the question can be answered with “Yes”. It also shows what the student already worked out.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>“Hi, I don’t get slide 12, can you explain? Thanks”</span></button><template>It is too informal for a first message, and “explain slide 12” is too wide. The lecturer does not know which part is unclear.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>“Dear Professor, please reply as soon as possible because the homework is due tomorrow.”</span></button><template>It makes a demand without a question, and urgency created by the student’s own timing is not persuasive.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="mistakes" data-tag=""><div class="section-number">09</div><h2>Common mistakes</h2><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Mistake</th>
+<th>Why it hurts</th>
+<th>Do this instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copying formulas and missing spoken assumptions</td>
+<td>The board shows the conclusion. The conditions were said aloud</td>
+<td>Keep an assumptions column and fill it first</td>
+</tr>
+<tr>
+<td>Hearing “significant” as “important”</td>
+<td>A tiny effect can be significant in a huge sample</td>
+<td>Ask for the effect size and its interval</td>
+</tr>
+<tr>
+<td>Hearing “almost surely” as “probably”</td>
+<td>It means probability exactly 1</td>
+<td>Compare with “with probability at least $1-\delta$”</td>
+</tr>
+<tr>
+<td>Accepting “with high probability” without a number</td>
+<td>It may mean $1-\delta$ or “tends to 1”</td>
+<td>Ask: “How does the bound depend on delta?”</td>
+</tr>
+<tr>
+<td>Reading $O(1/n)$ as a number</td>
+<td>The constant is unknown</td>
+<td>Ask: “Constant with respect to what?”</td>
+</tr>
+<tr>
+<td>Treating “roughly speaking” as a theorem</td>
+<td>Intuition is not a citable statement</td>
+<td>Wavy underline; find the exact version</td>
+</tr>
+<tr>
+<td>Applying an asymptotic result at small $n$</td>
+<td>“As n tends to infinity” promises nothing at $n = 30$</td>
+<td>Ask for a finite-sample version or simulate</td>
+</tr>
+<tr>
+<td>“No significant difference” as “no difference”</td>
+<td>Absence of evidence is not evidence of absence</td>
+<td>Report the interval</td>
+</tr>
+<tr>
+<td>Struggling with a lost step during the lecture</td>
+<td>The next statement passes unseen</td>
+<td>Mark the gap; restart at the next statement</td>
+</tr>
+<tr>
+<td>“I don’t understand” as a question</td>
+<td>No anchor, nothing to answer</td>
+<td>Name the line and what you expected</td>
+</tr>
+<tr>
+<td>Staying silent because of grammar</td>
+<td>The question matters more than the grammar</td>
+<td>“Just to check: so ...?”</td>
+</tr>
+<tr>
+<td>A long email with several requests</td>
+<td>Hard to answer, easy to postpone</td>
+<td>One request, in the first two sentences</td>
+</tr>
+</tbody>
+</table></div><div class="quiz-box" id="quiz13"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A lecturer says: “For n large enough, the estimator is approximately normal, so the usual interval has coverage close to 95 percent.” Your sample has 40 observations from a strongly skewed distribution. Which question addresses the right issue?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>“Is the estimator consistent?”</span></button><template>Consistency is about convergence to the target as $n$ grows. The issue here is the quality of an approximation at a fixed, small $n$.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>“Is 95 percent significant?”</span></button><template>This mixes two terms. A confidence level is not tested for significance.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>“How large does n need to be for the approximation? Is there a finite-sample guarantee, or should I check the coverage by simulation for n equal to 40?”</span></button><template>“For n large enough” is an asymptotic statement with no number. Asking for a finite-sample result or a simulation is the direct way to learn whether it applies to 40 skewed observations.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>“Is the normal distribution robust?”</span></button><template>Robustness is a property of procedures with respect to assumptions, not of a distribution. The question has no clear meaning.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="terms" data-tag="ref"><div class="section-number">10 / Reference</div><h2>Key terms</h2><div class="fc-controls"><button type="button" data-fc="shuffle">Shuffle</button><button type="button" data-fc="all">Flip all</button><button type="button" data-fc="none">Reset</button></div><div class="fc-grid"><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Signpost<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A fixed phrase that announces what kind of sentence follows: “the key idea is”, “recall that”, “on the other hand”.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">“Let ... be”<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Names objects, and often restricts them at once (“let X be i.i.d.”). Note every restriction.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">“Suppose” / “provided that”<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Introduces an assumption. Write it in the margin: it will be used silently later.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">“Then”<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Marks the start of the conclusion of a theorem.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Necessary / sufficient<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">$A$ is sufficient for $B$ if $A \Rightarrow B$, and necessary for $B$ if $B \Rightarrow A$.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Significant<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A test rejected the null hypothesis at a stated level. It does not mean large or important.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Bias<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">$\mathbb{E}\hat\theta - \theta$: how far the average of an estimator over samples is from its target.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Risk<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Expected loss, $\mathbb{E}\,\ell(f(X),Y)$. Not danger.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Consistent<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">An estimator that converges in probability to its target as $n \to \infty$.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Efficient<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Having the smallest attainable variance in a stated class of estimators, such as unbiased ones. Ask: statistical or computational?</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Confidence<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A long-run property of an interval procedure over repeated samples, not a probability for one computed interval.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Robust<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Little affected when a stated assumption fails. Always ask: robust to what?</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">A sample / samples<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Statistics: a sample is the whole dataset of $n$ observations. Machine learning: often each observation is a sample.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Almost surely<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">With probability exactly 1. Not a hedge.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">With high probability<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">With probability at least $1-\delta$, or tending to 1. Ask which, and how the bound depends on $\delta$.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Up to constants<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">At most $C$ times the stated rate, for a constant $C$ that does not depend on $n$. Ask what it depends on.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Without loss of generality<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Only a special case is proved, and the general case is claimed to follow by an easy step. Find that step.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">“Roughly speaking” / “morally”<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Marks intuition. The sentence is a guide, not a statement you can cite.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Asymptotic<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A statement about the limit $n \to \infty$. It gives no guarantee at any particular finite $n$.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Anchored question<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A question that names the line, symbol or word it is about, so it can be answered in a sentence.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">“Just to check: so ...?”<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">States your understanding as a question. The cheapest way to find out whether you followed.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Four moves of an abstract<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Problem, gap, contribution, evidence. The verbs “show”, “propose”, “observe”, “suggest” mark the strength.</span></span></button></div></section><nav class="pager" aria-label="Page order"><a href="neural.html" class="pv"><small>Previous</small>Neural networks in one sitting</a><a href="cleaning.html" class="nx"><small>Next</small>Cleaning and feature recipes</a></nav></main>
+<footer>Claim, Check, Ship: Tools for Trustworthy Data Science. NSYSU MATH457 / MATH608, Spring 2027. Bicycle counts: City of Seattle (public domain). Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</footer></body></html>

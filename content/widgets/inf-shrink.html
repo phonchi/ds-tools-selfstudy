@@ -1,0 +1,25 @@
+<div id="inf-shrink-controls" class="controls"></div>
+<div id="inf-shrink-chart"></div><div id="inf-shrink-detail"></div>
+<p class="status" id="inf-shrink-summary" aria-live="polite"></p>
+<script>(()=>{
+const chart='inf-shrink-chart', summary=DS.$('inf-shrink-summary');
+function draw(value){
+
+const r=DS.rng(2027), original=Array.from({length:3000},()=>r.n(3,1));
+const values=original.map(x=>value*x+(1-value)*1);
+const p=DS.plot(chart,{x:[-1,7],y:[0,1],xlabel:'Estimate (simulated)',ylabel:'Fraction per bin'});
+for(const b of DS.hist(values,-1,7,40))p.bar(b.x0,b.x1,b.n/values.length,{color:DS.C.blue});
+p.vline(3,{text:'Truth',color:DS.C.green});
+p.vline(1+2*value,{text:'Expected estimate',color:DS.C.red,ty:48});
+const bias=2*value-2, variance=value*value;
+const detail=DS.plot('inf-shrink-detail',{x:[0,1],y:[0,4.2],xlabel:'Weight on estimate',ylabel:'Squared error'});
+detail.line(DS.range(0,1,101).map(t=>[t,4*(1-t)**2+t*t]),{color:DS.C.blue});
+detail.line(DS.range(0,1,101).map(t=>[t,t*t]),{color:DS.C.green,dash:'5 4'});
+detail.line(DS.range(0,1,101).map(t=>[t,4*(1-t)**2]),{color:DS.C.red,dash:'2 4'});
+detail.dots([[value,bias*bias+variance]],{color:DS.C.blue,r:6});
+summary.textContent='Bias '+DS.fmt(bias)+'; variance '+DS.fmt(variance)+'; MSE '+DS.fmt(bias*bias+variance)+'. At zero weight all estimates are the reference value. At full weight they have no bias but their variance is one.';
+
+}
+DS.slider('inf-shrink-controls',{label:'Weight on estimate',min:0,max:1,step:0.05,value:0.7,on:draw});
+draw(0.7);
+})()</script>

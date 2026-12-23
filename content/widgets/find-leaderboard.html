@@ -1,0 +1,24 @@
+<div id="find-leaderboard-controls"></div><div id="find-leaderboard-plot"></div><div id="find-leaderboard-history"></div><p class="status" id="find-leaderboard-info" aria-live="polite"></p>
+<script>(()=> {
+function draw(n){
+ const rng=DS.rng(2027);
+ const normal=()=>Math.sqrt(-2*Math.log(Math.max(rng(),1e-12)))*Math.cos(2*Math.PI*rng());
+ const points=Array.from({length:n},()=>[.7+.06*normal(),.7+.06*normal()]);
+ const best=points.reduce((a,b)=>a[0]>b[0]?a:b);
+ const c=DS.plot("find-leaderboard-plot",{x:[.4,1],y:[.4,1],xlabel:"Public score",ylabel:"Private score",h:320});
+ c.vline(.7,{dash:"4 4",text:"True score"});
+ c.hline(.7,{dash:"4 4",text:"True score"});
+ c.line([[.4,.4],[1,1]],{dash:"2 4",color:DS.C.muted});
+ c.dots(points,{r:3,opacity:.65});
+ c.dots([best],{color:DS.C.red,r:7,stroke:DS.C.ink});
+ c.line([[best[0],.4],best,[.4,best[1]]],{color:DS.C.red,dash:"3 3"});
+ c.text(best[0],best[1],"Winner",{dx:10,dy:-8});
+ const history=DS.plot("find-leaderboard-history",{x:[1,Math.max(n,2)],y:[.4,1],xlabel:"Candidates inspected",ylabel:"Best public score",h:200});
+ let minimum=-Infinity;
+ history.line(points.map((p,i)=>{minimum=Math.max(minimum,p[0]);return [i+1,minimum]}));
+ history.hline(.7,{dash:"4 4",text:"True score"});
+ document.getElementById("find-leaderboard-info").textContent="All simulated true scores are 0.7. Selected public score "+best[0].toFixed(3)+", private score "+best[1].toFixed(3)+". The dotted diagonal would indicate identical scores. The outlined point maximises the horizontal coordinate, without using its vertical coordinate.";
+}
+DS.slider("find-leaderboard-controls",{label:"Candidates",min:1,max:200,value:20,on:draw});
+draw(20);
+})()</script>

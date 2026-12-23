@@ -1,0 +1,29 @@
+<div class="controls" id="np-group-choice"></div><div id="np-group-picture"></div><div id="np-group-controls"></div>
+<script>(() => {
+ const rows=[['Weekday',20],['Weekend',8],['Weekday',30]];
+ const frames=[{say:'Input observations arrive in time order.'},{say:'Split by key. Each record travels to exactly one group.'},{say:'Apply the mean separately and combine the two results.'}];
+ let current=0;
+ function draw(f,i){
+  current=i;
+  const s=DS.svg('np-group-picture',640,270,'Records moving into groups and means');
+  function box(x,y,w,t,c){
+   DS.el(s,'rect',{x,y,width:w,height:44,rx:6,fill:c,stroke:DS.C.line});
+   DS.el(s,'text',{x:x+w/2,y:y+27,'text-anchor':'middle','font-size':16,fill:DS.C.ink},t);
+  }
+  rows.forEach(([k,v],j)=>{
+   box(8,30+70*j,165,k+' '+v,'#e4eaf5');
+   if(i>=1){const y=k==='Weekday'?30:170;DS.el(s,'line',{x1:175,y1:52+70*j,x2:240,y2:y+22,stroke:DS.C.muted,'stroke-width':2});}
+  });
+  if(i>=1)['Weekday','Weekend'].forEach((k,j)=>{
+   const y=30+140*j,values=rows.filter(r=>r[0]===k).map(r=>r[1]);
+   box(240,y,180,k+': '+values.join(', '),j?'#f8e8bf':'#dde5f1');
+   if(i===2){
+    DS.el(s,'line',{x1:420,x2:475,y1:y+22,y2:y+22,stroke:DS.C.ink,'stroke-width':2});
+    box(475,y,155,'Mean: '+DS.fmt(DS.mean(values)),'#dfeee0');
+    DS.el(s,'text',{x:552,y:y+66,'text-anchor':'middle','font-size':14,fill:DS.C.ink},'n = '+values.length);
+   }
+  });
+ }
+ DS.button('np-group-choice','Move first record',()=>{rows[0][0]=rows[0][0]==='Weekday'?'Weekend':'Weekday';draw(frames[current],current)});
+ DS.stepper('np-group-controls',{frames,draw});
+})()</script>

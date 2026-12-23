@@ -1,0 +1,32 @@
+<div id="risk-geometry-controls" class="controls"></div>
+<div id="risk-geometry-chart"></div><div id="risk-geometry-detail"></div>
+<p class="status" id="risk-geometry-summary" aria-live="polite"></p>
+<script>(()=>{
+const chart='risk-geometry-chart',detail='risk-geometry-detail',summary=DS.$('risk-geometry-summary');
+function draw(value){
+
+const z=[2.5,1.1],ridge=z.map(x=>x/(1+value)),lasso=z.map(x=>Math.max(x-value,0));
+const p=DS.plot(chart,{x:[-5.5,5.5],y:[-5.5,5.5],xlabel:'Coefficient 1',ylabel:'Coefficient 2',w:640,h:628});
+const norm=Math.hypot(...ridge), l1=DS.sum(lasso);
+for(const [solution,color,dash] of [[ridge,DS.C.blue,'2 4'],[lasso,DS.C.green,'5 4']]){
+ const radius=Math.hypot(solution[0]-z[0],solution[1]-z[1]);
+ p.line(DS.range(0,2*Math.PI,181).map(t=>[z[0]+radius*Math.cos(t),z[1]+radius*Math.sin(t)]),{color,dash});
+}
+p.line(DS.range(0,2*Math.PI,160).map(t=>[norm*Math.cos(t),norm*Math.sin(t)]),{color:DS.C.blue});
+p.line([[l1,0],[0,l1],[-l1,0],[0,-l1],[l1,0]],{color:DS.C.green,dash:'5 4'});
+p.dots([z],{color:DS.C.red,r:6});
+p.dots([ridge],{color:DS.C.blue,r:6});
+p.dots([lasso],{color:DS.C.green,r:6});
+p.text(z[0],z[1],'Target',{anchor:'end',dy:-10});
+p.line([z,ridge],{color:DS.C.blue,dash:'2 4'});
+p.line([z,lasso],{color:DS.C.green,dash:'5 4'});
+const q=DS.plot(detail,{x:[0,3],y:[0,2.7],xlabel:'Penalty',ylabel:'Coefficient'});
+z.forEach((x,i)=>{q.line(DS.range(0,3,100).map(t=>[t,x/(1+t)]),{color:DS.C.blue,dash:i?'5 4':'none'});
+q.line(DS.range(0,3,100).map(t=>[t,Math.max(x-t,0)]),{color:DS.C.green,dash:i?'5 4':'none'});});
+q.vline(value,{color:DS.C.red});
+summary.textContent='Blue circle: ridge constraint through its solution ('+ridge.map(x=>DS.fmt(x)).join(', ')+'). Green diamond: lasso constraint through its solution ('+lasso.map(x=>DS.fmt(x)).join(', ')+'). The dashed circles centred at the target are squared-loss contours touching the constraint boundaries. The dashed coefficient paths in the lower plot belong to coefficient 2.';
+
+}
+DS.slider('risk-geometry-controls',{label:'Penalty strength',min:0,max:3,step:0.05,value:1,on:draw});
+draw(1);
+})()</script>

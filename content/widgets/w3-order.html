@@ -1,0 +1,30 @@
+<div id="w3-order-input"></div><div id="w3-order-chart"></div><div id="w3-order-table"></div><div id="w3-order-controls"></div>
+<script>(()=>{let threshold=2;const source=[['A',2],['A',8],['B',4],['B',1]];
+function frames(){
+ const filtered=source.filter(r=>r[1]>threshold);
+ const sums=[...new Set(filtered.map(r=>r[0]))].map(k=>[k,filtered.filter(r=>r[0]===k).reduce((a,r)=>a+r[1],0)]);
+ const kept=sums.filter(r=>r[1]>5);
+ return [
+ {cols:['Day','Count'],rows:source,say:'Simulated input: FROM supplies individual rows.'},
+ {cols:['Day','Count'],rows:filtered,say:'WHERE count > '+threshold+' removes individual rows.'},
+ {cols:['Day','Sum'],rows:sums,say:'GROUP BY day calculates each group sum.'},
+ {cols:['Day','Sum'],rows:kept,say:'HAVING sum(count) > 5 removes groups.'},
+ {cols:['Sum'],rows:kept.map(r=>[r[1]]),say:'SELECT projects the sum; ORDER BY and LIMIT could now restrict the display.'}
+ ];
+}
+function draw(f,i){
+ const svg=DS.svg('w3-order-chart',640,150,'Logical query evaluation stages');
+ const stages=['FROM','WHERE','GROUP','HAVING','SELECT'];
+ frames().forEach((frame,k)=>{
+ const x=5+k*127;
+ DS.el(svg,'rect',{x,y:20,width:114,height:90,rx:5,fill:k===i?'#fbf4e3':DS.C.paper,stroke:k===i?DS.C.amber:DS.C.line,'stroke-width':2});
+ DS.el(svg,'text',{x:x+57,y:48,'text-anchor':'middle','font-size':16,fill:DS.C.ink},stages[k]);
+ frame.rows.forEach((row,j)=>DS.el(svg,'rect',{x:x+12+j*23,y:65,width:18,height:26,fill:DS.C.blue,opacity:k<=i?1:.3}));
+ if(k<4)DS.el(svg,'text',{x:x+117,y:48,'font-size':14,fill:DS.C.muted},'>');
+ });
+ DS.el(svg,'text',{x:320,y:138,'text-anchor':'middle','font-size':19,fill:DS.C.ink},f.rows.length+' rows at this stage');
+ DS.table('w3-order-table',f.cols,f.rows);
+}
+const player=DS.stepper('w3-order-controls',{frames:frames(),draw});
+DS.slider('w3-order-input',{label:'WHERE count >',min:0,max:9,value:threshold,on:v=>{threshold=v;player.set(frames())}});
+})()</script>

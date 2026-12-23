@@ -1,0 +1,94 @@
+{
+ "0e382a46e4481e0c": {
+  "out": "Hello, I am ready\n",
+  "err": null
+ },
+ "14af974f817aeeea": {
+  "out": "~/quest\nmaps\nsaves\n",
+  "err": null
+ },
+ "05e1f617d50da75f": {
+  "out": "~/quest/saves\n~/quest\n",
+  "err": null
+ },
+ "faca39c21f124ada": {
+  "out": "level 1\ngold 50\nweapon wooden sword\nplace village\n",
+  "err": null
+ },
+ "38518ee8c2d66113": {
+  "out": "monday.txt\ntuesday.txt\n3\n",
+  "err": null
+ },
+ "66133754a7aa8a50": {
+  "out": "level 1\tlevel 1\ngold 50\tgold 80\nweapon wooden sword\tweapon iron sword\nplace village\tplace village\n",
+  "err": null
+ },
+ "f6bbaa3b4b964ce0": {
+  "out": "",
+  "err": null
+ },
+ "1f8700f6f8032f14": {
+  "out": "--- saves/monday.txt\t2027-02-22 20:00:00.000000000 +0800\n+++ saves/tuesday.txt\t2027-02-23 20:00:00.000000000 +0800\n@@ -1,4 +1,4 @@\n level 1\n-gold 50\n-weapon wooden sword\n+gold 80\n+weapon iron sword\n place village\n",
+  "err": null
+ },
+ "a476f60789553b45": {
+  "out": "",
+  "err": null
+ },
+ "a38309632cedd75c": {
+  "out": "hero.txt\nmaps\n",
+  "err": null
+ },
+ "cfdb436d7340f0d1": {
+  "out": "Initialized empty Git repository in ~/quest/.git/\n",
+  "err": null
+ },
+ "cae1746880ec6ad2": {
+  "out": "On branch main\n\nNo commits yet\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\thero.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n",
+  "err": null
+ },
+ "35247afaf082fb35": {
+  "out": "A  hero.txt\n",
+  "err": null
+ },
+ "7f53a7ba279dc14d": {
+  "out": "[main (root-commit) fef2f3a] Start the journey in the village\n 1 file changed, 4 insertions(+)\n create mode 100644 hero.txt\nfef2f3a Start the journey in the village\n",
+  "err": null
+ },
+ "9fd92b1947fcc1b6": {
+  "out": "diff --git a/hero.txt b/hero.txt\nindex ab04b4f..70c590d 100644\n--- a/hero.txt\n+++ b/hero.txt\n@@ -1,4 +1,4 @@\n level 1\n-gold 50\n-weapon wooden sword\n+gold 80\n+weapon iron sword\n place village\n",
+  "err": null
+ },
+ "e3e57f3a8d6ef803": {
+  "out": "41c6fdd Buy an iron sword before leaving the village\nfef2f3a Start the journey in the village\n",
+  "err": null
+ },
+ "5625885bf6d4c7b8": {
+  "out": "oops\nlevel 1\ngold 80\nweapon iron sword\nplace village\n",
+  "err": null
+ },
+ "b45ae56af009144f": {
+  "out": "[main 6aafb55] Revert \"Sell the sword\"\n Date: Wed Feb 24 10:00:00 2027 +0800\n 1 file changed, 2 insertions(+), 1 deletion(-)\nlevel 1\ngold 80\nweapon iron sword\nplace village\n6aafb55 Revert \"Sell the sword\"\nff35a61 Sell the sword\n41c6fdd Buy an iron sword before leaving the village\nfef2f3a Start the journey in the village\n",
+  "err": null
+ },
+ "1bc9368a2f57470a": {
+  "out": "diff --git a/hero.txt b/hero.txt\nindex 70c590d..e34fafe 100644\n--- a/hero.txt\n+++ b/hero.txt\n@@ -1,4 +1,4 @@\n-level 1\n+level 2\n gold 80\n weapon iron sword\n-place village\n+place forest\nf9f9828 Reach level 2 and enter the forest\n hero.txt | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)\n",
+  "err": null
+ },
+ "7ec59ffe855ff5c9": {
+  "out": "Switched to a new branch 'dark-path'\nhero.txt\nmap.txt\nmaps\nSwitched to branch 'main'\nhero.txt\nmaps\n",
+  "err": null
+ },
+ "f7bb1cbebdc2941a": {
+  "out": "Updating f9f9828..14ae816\nFast-forward\n map.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 map.txt\nhero.txt\nmap.txt\nmaps\n14ae816 Find a bridge on the dark path\nf9f9828 Reach level 2 and enter the forest\n6aafb55 Revert \"Sell the sword\"\n",
+  "err": null
+ },
+ "b1a796d64e3f5b56": {
+  "out": "cat: heroo.txt: No such file or directory\n",
+  "err": null
+ },
+ "12ef97acf4e9d1f9": {
+  "out": "~/b22.sh: line 1: cd: maps/castle: No such file or directory\n",
+  "err": null
+ }
+}

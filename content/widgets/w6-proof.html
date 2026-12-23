@@ -1,0 +1,16 @@
+<div id="w6-proof-controls"></div><div id="w6-proof-view"></div><div id="w6-proof-steps"></div>
+<script>(()=>{let available=true,stepper;
+const frames=()=>[{k:0,say:'The goal is the implication P → R.'},{k:1,say:'intro hp puts a proof of P in the context.'},{k:2,say:'apply hqr changes the goal to Q.'},{k:3,say:available?'apply hpq changes the goal to P.':'Without hpq this tactic cannot solve Q.'},{k:4,say:available?'exact hp closes the final goal.':'The Q goal remains open.'}];
+const draw=f=>{const s=DS.svg('w6-proof-view',640,310,'Dependencies of the composition proof');
+const text=(x,y,t)=>DS.el(s,'text',{x,y,'font-size':17,'text-anchor':'middle',fill:DS.C.ink},t);
+const node=(x,y,w,t,on)=>{DS.el(s,'rect',{x:x-w/2,y:y-19,width:w,height:38,rx:7,fill:on?'#dfeee0':'#f6f2e9',stroke:on?DS.C.green:DS.C.line});text(x,y+6,t)};
+const edge=(x,y,x2,y2)=>DS.el(s,'line',{x1:x,y1:y,x2,y2,stroke:DS.C.muted,'stroke-width':2});
+if(f.k>=2){edge(320,80,320,140);edge(460,118,320,140);node(470,118,145,'hqr : Q → R',true)}
+if(f.k>=3&&available){edge(320,160,320,220);edge(460,198,320,220);node(470,198,145,'hpq : P → Q',true)}
+node(320,60,150,f.k===0?'P → R':'Goal R',f.k<=1);
+if(f.k>=2)node(320,140,150,'Goal Q',f.k===2||!available);
+if(f.k>=3&&available)node(320,220,150,'Goal P',f.k===3);
+if(f.k>=1)node(100,220,130,'hp : P',true);
+if(f.k===4&&available){edge(165,220,245,220);text(320,280,'No goals')}
+else text(320,280,f.k>=3&&!available?'Blocked: hpq unavailable':'Read the active goal');
+};DS.button('w6-proof-controls','Toggle hpq availability',b=>{available=!available;b.textContent=available?'Remove hpq':'Restore hpq';stepper.set(frames())});stepper=DS.stepper('w6-proof-steps',{frames:frames(),draw})})()</script>

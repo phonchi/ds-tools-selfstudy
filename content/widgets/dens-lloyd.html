@@ -1,0 +1,30 @@
+<div id="dens-lloyd-controls" class="controls"></div><div id="dens-lloyd-plot"></div><div id="dens-lloyd-status" class="status"></div>
+<script>(()=>{
+const controls=DS.$("dens-lloyd-controls"), target=DS.$("dens-lloyd-plot"), status=DS.$("dens-lloyd-status");
+
+const rng=DS.rng(2027), x=Array.from({length:35},()=>[rng.u(),rng.u()]);
+let start=0;
+function frames(){
+ let c=start===0?[[.1,.1],[.2,.2],[.3,.3]]:[[.1,.8],[.8,.8],[.5,.1]];
+ const f=[],dist=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+ for(let t=0;t<8;t++){
+ const z=x.map(v=>c.map(q=>dist(v,q)).indexOf(Math.min(...c.map(q=>dist(v,q)))));
+ const add=label=>f.push({c:c.map(q=>q.slice()),z:z.slice(),say:label+"; objective "+DS.fmt(DS.sum(x.map((v,i)=>dist(v,c[z[i]]))),4)});
+ add("Assign nearest centre");
+ c=c.map((q,j)=>{const a=x.filter((v,i)=>z[i]===j);return a.length?[DS.mean(a.map(v=>v[0])),DS.mean(a.map(v=>v[1]))]:q});
+ add("Move to assigned mean");
+ }
+ return f;
+}
+const step=DS.stepper(controls,{frames:frames(),draw:f=>{
+ const p=DS.plot(target,{x:[0,1],y:[0,1],w:640,h:628,xlabel:"Simulated coordinate",ylabel:"Coordinate"});
+ // Display the current assignment distances before and after moving each centre.
+ x.forEach((v,i)=>{const c=f.c[f.z[i]];p.line([v,c],{color:DS.C.muted,width:1});p.dots([v],{r:3});});
+
+ status.textContent=f.c.map((c,j)=>"Centre "+(j+1)+": n="+f.z.filter(v=>v===j).length).join(" | ");
+ f.c.forEach((c,j)=>{p.dots([c],{r:10,color:DS.C.red});DS.el(p.layer,"text",{x:p.X(c[0]),y:p.Y(c[1])+4,"text-anchor":"middle","font-size":12,fill:"#fff"},String(j+1));});
+}});
+DS.button(controls,"Switch initial centres",()=>{start=1-start;step.set(frames())});
+
+
+})()</script>

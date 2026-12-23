@@ -1,0 +1,26 @@
+<div id="lab6-bets-controls" class="controls"></div><div id="lab6-bets-view"></div><div id="lab6-bets-result" class="status"></div>
+<script>(()=>{let x=50,y=254,mode='threshold';
+const draw=()=>{const s=DS.svg('lab6-bets-view',640,260,'Failure region and selected input');
+const label=(x,y,t)=>DS.el(s,'text',{x,y,'font-size':16,'text-anchor':'middle',fill:DS.C.ink},t);
+if(mode==='threshold'){
+ const X=v=>90+(v-47)*76;
+ label(320,20,'Claim A: inclusive vs strict cutoff');
+ for(let v=47;v<=53;v++){
+ const pos=X(v);DS.el(s,'rect',{x:pos-30,y:45,width:60,height:50,rx:4,fill:v===50?'#f5dbd2':'#dfeee0',stroke:v===x?DS.C.blue:DS.C.line,'stroke-width':v===x?4:1});label(pos,65,v);label(pos,85,v===50?'FAIL':'OK');
+ }
+ [['count ≥ 50',v=>v>=50],['count > 50',v=>v>50]].forEach(([name,fn],i)=>{const yy=145+i*55;label(70,yy,name);for(let v=47;v<=53;v++)DS.el(s,'circle',{cx:X(v),cy:yy+15,r:fn(v)?10:4,fill:fn(v)?DS.C.green:DS.C.muted})});
+ DS.$('lab6-bets-result').textContent='Selected '+x+': '+(x>=50)+' versus '+(x>50)+'.';
+}else{
+ const X=v=>55+530*v/255, sum=4+y, wrapped=sum%256,mid=Math.floor(wrapped/2);
+ label(320,20,'Claim E: fixed lower endpoint 4');
+ const axis=(yy,name)=>{DS.el(s,'line',{x1:55,y1:yy,x2:585,y2:yy,stroke:DS.C.muted,'stroke-width':2});label(55,yy+23,0);label(585,yy+23,255);label(320,yy-15,name)};
+ axis(70,'Upper input and failure region');
+ DS.el(s,'rect',{x:X(252),y:55,width:Math.max(6,585-X(252)),height:30,fill:DS.C.red});
+ DS.el(s,'circle',{cx:X(y),cy:70,r:7,fill:DS.C.blue});
+ axis(155,'Wrapped sum and midpoint');
+ [[wrapped,DS.C.red],[mid,DS.C.green]].forEach(([v,c])=>DS.el(s,'circle',{cx:X(v),cy:155,r:7,fill:c}));
+ label(320,210,'Sum '+sum+' → wrapped '+wrapped+' → midpoint '+mid);
+ label(320,240,mid>=4&&mid<=y?'PASS: midpoint in interval':'FAIL: midpoint below 4');
+ DS.$('lab6-bets-result').textContent='Inputs 4 and '+y+'. Failure region for upper input: 252 to 255.';
+}};
+DS.button('lab6-bets-controls','Claim A',()=>{mode='threshold';draw()});DS.button('lab6-bets-controls','Claim E',()=>{mode='midpoint';draw()});DS.slider('lab6-bets-controls',{label:'Count',min:47,max:53,value:x,on:v=>{x=v;mode='threshold';draw()}});DS.slider('lab6-bets-controls',{label:'Upper input',min:4,max:255,value:y,on:v=>{y=v;mode='midpoint';draw()}});draw()})()</script>

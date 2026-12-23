@@ -1,0 +1,126 @@
+{
+ "32597dddc774989a": {
+  "out": "33\n",
+  "err": null
+ },
+ "1b37dde9614c23c4": {
+  "out": "10 60 [30, 40, 50]\n3.5 3 1024 8\n0 10\n1 20\n2 30\n",
+  "err": null
+ },
+ "4fa47d53b07ce958": {
+  "out": "23 4.0\nMei is 21 years old\n[0, 1, 4, 9, 16]\n# bridge-lab\n",
+  "err": null
+ },
+ "9d2f471806fe01f9": {
+  "out": "{'timestamp': '2012-10-03 00:00', 'total': '13', 'nb': '4', 'sb': '9'}\nstr\nint\n",
+  "err": null
+ },
+ "4acf57debbf8cc74": {
+  "out": "998\n1097\n",
+  "err": null
+ },
+ "1e0a79972a6e8492": {
+  "out": "True False\nTrue\nFalse\n",
+  "err": null
+ },
+ "5abc1a5c099f69b5": {
+  "out": "['00', '01', '02', '03', '04', '05']\n('2012-10-03 00:00', 13)\n['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23']\n",
+  "err": null
+ },
+ "b10ecda55ee60dd2": {
+  "out": "00 05\n['01', '03']\n2012-10-03\n['05', '04', '03', '02', '01', '00']\n",
+  "err": null
+ },
+ "e1ec05a56366e13c": {
+  "out": "4 ['01', '02', '03', '04']\n",
+  "err": null
+ },
+ "c35f4c68dec086bc": {
+  "out": "2012-10-03 00:00\nnot joined\nTrue\n",
+  "err": null
+ },
+ "9a072e023d492d25": {
+  "out": "2012-10-03 00:00 10\n",
+  "err": null
+ },
+ "342d771d17e0d04f": {
+  "out": "30\n",
+  "err": null
+ },
+ "c3fcd12af873b3fe": {
+  "out": "0\n",
+  "err": null
+ },
+ "1c642ea3518cb3e4": {
+  "out": "30\n30\n",
+  "err": null
+ },
+ "7a9bfcb14343a642": {
+  "out": "1450992 5171\n280.6\n",
+  "err": null
+ },
+ "ce207435bf0592a6": {
+  "out": "280.6\nNone\n",
+  "err": null
+ },
+ "2a48e494a3abc741": {
+  "out": "",
+  "err": "NameError: name 'values' is not defined"
+ },
+ "db547b00bede4b1b": {
+  "out": "11.33\n",
+  "err": null
+ },
+ "57e154a090bc26cc": {
+  "out": "5171\n",
+  "err": null
+ },
+ "128b838318f9346c": {
+  "out": "missing True\n",
+  "err": null
+ },
+ "d95c721f587d0f44": {
+  "out": "13 missing\nFalse\n",
+  "err": null
+ },
+ "331250d8798b3ffa": {
+  "out": "{'counts': [10, 20, 30]}\n",
+  "err": null
+ },
+ "3ecaa59fc51aeded": {
+  "out": "True\n{'date': '2012-10-03', 'tmax_c': '18.0', 'tmin_c': '7.2', 'precip_mm': '0.0', 'wind_kmh': '18.4'}\n",
+  "err": null
+ },
+ "3adbe68f2dbc4bad": {
+  "out": "",
+  "err": "ValueError: invalid literal for int() with base 10: ''"
+ },
+ "0a9fd6bdd4895942": {
+  "out": "Traceback (most recent call last):\n  File \"<block 22>\", line 10, in <module>\n  File \"<block 22>\", line 7, in report_count\n  File \"<block 22>\", line 4, in read_count\nValueError: invalid literal for int() with base 10: ''\n\n",
+  "err": null
+ },
+ "01965378703084b4": {
+  "out": "",
+  "err": "FileNotFoundError: [Errno 2] No such file or directory: 'data/raw/missing.csv'"
+ },
+ "4299a3121d17c661": {
+  "out": "0 None\n",
+  "err": null
+ },
+ "485fe763f9452101": {
+  "out": "Mean at 08:00 = 280.60\n",
+  "err": null
+ },
+ "693ac5cc6f13d250": {
+  "out": "[11.33, 11.33]\n",
+  "err": null
+ },
+ "34e86d3859abd9c2": {
+  "out": "Checks passed\n",
+  "err": null
+ },
+ "c415dd57495c1571": {
+  "out": "Constant prediction checked\n",
+  "err": null
+ }
+}

@@ -1,0 +1,26 @@
+<div id="inf-likelihood-controls" class="controls"></div>
+<div id="inf-likelihood-chart"></div><div id="inf-likelihood-detail"></div>
+<p class="status" id="inf-likelihood-summary" aria-live="polite"></p>
+<script>(()=>{
+const chart='inf-likelihood-chart', summary=DS.$('inf-likelihood-summary');
+function draw(value){
+
+const n=20,k=value, mle=k/n;
+const logL=p=>k*Math.log(p)+(n-k)*Math.log1p(-p);
+const peak=(k? k*Math.log(mle):0)+(n-k?(n-k)*Math.log1p(-mle):0);
+const p=DS.plot(chart,{x:[0,1],y:[-50,0],xlabel:'Success probability',ylabel:'Relative log-likelihood'});
+const curve=DS.range(.001,.999,300).map(x=>[x,logL(x)-peak]).filter(q=>q[1]>=-50);
+p.line(curve,{color:DS.C.blue,width:3});
+p.vline(mle,{color:DS.C.red,text:'Maximum',anchor:mle>.75?'end':'start'});
+p.dots([[mle,0]],{color:DS.C.red,r:5});
+const detail=DS.plot('inf-likelihood-detail',{x:[0,1],y:[0,1.05],xlabel:'Success probability',ylabel:'Relative likelihood'});
+detail.line(DS.range(.001,.999,300).map(x=>[x,Math.exp(logL(x)-peak)]),{color:DS.C.blue});
+detail.dots([[mle,1]],{color:DS.C.red,r:6});
+detail.vline(mle,{color:DS.C.red,dash:'5 4'});
+detail.hline(.5,{color:DS.C.muted,text:'Half peak height'});
+summary.textContent='MLE = '+DS.fmt(mle,3)+'. Peak log-likelihood = '+DS.fmt(peak,3)+'. Subtracting the peak makes the vertical scale comparable. When all trials agree the maximum moves to the boundary of the closed parameter interval.';
+
+}
+DS.slider('inf-likelihood-controls',{label:'Successes in 20 trials',min:0,max:20,step:1,value:8,on:draw});
+draw(8);
+})()</script>

@@ -1,0 +1,21 @@
+<div id="w3-missing-controls" class="controls"></div><div id="w3-missing-chart"></div><div id="w3-missing-table"></div><div id="w3-missing-status" class="status" aria-live="polite"></div>
+<script>(()=>{function draw(v){
+ const rows=[10,20,v],obs=rows.filter(x=>x!==null);
+ const plot=DS.plot('w3-missing-chart',{x:[0,3],y:[0,35],ylabel:'Simulated count',xticks:[.5,1.5,2.5],xfmt:x=>'Hour '+Math.ceil(x),label:'Counts and their mean'});
+ rows.forEach((x,i)=>{
+   if(x===null){
+     DS.el(plot.layer,'rect',{x:plot.X(i+.15),y:plot.Y(30),width:plot.X(i+.85)-plot.X(i+.15),height:plot.Y(0)-plot.Y(30),fill:'none',stroke:DS.C.muted,'stroke-dasharray':'5 4'});
+     plot.text(i+.5,5,'Unknown',{anchor:'middle',size:16});
+   }else{
+     plot.bar(i+.15,i+.85,x,{color:i===2?DS.C.amber:DS.C.blue});
+     plot.text(i+.5,x,String(x),{anchor:'middle',dy:-5,size:16});
+   }
+ });
+ plot.hline(DS.mean(obs),{text:'Mean '+DS.mean(obs).toFixed(2),color:DS.C.red});
+ DS.table('w3-missing-table',['Hour','Count'],rows.map((x,i)=>[i+1,x]));
+ DS.$('w3-missing-status').textContent='Sum = '+DS.sum(obs)+'; denominator = '+obs.length+'; mean = '+DS.mean(obs).toFixed(2);
+}
+DS.button('w3-missing-controls','Leave NULL',()=>draw(null));
+DS.button('w3-missing-controls','Fill zero',()=>draw(0));
+DS.button('w3-missing-controls','Assume 30',()=>draw(30));
+draw(null)})()</script>

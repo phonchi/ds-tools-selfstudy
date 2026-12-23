@@ -1,0 +1,30 @@
+<div id="hd-volume-controls" class="controls"></div><div id="hd-volume-plot"></div><div id="hd-volume-status" class="status"></div>
+<script>(()=>{
+const controls=DS.$("hd-volume-controls"), target=DS.$("hd-volume-plot"), status=DS.$("hd-volume-status");
+
+let d=10,eps=.1;
+function draw(){
+ const interior=(1-eps)**d, shell=1-interior;
+ let frac=1; // Start from the unit volume ratio in dimension zero or one.
+ for(let j=d%2===0?2:3;j<=d;j+=2)frac*=Math.PI/(2*j);
+ const s=DS.svg(target,640,360,"Volume fractions as dimension and thickness change");
+ const rows=[{label:"Interior of ball or cube",v:interior,color:DS.C.blue},{label:"Boundary shell",v:shell,color:DS.C.green},{label:"Inscribed ball / enclosing cube",v:frac,color:DS.C.red}];
+ rows.forEach((row,i)=>{
+ const y=25+i*75;
+ DS.el(s,"text",{x:20,y,"font-size":15,fill:DS.C.ink},row.label);
+ DS.el(s,"rect",{x:20,y:y+10,width:600,height:22,fill:DS.C.line});
+ DS.el(s,"rect",{x:20,y:y+10,width:600*row.v,height:22,fill:row.color});
+ DS.el(s,"text",{x:20,y:y+50,"font-size":14,fill:DS.C.ink},row.v.toPrecision(4));
+ });
+ // A cross-section conveys the shell thickness, whereas the bars represent actual d-dimensional volume.
+ DS.el(s,"circle",{cx:80,cy:298,r:52,fill:DS.C.green,opacity:.5});
+ DS.el(s,"circle",{cx:80,cy:298,r:52*(1-eps),fill:DS.C.paper,stroke:DS.C.blue});
+ DS.el(s,"text",{x:150,y:285,"font-size":14,fill:DS.C.ink},"Plane cross-section (illustration)");
+ DS.el(s,"text",{x:150,y:310,"font-size":14,fill:DS.C.ink},"Inner radius = "+DS.fmt(1-eps,2));
+ status.textContent="Dimension "+d+", thickness "+DS.fmt(eps,2)+". The first two fractions add to one. The last fraction compares different solids and is independent of thickness.";
+}
+DS.slider(controls,{label:"Dimension",min:2,max:50,step:1,value:d,on:v=>{d=v;draw()}});
+DS.slider(controls,{label:"Shell thickness",min:.01,max:.5,step:.01,value:eps,on:v=>{eps=v;draw()}});
+draw();
+
+})()</script>

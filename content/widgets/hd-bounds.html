@@ -1,0 +1,19 @@
+<div id="hd-bounds-controls" class="controls"></div><div id="hd-bounds-plot"></div><div id="hd-bounds-status" class="status"></div>
+<script>(()=>{
+const controls=DS.$("hd-bounds-controls"), target=DS.$("hd-bounds-plot"), status=DS.$("hd-bounds-status");
+
+let t=2;
+const phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+// Midpoint integration of the normal upper tail, truncating far into the tail.
+function tail(x){let s=0;const h=.01;for(let v=x+h/2;v<10;v+=h)s+=phi(v)*h;return s}
+const curves=[{name:"Normal truth",f:x=>2*tail(x),color:DS.C.blue,dash:"none"},{name:"Chebyshev",f:x=>Math.min(1,1/x**2),color:DS.C.green,dash:"5 4"},{name:"Chernoff",f:x=>Math.min(1,2*Math.exp(-x*x/2)),color:DS.C.red,dash:"2 3"}];
+function draw(){
+ const p=DS.plot(target,{x:[.5,5],y:[1e-7,1],ylog:true,yfmt:v=>v<.001?v.toExponential(0):String(+v.toPrecision(2)),xlabel:"Absolute deviation",ylabel:"Tail probability"});
+ curves.forEach((c,i)=>{p.line(DS.range(.5,5,150).map(x=>[x,c.f(x)]),{color:c.color,dash:c.dash});p.dots([[t,c.f(t)]],{color:c.color});p.text(.6,10**(-3.6-i*.7),c.name+" : "+c.f(t).toPrecision(3),{color:c.color});});
+ p.vline(t,{text:"Selected threshold"});
+ status.textContent="At deviation "+DS.fmt(t)+", the numerical normal tail is "+(2*tail(t)).toPrecision(4)+". Both inequalities bound the same two-sided event; Chernoff uses the normal exponential moment.";
+}
+DS.slider(controls,{label:"Threshold",min:.5,max:5,step:.1,value:t,on:v=>{t=v;draw()}});
+draw();
+
+})()</script>

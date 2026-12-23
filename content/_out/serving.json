@@ -1,0 +1,46 @@
+{
+ "a6295d754d7d14e9": {
+  "out": "[186.77 200.73]\n",
+  "err": null
+ },
+ "0f5d8cf3e0daf64c": {
+  "out": "<block 2>:3: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.\n                timestamp   lag  prediction\n63499 2019-12-31 19:00:00  57.0       81.49\n63500 2019-12-31 20:00:00  29.0       53.40\n63501 2019-12-31 21:00:00  13.0       34.43\n63502 2019-12-31 22:00:00   6.0       22.83\n63503 2019-12-31 23:00:00   6.0       17.58\n",
+  "err": null
+ },
+ "d219027dad7d8c4d": {
+  "out": "",
+  "err": null
+ },
+ "93e3200b1a50731f": {
+  "out": "200 {'prediction': 186.77222111345927, 'model': 'bridge-ridge-historical'}\n",
+  "err": null
+ },
+ "ca0d89c4e6699bb9": {
+  "out": "{'hour': 24, 'lag': 20} 422\n{'hour': 8, 'lag': -2} 422\n{'hour': '8', 'lag': 20} 422\n{'hour': 8} 422\n",
+  "err": null
+ },
+ "c1f475b3591b66f4": {
+  "out": "{'prediction': 200.72503822136508, 'model': 'bridge-ridge-historical'}\n422\n",
+  "err": null
+ },
+ "04056509825c310d": {
+  "out": "sha256 a7bc919c54e511a8fc09feb4383e41a92daad60f0e303e4ec3b72975e0db7e38\nscikit-learn 1.10.0\nsame predictions on probe\n",
+  "err": null
+ },
+ "8c1128decf5527d9": {
+  "out": "[[  0.8660254  -0.5       200.       ]]\n[186.77]\n[-2158.52]\n",
+  "err": null
+ },
+ "0b6c7f2f8f37f805": {
+  "out": "200 {'ready': True, 'model': 'bridge-ridge-historical'}\nUnavailable model rejected\n",
+  "err": null
+ },
+ "5203b4f907cb9f92": {
+  "out": "1 96.8 45.3\n7 181.6 72.6\n12 81.8 45.2\n",
+  "err": null
+ },
+ "3c99578b2ee37180": {
+  "out": "125.88 52.86\n145.7 58.65\n",
+  "err": null
+ }
+}

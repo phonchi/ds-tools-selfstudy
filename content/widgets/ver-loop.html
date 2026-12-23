@@ -1,0 +1,31 @@
+<div id="ver-loop-controls" class="controls"></div>
+<div id="ver-loop-plot"></div>
+<div id="ver-loop-step"></div>
+<script>(() => {
+let first=3;
+function values(){return [first,4,2,6,1]}
+function frames(){return Array.from({length:6},(_,i)=>({i,say:'Index '+i+': accumulated total '+DS.sum(values().slice(0,i))+' equals the sum of the prefix.'}))}
+function draw(f){
+ const a=values(), p=DS.plot('ver-loop-plot',{x:[0,6],y:[0,25],xlabel:'Index (prefix length)',ylabel:'Recorded count / sum',h:300,xticks:[0,1,2,3,4,5]});
+ let running=0;
+ const trace=[[0,0]];
+ a.forEach((v,k)=>{
+   const next=running+v;
+   if(k<f.i){p.bar(k+.15,k+.85,next,{base:running,color:DS.C.green});trace.push([k+1,next]);}
+   else {p.bar(k+.15,k+.85,v,{color:DS.C.muted,opacity:.3});}
+   p.text(k+.5,k<f.i?next:v,String(v),{anchor:'middle',dy:-5,size:14});
+   running=next;
+ });
+ const remaining=a.length-f.i;
+ p.text(5,24,'Remaining: '+remaining,{anchor:'end',size:14});
+ const prefix=DS.sum(a.slice(0,f.i));
+ const suffix=DS.sum(a.slice(f.i));
+ DS.el(p.layer,'line',{x1:p.X(f.i),x2:p.X(f.i),y1:p.Y(0),y2:p.Y(25),stroke:DS.C.red,'stroke-dasharray':'5 4'});
+ p.text(0,22,'Prefix '+prefix+' + suffix '+suffix+' = '+(prefix+suffix),{size:14});
+ p.line(trace,{color:DS.C.blue,width:3});
+ p.dots(trace,{color:DS.C.blue,r:5});
+ p.text(f.i,DS.sum(a.slice(0,f.i)),'s = '+DS.sum(a.slice(0,f.i)),{dy:-15,anchor:f.i>3?'end':'start',size:15});
+}
+const step=DS.stepper('ver-loop-step',{frames:frames(),draw});
+DS.slider('ver-loop-controls',{label:'First count (simulated)',min:0,max:10,value:first,on:v=>{first=v;step.set(frames())}});
+})()</script>

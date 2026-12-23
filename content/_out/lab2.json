@@ -1,0 +1,38 @@
+{
+ "e1eb37071173fec9": {
+  "out": "hourly rows: 124128 | NULL counts: 30\ndates: 5172 | with missing hours: 17 | with total 0: 5\nrows after the join: 5172 | dates without weather: 0\n",
+  "err": null
+ },
+ "2f543161ce6ba0f7": {
+  "out": "1 hours missing: 30 -> 0\n2 rain value changed: 3532 | moved between wet and dry: 1427 | left without rain: 1 | gap: -1227.3 -> -813.5\n3 dates: 5172 -> 5167 | gap: -1227.3 -> -1226.7\n4 largest plotted value: 6755.0 -> 281.5\n5 printed 5172, real rows: 5167\n",
+  "err": null
+ },
+ "0d49c2938a37b695": {
+  "out": "rows after the join: 124128\nwet minus dry: -51.11 crossings per hour | times 24: -1226.7\n",
+  "err": null
+ },
+ "3556d671bbe2eee7": {
+  "out": "correct: 5172 of 5172 dates carry the rain of their own date\npatched: 1639 of 5172 dates carry the rain of their own date\n",
+  "err": null
+ },
+ "4eb3a6387fe54040": {
+  "out": "the patch applies cleanly\n labs/lab2_rain.py | 8 +++++---\n 1 file changed, 5 insertions(+), 3 deletions(-)\n",
+  "err": null
+ },
+ "63e851bccf27a577": {
+  "out": "dates: 5172\nhours missing: 0\nwet minus dry: -812.4\nFF.                                                                              [100%]\n=============================== short test summary info ================================\nFAILED labs/lab2_test.py::test_one_row_per_date - assert 5167 == 5172\nFAILED labs/lab2_test.py::test_missing_hours_are_kept - assert np.int64(0) == 30\n",
+  "err": null
+ },
+ "bb80d35cf965c6c7": {
+  "out": "",
+  "err": null
+ },
+ "d2c0c402a8303ef2": {
+  "out": "FF.F                                                                             [100%]\n=============================== short test summary info ================================\nFAILED labs/lab2_test.py::test_one_row_per_date - assert 5167 == 5172\nFAILED labs/lab2_test.py::test_missing_hours_are_kept - assert np.int64(0) == 30\nFAILED labs/lab2_test.py::test_printed_count_is_the_real_count - AssertionError: asse...\n",
+  "err": null
+ },
+ "06303104c5d47f5e": {
+  "out": "....                                                                             [100%]\n M labs/lab2_test.py\n",
+  "err": null
+ }
+}

@@ -1,0 +1,23 @@
+<div id="w7-cusum-slider"></div><div id="w7-cusum-chart"></div><div id="w7-cusum-controls"></div>
+<script>(() => {
+ const noise=[1,0,1,2,0,0,1,0,2,1];
+ let shift=4;
+ function frames(){
+  const y=noise.map((v,i)=>v+(i>=5?shift:0)),m=DS.mean(y),s=[];
+  y.forEach((v,i)=>s.push(v-m+(i?s[i-1]:0)));
+  return y.map((v,i)=>({i,y,m,s,say:'Position '+i+': observation '+v+', deviation '+DS.fmt(v-m)+', cumulative deviation D_'+(i+1)+' = '+DS.fmt(s[i])+'.'}));
+ }
+ function draw(f){
+  const {i,y,m,s}=f;
+  const p=DS.plot('w7-cusum-chart',{x:[0,10],y:[Math.min(-1,...s)-1,Math.max(7,...y)+1],xlabel:'Observation position / next boundary',ylabel:'Value or cumulative deviation'});
+  p.hline(0,{color:DS.C.muted,dash:'4 4'});
+  p.hline(m,{color:DS.C.blue,dash:'4 4',text:'Overall mean'});
+  p.dots(y.slice(0,i+1).map((v,j)=>[j,v]),{color:DS.C.blue,r:5});
+  p.line([[0,0],...s.slice(0,i+1).map((v,j)=>[j+1,v])],{color:DS.C.red,width:3});
+  p.dots([[0,0],...s.slice(0,i+1).map((v,j)=>[j+1,v])],{color:DS.C.red,r:3});
+  p.line([[i,m],[i,y[i]]],{color:DS.C.blue,dash:'3 3'});
+  p.text(0,Math.min(-1,...s),'Red: cumulative deviation',{anchor:'start',color:DS.C.red});
+ }
+ const step=DS.stepper('w7-cusum-controls',{frames:frames(),draw});
+ DS.slider('w7-cusum-slider',{label:'Late mean increment',min:0,max:6,value:shift,on:v=>{shift=v;step.set(frames())}});
+})()</script>

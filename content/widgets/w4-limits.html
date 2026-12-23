@@ -1,0 +1,43 @@
+<div id="w4-limits-chart"></div>
+<div id="w4-limits-standard"></div>
+<div id="w4-limits-controls"></div>
+<div id="w4-limits-status" class="status"></div>
+<script>
+(() => {
+    let distribution = 'Exponential';
+    const frames = [1,4,16,64,256].map(n => ({
+        n, say:'Sample size '+n+'. Compare original and standardised means.'
+    }));
+    const draw = ({n}) => {
+        const random = DS.rng(42);
+        const lognormal = distribution==='Lognormal';
+        const cauchy = distribution==='Cauchy';
+        const mu = lognormal ? Math.exp(1.125) : 1;
+        const sigma = lognormal ? Math.sqrt(Math.expm1(2.25)*Math.exp(2.25)) : 1;
+        const means = Array.from({length:800}, () => DS.mean(
+            Array.from({length:n}, () => cauchy ? Math.tan(Math.PI*(random.u()-.5)) :
+                lognormal ? Math.exp(1.5*random.n()) : random.exp())));
+        const standard = cauchy ? means : means.map(v => (v-mu)*Math.sqrt(n)/sigma);
+        const panels = [
+            ['chart',cauchy?-10:0,lognormal?20:cauchy?10:5,means,'Mean'],
+            ['standard',-4,5,standard,cauchy?'Mean (no finite variance)':'Standardised mean']
+        ];
+        for(const [id,a,b,values,label] of panels){
+            const bins = DS.hist(values,a,b,25);
+            const plot = DS.plot('w4-limits-'+id,{
+                x:[a,b],y:[0,Math.max(1,...bins.map(v=>v.n))],
+                xlabel:label,ylabel:'Frequency',h:220
+            });
+            bins.forEach(bin=>plot.bar(bin.x0,bin.x1,bin.n));
+            plot.vline(id==='chart'&&!cauchy?mu:0);
+        }
+        DS.$('w4-limits-status').textContent = distribution+
+            '; original mean quartiles: '+[.25,.5,.75].map(q=>DS.fmt(DS.quantile(means,q),2)).join(', ')+
+            '. Values beyond displayed axes are omitted.';
+    };
+    const control = DS.stepper('w4-limits-controls',{frames,draw});
+    for(const name of ['Exponential','Lognormal','Cauchy']){
+        DS.button('w4-limits-controls',name,()=>{distribution=name;control.go(0)});
+    }
+})();
+</script>

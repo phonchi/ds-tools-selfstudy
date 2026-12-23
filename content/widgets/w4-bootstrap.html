@@ -1,0 +1,41 @@
+<div id="w4-bootstrap-chart"></div>
+<div id="w4-bootstrap-table"></div>
+<div id="w4-bootstrap-controls"></div>
+<div id="w4-bootstrap-status" class="status"></div>
+<script>
+(() => {
+    const random = DS.rng(83);
+    const values = [2,3,4,8,15];
+    const estimates = [];
+    const render = () => {
+        const indices = values.map(() => random.int(0,values.length-1));
+        const sample = indices.map(j => values[j]);
+        const estimate = DS.mean(sample);
+        estimates.push(estimate);
+        // The counts in the table are the empirical weights used by this draw.
+        DS.table('w4-bootstrap-table',['Index','Original','Selected count'],
+            values.map((value,j) => [j,value,indices.filter(k => k===j).length]));
+        const plot = DS.plot('w4-bootstrap-chart',{
+            x:[0,16],y:[0,Math.max(5,estimates.length)],
+            xlabel:'Bootstrap mean',ylabel:'Frequency',
+            label:'Accumulated distribution of bootstrap means'
+        });
+        DS.hist(estimates,0,16,16).forEach(bin =>
+            plot.bar(bin.x0,bin.x1,bin.n,{color:DS.C.blue}));
+        plot.vline(DS.mean(values),{text:'Original mean'});
+        plot.vline(estimate,{color:DS.C.ink,dash:'5 3',text:'Latest',ty:42});
+        DS.$('w4-bootstrap-status').textContent =
+            estimates.length+' draws; original mean '+DS.fmt(DS.mean(values))+
+            '; latest mean '+DS.fmt(estimate)+'.';
+    };
+    DS.button('w4-bootstrap-controls','Draw sample',render,true);
+    DS.button('w4-bootstrap-controls','Draw 50 samples',()=>{
+        for(let i=0;i<50;i++) render();
+    });
+    DS.button('w4-bootstrap-controls','Reset distribution',()=>{
+        estimates.length=0;
+        render();
+    });
+    render();
+})();
+</script>

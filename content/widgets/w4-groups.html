@@ -1,0 +1,34 @@
+<div id="w4-groups-controls"></div>
+<div id="w4-groups-chart"></div>
+<div id="w4-groups-status" class="status"></div>
+<script>
+(() => {
+    const draw = n => {
+        const random = DS.rng(71);
+        const small = Array.from({length:200}, () => DS.mean(random.normals(5)));
+        const chosen = Array.from({length:200}, () => DS.mean(random.normals(n)));
+        const plot = DS.plot('w4-groups-chart', {
+            x: [-2,2], y: [0,200],
+            xlabel: 'Sample mean', ylabel: 'Groups',
+            label: 'Distributions of group means with equal population means'
+        });
+        // Use the same bins for the two samples, with an outline for the baseline.
+        const reference = DS.hist(small,-2,2,20);
+        const actual = DS.hist(chosen,-2,2,20);
+        actual.forEach(bin => plot.bar(bin.x0,bin.x1,bin.n,{color:DS.C.blue}));
+        reference.forEach(bin => {
+            plot.line([[bin.x0,0],[bin.x0,bin.n],[bin.x1,bin.n],[bin.x1,0]],
+                {color:DS.C.ink,width:1.5,dash:'4 3'});
+        });
+        plot.vline(0,{text:'True mean'});
+        DS.$('w4-groups-status').textContent =
+            'Dashed outlines: size 5, SD '+DS.fmt(DS.sd(small),3)+
+            '. Solid bars: size '+n+', SD '+DS.fmt(DS.sd(chosen),3)+
+            '. Largest selected mean: '+DS.fmt(Math.max(...chosen),3)+'.';
+    };
+    DS.slider('w4-groups-controls',{
+        label:'Group size', min:5,max:100,step:5,value:5,on:draw
+    });
+    draw(5);
+})();
+</script>

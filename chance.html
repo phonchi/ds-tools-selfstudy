@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chance from zero | Claim, Check, Ship</title><meta name="description" content="Never took statistics? Start with treasure boxes and end with the reason why an average is itself random.">
+<meta property="og:title" content="Chance from zero"><meta property="og:description" content="Never took statistics? Start with treasure boxes and end with the reason why an average is itself random."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a3c78'/%3E%3Cpath d='M8 17l5 5L24 10' stroke='%23e2b55a' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script>MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','template']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Serif:wght@600;700;900&display=swap" rel="stylesheet">
+<style>/* Colours of opencode-math-workshop: warm paper, cream cards, indigo titles, a little terracotta. Each page adds a pale wash of its own two tints. */
+:root{--ink:#1b1b2b;--ink-2:#4a4a5e;--paper:#f6f2e9;--card:#fffdf8;--sand:#f1ebdd;--red:#ab4733;--blue:#2a3c78;--green:#1a6247;--amber:#8a5d0b;--gold:#e2b55a;--purple:#6b4a86;--muted:#6b675f;--line:#ded6c6;--code:#23232e;--code-fg:#d8d5cc;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--serif:'Noto Serif',Georgia,serif;--sans:'Noto Sans',system-ui,sans-serif;--measure:84ch}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{font:17px/1.75 var(--sans);background:var(--paper);color:var(--ink);text-wrap:pretty}
+a{color:var(--blue);text-underline-offset:.2em}a:hover{color:var(--red)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #7b8fc9;outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:300;background:#fff;padding:.5rem 1rem}
+.topbar{position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:.55rem 1.4rem;background:rgba(246,242,233,.92);backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid var(--line)}
+.brand{font:700 1rem var(--serif);color:var(--ink);text-decoration:none}.brand:hover{color:var(--red)}
+.menu summary{list-style:none;cursor:pointer;font:600 .82rem var(--mono);padding:.35rem .8rem;border:1px solid var(--line);background:var(--card);border-radius:20px}.menu summary:hover{border-color:var(--blue);color:var(--blue)}.menu summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;right:1rem;top:3.2rem;width:min(1060px,calc(100vw - 2rem));max-height:78vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(27,27,43,.13);padding:1.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem}
+.menu-panel p{font:700 .85rem var(--serif);color:var(--green);margin-bottom:.4rem}.menu-panel a{display:block;font-size:.88rem;line-height:1.4;padding:.28rem 0;text-decoration:none}.menu-panel a[aria-current]{font-weight:700;color:var(--red)}
+.progress{position:sticky;top:0;z-index:201;height:3px;margin-top:-3px}.progress i{display:block;height:3px;width:0;background:var(--red);opacity:.75}
+.hero{position:relative;overflow:hidden;max-width:1240px;margin:1.6rem auto 0;border:1px solid var(--line);border-radius:16px;padding:4.5rem 1.5rem;text-align:center;background:var(--card);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 5%,var(--card)),color-mix(in srgb,var(--hero-b) 4%,var(--card)))}
+.hero.home{padding:6.5rem 1.5rem 5.5rem}
+.hero-content{position:relative;max-width:900px;margin:auto}
+.kicker{font:600 .92rem var(--mono);color:var(--ink-2);margin-bottom:.9rem}
+.hero h1{font:900 clamp(2.1rem,5.2vw,3.7rem)/1.15 var(--serif);text-wrap:balance;margin-bottom:1.1rem}
+.subtitle{font-size:clamp(1rem,2vw,1.2rem);color:var(--ink-2);max-width:62ch;margin:0 auto 1.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}.facts span{font:600 .82rem var(--mono);padding:.35rem .9rem;border-radius:8px;background:rgba(255,253,248,.75);border:1px solid var(--line);color:var(--ink-2)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero.has-art{display:grid;grid-template-columns:minmax(0,560px) minmax(0,500px);justify-content:center;align-items:center;gap:3rem;padding:3.6rem 2rem;text-align:left}.hero.has-art h1{font-size:clamp(2rem,3.9vw,3.2rem)}.hero.has-art .subtitle{margin-left:0}.hero.has-art .facts{justify-content:flex-start}
+.hero-art{position:relative;display:block;width:100%;height:auto;font-family:var(--sans)}.hero-art .mono{font-family:var(--mono)}
+.hk{animation:hk .5s ease-out both}@keyframes hk{from{opacity:0}to{opacity:1}}.hero-art a{text-decoration:none}.hero-art a .ring{opacity:0;transition:opacity .15s}.hero-art a:hover .ring,.hero-art a:focus-visible .ring{opacity:1}.hero-art a:focus-visible{outline:none}
+@media(max-width:1290px){.hero{margin:1.2rem 1.2rem 0}}@media(max-width:1020px){.hero.has-art{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:1.6rem;padding:2.8rem 1.1rem 2.2rem}.hero.has-art .subtitle{margin:0 auto 1.4rem}.hero.has-art .facts{justify-content:center}.hero-art{max-width:480px}}
+.container{max-width:920px;margin:auto;padding:2.6rem 1.5rem 4rem}
+.container p,.container li{max-width:var(--measure)}
+section{position:relative;padding:2.4rem 0;border-top:1px solid var(--line)}section::before{content:"";position:absolute;top:-1px;left:0;width:56px;height:2px;background:var(--red)}.toc+section,main>section:first-child{border-top-color:transparent;margin-top:1.4rem}main>p+section{margin-top:2.2rem}
+.section-number{font:600 .82rem var(--mono);color:var(--green);margin-bottom:.35rem}
+h2{font:700 clamp(1.45rem,3vw,1.95rem)/1.3 var(--serif);margin-bottom:1.1rem;text-wrap:balance}
+h3{font:700 1.24rem/1.4 var(--serif);color:var(--blue);margin:2rem 0 .7rem}h4{font:700 1.05rem/1.45 var(--serif);margin:1.2rem 0 .5rem}
+p{margin-bottom:1rem}ul,ol{margin:0 0 1.1rem 1.4rem}li{margin-bottom:.35rem}li>p{margin-bottom:.4rem}
+blockquote{margin:1.2rem 0;padding:.2rem 1.4rem;font:600 1.12rem/1.6 var(--serif);color:var(--blue)}
+code{font:.9em var(--mono);background:rgba(222,214,198,.42);color:var(--blue);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{font:.84rem/1.65 var(--mono);overflow-x:auto;tab-size:4}pre code{all:unset;font:inherit}
+.math{overflow-x:auto;overflow-y:hidden;margin:.6rem 0 1.1rem}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.study-guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.8rem;margin-bottom:1.4rem}.study-guide>:last-child{margin-bottom:0}.study-guide h3:first-child{margin-top:0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.8rem}.toc-title{font:700 1.02rem var(--serif);color:var(--green);margin-bottom:.6rem}
+.toc ol{list-style:none;counter-reset:t;margin:0;columns:2;column-gap:2.4rem}.toc li{counter-increment:t;break-inside:avoid;font-size:.95rem;line-height:1.45;padding:.22rem 0 .22rem 2.1rem;position:relative;margin:0}.toc li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;font:600 .78rem/1.8 var(--mono);color:var(--muted)}
+.toc a{text-decoration:none}.toc em{font:600 .72rem var(--mono);margin-left:.5rem;color:var(--muted);white-space:nowrap}.toc em.tg-mon{color:var(--red)}.toc em.tg-wed{color:var(--green)}
+.rail{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:90;max-height:84vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:0 6px 22px rgba(0,0,0,.09)}
+.rail a{display:flex;align-items:center;font-size:.8rem;line-height:1.3;padding:4px 8px;border-radius:7px;text-decoration:none;color:var(--ink)}.rail b{font:600 .7rem var(--mono)}.rail span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s}.rail:hover span,.rail:focus-within span{max-width:270px;padding-left:.6rem}.rail a.on{background:rgba(171,71,51,.11);color:var(--red);font-weight:700}
+@media(max-width:1240px){.rail{display:none}}
+.code{margin:1.1rem 0;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.code figcaption{display:flex;justify-content:space-between;align-items:center;background:#2c2c39;color:#cfcabd;font:600 .78rem var(--mono);padding:.4rem .5rem .4rem 1rem}
+.copy{border:1px solid #55556b;background:none;color:#ebe8e0;font:600 .74rem var(--mono);border-radius:6px;padding:.25rem .7rem}.copy:hover{background:#3b3b52}
+.code>pre{background:var(--code);color:var(--code-fg);padding:.95rem 1.1rem}.l-prompt{white-space:pre-wrap!important;overflow-wrap:anywhere}
+.kw{color:#e0a3b4}.fn{color:#8fc7e0}.num{color:#bdb2e2}.str{color:#e3c273}.com{color:#a09dad;font-style:italic}.ins{color:#8ec392}.del{color:#e59a8a}
+.out{position:relative;padding:.75rem 1.1rem .85rem}.out pre{color:var(--ink)}.out-tag{display:block;font:700 .74rem var(--mono);color:var(--green);margin-bottom:.25rem}.out.err .out-tag{color:var(--red)}
+.term-out{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0}
+.figsvg{padding:.6rem 1rem;text-align:center}.figsvg svg{max-width:100%;height:auto}
+.x-scroll{overflow-x:auto;margin:1rem 0 1.3rem}
+.cmp-table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.5;background:var(--card);border-radius:10px;overflow:hidden}.cmp-table th{background:var(--sand);color:var(--ink);border-bottom:1px solid var(--line);text-align:left;padding:.6rem .85rem}.cmp-table td{padding:.6rem .85rem;border-bottom:1px solid var(--line);vertical-align:top}.cmp-table td:first-child{font-weight:600}
+.info-box{position:relative;margin:1.7rem 0 1.4rem;padding:1.3rem 1.4rem .6rem;border:1px solid var(--c,var(--blue));background:var(--b,#f0f1f6);border-radius:12px}.info-label{position:absolute;top:-.8rem;left:1rem;background:var(--c,var(--blue));color:#fff;font:700 .78rem/1.5rem var(--mono);padding:0 .75rem;border-radius:6px}
+.info-box.warm{--c:var(--amber);--b:#fbf4e3}.info-box.green{--c:var(--green);--b:#eff5ee}.info-box.purple{--c:var(--purple);--b:#f5f0f5}.info-box.thm{--c:#4a4568;--b:var(--card)}.info-box.proof{--c:var(--muted)}
+.box-title{font-weight:700}
+.reveal{margin:1.2rem 0;border:1.5px dashed var(--red);border-radius:12px;background:var(--card)}.reveal.qa,.reveal.deep{border:1px solid var(--line)}
+.reveal>summary{cursor:pointer;padding:.9rem 1.2rem;font-weight:600;line-height:1.55;max-width:90ch;list-style-position:outside;margin-left:1.2rem}.rv-tag{font:700 .78rem var(--mono);color:var(--red);margin-right:.7rem}.qa .rv-tag,.deep .rv-tag{color:var(--blue)}.rv-hint{display:block;font:400 .78rem var(--mono);color:var(--muted)}.reveal[open] .rv-hint{display:none}.rv-body{padding:.2rem 1.4rem .6rem;border-top:1px solid var(--line);padding-top:1rem}
+.exercise{margin:1.4rem 0;padding:1.2rem 1.4rem .7rem;background:var(--card);border:1px solid var(--line);border-radius:12px}.ex-label{font:700 .8rem var(--mono);color:var(--amber)}.exercise h4{margin-top:.2rem}.sol summary{cursor:pointer;font:600 .86rem var(--mono);color:var(--green);margin-bottom:.8rem}
+.steps ol{list-style:none;counter-reset:s;margin-left:0}.steps ol>li{counter-increment:s;position:relative;padding-left:3rem;margin-bottom:1.1rem;max-width:none}.steps ol>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--green);color:#fff;font:700 .92rem/2rem var(--mono);text-align:center}.steps ol ul{list-style:disc}
+.ct-bar{display:flex;gap:.3rem;flex-wrap:wrap}.ct-btn{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--card);font:600 .8rem var(--mono);padding:.45rem 1rem;color:var(--muted)}.ct-btn.active{background:#2c2c39;color:#fff}.ct-panel{display:none}.ct-panel.active{display:block}.ct-panel>.code:first-child{margin-top:0;border-top-left-radius:0}.code-tabs{margin:1.2rem 0}
+.quiz-box{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1.5px solid var(--blue);border-radius:12px}.quiz-label{font:700 .82rem var(--mono);color:var(--red);margin-bottom:.5rem}.quiz-q{font-weight:500}.quiz-options{display:flex;flex-direction:column;gap:.5rem}
+.quiz-opt{display:flex;gap:.7rem;text-align:left;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);line-height:1.5;font-size:.96rem}.quiz-opt:hover{border-color:var(--blue)}.opt-letter{font:700 .9rem/1.6 var(--mono);color:var(--blue)}.quiz-opt.correct{background:#e6f0e6;border-color:var(--green)}.quiz-opt.wrong{background:#f8e6df;border-color:var(--red)}
+.quiz-feedback{display:none;margin-top:.8rem;padding:.75rem 1rem;border-radius:9px;font-size:.95rem;line-height:1.6}.quiz-feedback.ok{display:block;background:#e6f0e6;color:#154f3a}.quiz-feedback.no{display:block;background:#f8e6df;color:#7a2015}
+.viz-panel{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px rgba(60,45,10,.06)}.viz-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;margin-bottom:.7rem}.viz-head h4{margin:0}.viz-tag{font:700 .78rem var(--mono);color:var(--green)}.viz-cap{font-size:.92rem;color:var(--ink-2);margin-top:.8rem}.viz-cap p:last-child{margin:0}
+.viz-panel svg{display:block;width:100%;height:auto;max-width:100%}.viz-panel svg text{font-family:var(--sans)}.viz-panel svg .mono{font-family:var(--mono)}
+.viz-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.2rem;align-items:start}.viz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.9rem}
+.btn{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .84rem var(--mono);padding:.48rem 1rem;border-radius:8px}.btn:hover{background:#eceef5}.btn.main{background:var(--green);border-color:var(--green);color:#fff}.btn.main:hover{background:#154f3a}.btn.on{background:var(--blue);color:#fff}.btn:disabled{opacity:.42;cursor:not-allowed}
+.status{margin-top:.8rem;min-height:3.1rem;padding:.7rem 1rem;border-radius:9px;background:var(--sand);color:var(--ink);font-size:.93rem;line-height:1.55}.status b{color:var(--blue)}.status code{background:rgba(255,253,248,.8)}
+.slider{display:grid;grid-template-columns:minmax(7rem,auto) 1fr minmax(3.5rem,auto);gap:.8rem;align-items:center;font-size:.92rem;margin:.55rem 0}.slider input{width:100%;accent-color:var(--green);height:1.6rem}.slider output{font:700 .9rem var(--mono);color:var(--red);text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:.7rem 0}.tile{background:var(--paper);border-radius:9px;padding:.55rem .8rem;font-size:.82rem;color:var(--muted);line-height:1.4}.tile b{display:block;font:700 1.35rem/1.4 var(--mono);color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.86rem;margin:.5rem 0}.legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.4rem;vertical-align:-.1rem}
+.mini{border-collapse:collapse;font:.8rem/1.5 var(--mono);width:100%}.mini th{background:#e9ebf2;color:var(--blue);text-align:left;padding:.3rem .55rem}.mini td{padding:.28rem .55rem;border-bottom:1px solid var(--line);transition:background .25s}.mini .hi td,.mini td.hi{background:#f8e8bf}.mini .good td,.mini td.good{background:#dfeee0}.mini .bad td,.mini td.bad{background:#f5dbd2}.mini .dim td,.mini td.dim{opacity:.35}
+.fc-controls{display:flex;gap:.6rem;margin:.4rem 0 1.1rem}.fc-controls button{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .82rem var(--mono);border-radius:8px;padding:.4rem 1rem}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem}.fc-card{border:0;background:none;perspective:900px;height:190px}.fc-inner{display:block;position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.fc-card[aria-pressed=true] .fc-inner{transform:rotateY(180deg)}.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;border-radius:12px;backface-visibility:hidden;overflow:auto}.fc-front{background:#e6e9f3;border:1px solid #c9cfe3;color:var(--blue);font:700 1.05rem/1.4 var(--serif)}.fc-front code{background:rgba(255,253,248,.7)}.fc-back{display:block;background:var(--card);border:1.5px solid var(--green);transform:rotateY(180deg);font-size:.88rem;line-height:1.5;text-align:left}.fc-hint{font:400 .74rem var(--mono);color:#59648f;margin-top:.7rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}.pager a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;text-decoration:none;font-weight:700}.pager a:hover{border-color:var(--blue)}.pager small{display:block;font:600 .8rem var(--mono);color:var(--muted)}.pager .nx{grid-column:2;text-align:right}
+footer{background:var(--sand);border-top:1px solid var(--line);color:var(--ink-2);font-size:.88rem;text-align:center;padding:2rem 1.5rem}footer a{color:var(--blue)}
+.weekmap{display:grid;margin:1.4rem 0}.weekmap .wk{display:grid;grid-template-columns:118px 1fr auto;gap:1.4rem;align-items:center;padding:1.05rem 0;border-top:1px solid var(--line)}.weekmap .wk:last-child{border-bottom:1px solid var(--line)}
+.wk-t{position:relative;display:block;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 6%,var(--card)));padding:7px 7px 5px;transition:transform .2s}.wk:hover .wk-t{transform:scale(1.04)}.wk-t .hero-art{display:block;width:100%}.wk small{display:block;font:600 .78rem var(--mono);color:var(--green)}
+.wk h4{margin:0 0 .15rem;font-size:1.22rem;line-height:1.35}.wk p{margin:0;font-size:.94rem;line-height:1.55;color:var(--ink-2)}.wk-l{display:flex;flex-direction:column;gap:.35rem}.wk-l a{font:600 .82rem var(--mono);white-space:nowrap;border:1.5px solid var(--blue);border-radius:8px;padding:.32rem .8rem;text-align:center;text-decoration:none}.wk-l a.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}.exhibits p{grid-column:1/-1;margin:0}.ex-q{font:600 1.32rem/1.45 var(--serif)}.ex-q b{color:var(--green)}.ex-d{color:var(--ink-2);font-size:.97rem}
+.exhibits a{display:grid;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}.exhibits a:hover{border-color:var(--blue);transform:translateY(-2px)}.exhibits small{font:600 .78rem var(--mono);color:var(--green)}.exhibits a>b{font:700 1.62rem/1.35 var(--mono);color:var(--green);letter-spacing:-.03em}.exhibits span{font-size:.9rem;line-height:1.45;color:var(--ink-2)}.exhibits small.bad{margin-top:.8rem;padding-top:.75rem;border-top:1.5px dashed var(--line)}.exhibits .bad{color:var(--red)!important}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.4rem}.loop div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;font-size:.91rem;line-height:1.55}.loop b{display:block;font:700 .86rem var(--mono);color:var(--red);margin-bottom:.4rem}
+.cks{margin:1.4rem 0}.ck{display:grid;grid-template-columns:8.4rem 1fr;gap:1.6rem;position:relative;padding-bottom:1.3rem}.ck-d{font:700 1.12rem/1.4 var(--serif);text-align:right;padding-top:.75rem}.ck-d small{display:block;font:600 .76rem var(--mono);color:var(--green)}.ck::before{content:"";position:absolute;left:9.2rem;top:0;bottom:0;width:2px;background:var(--line)}.ck::after{content:"";position:absolute;left:calc(9.2rem - 6px);top:1.25rem;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.ck-p{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;padding-left:.7rem}.ck-p a{border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 5%,var(--card)));color:var(--ink-2);border-radius:12px;padding:1rem 1.15rem;text-decoration:none;font-size:.9rem;line-height:1.5;transition:transform .2s}.ck-p a:hover{transform:translateY(-2px)}.ck-p b{display:block;font:700 1.06rem/1.4 var(--serif);color:var(--hero-a);margin-bottom:.15rem}
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);column-gap:2.4rem;margin:1.2rem 0}.shelf a{display:grid;grid-template-columns:12px 1fr auto;column-gap:.8rem;padding:.8rem 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);line-height:1.5}.shelf a::before{content:"";width:12px;height:12px;border-radius:3px;margin-top:.45rem;background:color-mix(in srgb,var(--hero-a) 55%,var(--card));grid-row:1/3}.shelf b{font:700 1.02rem/1.55 var(--serif);color:var(--blue)}.shelf a:hover b{color:var(--red)}.shelf small{font:600 .78rem/1.9 var(--mono);color:var(--muted)}.shelf span{grid-column:2/4;grid-row:2;font-size:.89rem;color:var(--ink-2)}
+@media(max-width:760px){body{font-size:16px}.container{padding:1.6rem 1rem 3rem}.toc ol{columns:1}.toc em{display:none}.viz-grid,.viz-two{grid-template-columns:minmax(0,1fr)}.viz-panel,.quiz-box,.exercise,.info-box,.study-guide,.toc{padding-left:1rem;padding-right:1rem}.slider{grid-template-columns:1fr auto}.slider input{grid-column:1/-1;grid-row:2}.weekmap .wk{grid-template-columns:88px 1fr;gap:.8rem 1rem}.wk-l{grid-column:1/-1;flex-direction:row}.wk-l a{flex:1;padding:.6rem}.exhibits,.shelf,.ck-p{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.ck{grid-template-columns:minmax(0,1fr);gap:.6rem;padding-left:1.6rem}.ck-d{text-align:left;padding:0}.ck-p{padding:0}.ck::before{left:6px}.ck::after{left:0;top:1.3rem}.btn{min-height:44px}.hero{margin:.8rem .8rem 0;padding:3.6rem 1.1rem 3rem}}
+@media(prefers-reduced-motion:reduce){.hk{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.hk{animation:none}.hero-art{display:none}.topbar,.rail,.progress,.controls,.fc-controls,.pager{display:none}.hero{color:#000;background:none}}
+
+mjx-container.wide:not([display]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}mjx-container[display]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container{position:relative}mjx-container>mjx-assistive-mml{max-width:100%;left:0}main{overflow-x:clip}
+</style></head><body><script>/* Shared widget library. Everything a widget needs hangs off DS; see AUTHORING.md. */
+const DS=(()=>{
+const C={ink:'#1b1b2b',blue:'#2a3c78',red:'#ab4733',green:'#1a6247',amber:'#b9791a',gold:'#e2b55a',purple:'#75518f',muted:'#6b675f',line:'#ded6c6',paper:'#f6f2e9',card:'#fffdf8'};
+const $=id=>document.getElementById(id);
+/* deterministic random numbers (mulberry32 + Box-Muller) */
+function rng(seed){let a=seed>>>0,spare=null;const u=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const n=(m=0,s=1)=>{if(spare!==null){const v=spare;spare=null;return m+s*v}const r=Math.sqrt(-2*Math.log(1-u())),t=2*Math.PI*u();spare=r*Math.sin(t);return m+s*r*Math.cos(t)};
+ const int=(lo,hi)=>lo+Math.floor(u()*(hi-lo+1));const shuffle=x=>{x=x.slice();for(let i=x.length-1;i>0;i--){const j=int(0,i);[x[i],x[j]]=[x[j],x[i]]}return x};
+ return Object.assign(()=>u(),{u,n,int,shuffle,pick:x=>x[int(0,x.length-1)],exp:(rate=1)=>-Math.log(1-u())/rate,normals:k=>Array.from({length:k},()=>n())})}
+const sum=x=>x.reduce((a,b)=>a+b,0),mean=x=>sum(x)/x.length,sd=x=>{const m=mean(x);return Math.sqrt(sum(x.map(v=>(v-m)**2))/(x.length-1))};
+const quantile=(x,q)=>{x=x.slice().sort((a,b)=>a-b);const h=(x.length-1)*q,i=Math.floor(h);return x[i]+(h-i)*((x[i+1]??x[i])-x[i])};
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0}):'n/a';
+const range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const NS='http://www.w3.org/2000/svg';
+function el(parent,tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function svg(target,w=640,h=300,label=''){const t=typeof target==='string'?$(target):target;t.innerHTML='';const s=el(null,'svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});t.appendChild(s);return s}
+function ticks(a,b,n=5){const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(k=>k*p>=s*.999)*p,r=[];for(let v=Math.ceil(a/m-1e-9)*m;v<=b+m*1e-6;v+=m)r.push(+v.toPrecision(12));return r}
+/* plot(target,{x:[a,b],y:[a,b],xlabel,ylabel,label,w,h,xlog,ylog,xticks,yticks,xfmt,yfmt}) */
+function plot(target,o){const w=o.w||640,h=o.h||300,L=o.left||58,R=16,TP=o.top||16,B=o.xlabel?46:28,s=svg(target,w,h,o.label||o.ylabel||'chart');
+ const mk=(d,log,a,b)=>{const f=log?Math.log10:v=>v,[p,q]=d.map(f);return v=>a+(f(v)-p)/(q-p)*(b-a)};const X=mk(o.x,o.xlog,L,w-R),Y=mk(o.y,o.ylog,h-B,TP);
+ const pw=(a,b)=>{const r=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)r.push(10**e);return r};
+ const g=el(s,'g');(o.yticks||(o.ylog?pw(...o.y):ticks(...o.y,4))).forEach(v=>{el(g,'line',{x1:L,x2:w-R,y1:Y(v),y2:Y(v),stroke:C.line});el(g,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:C.muted},o.yfmt?o.yfmt(v):fmt(v,4))});
+ (o.xticks||(o.xlog?pw(...o.x):ticks(...o.x,6))).forEach(v=>el(g,'text',{x:X(v),y:h-B+18,'text-anchor':'middle','font-size':12,fill:C.muted},o.xfmt?o.xfmt(v):fmt(v,4)));
+ el(g,'line',{x1:L,x2:w-R,y1:h-B,y2:h-B,stroke:C.muted});if(o.xlabel)el(g,'text',{x:(L+w-R)/2,y:h-6,'text-anchor':'middle','font-size':13,fill:C.ink},o.xlabel);if(o.ylabel)el(g,'text',{x:14,y:(TP+h-B)/2,'text-anchor':'middle','font-size':13,fill:C.ink,transform:`rotate(-90 14 ${(TP+h-B)/2})`},o.ylabel);
+ const layer=el(s,'g'),path=p=>p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');
+ return{svg:s,layer,X,Y,w,h,L,B,clear(){layer.innerHTML=''},
+  line:(p,a={})=>p.length?el(layer,'path',{d:path(p),fill:'none',stroke:a.color||C.blue,'stroke-width':a.width||2.2,'stroke-dasharray':a.dash||'none','stroke-linejoin':'round',opacity:a.opacity??1}):null,
+  area:(p,a={})=>el(layer,'path',{d:path(p)+`L${X(p.at(-1)[0])} ${Y(a.base??o.y[0])}L${X(p[0][0])} ${Y(a.base??o.y[0])}Z`,fill:a.color||C.blue,opacity:a.opacity??.2}),
+  dots:(p,a={})=>p.map(q=>el(layer,'circle',{cx:X(q[0]),cy:Y(q[1]),r:a.r||4,fill:a.color||C.blue,opacity:a.opacity??.8,stroke:a.stroke||'none'})),
+  bar:(x0,x1,y,a={})=>el(layer,'rect',{x:Math.min(X(x0),X(x1))+.5,y:Math.min(Y(y),Y(a.base??o.y[0])),width:Math.max(0,Math.abs(X(x1)-X(x0))-1),height:Math.abs(Y(y)-Y(a.base??o.y[0])),fill:a.color||C.blue,opacity:a.opacity??.85}),
+  vline:(x,a={})=>{el(layer,'line',{x1:X(x),x2:X(x),y1:TP,y2:h-B,stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:X(x)+(a.anchor==='end'?-6:6),y:a.ty||TP+12,'text-anchor':a.anchor||'start','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  hline:(y,a={})=>{el(layer,'line',{x1:L,x2:w-R,y1:Y(y),y2:Y(y),stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:w-R-4,y:Y(y)-6,'text-anchor':'end','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  text:(x,y,t,a={})=>el(layer,'text',{x:X(x)+(a.dx||0),y:Y(y)+(a.dy||0),'text-anchor':a.anchor||'start','font-size':a.size||12.5,'font-weight':a.weight||600,fill:a.color||C.ink},t)}}
+function hist(x,a,b,k){const c=Array(k).fill(0);x.forEach(v=>{const i=Math.floor((v-a)/(b-a)*k);if(i>=0&&i<k)c[i]++;else if(v===b)c[k-1]++});return c.map((n,i)=>({x0:a+(b-a)*i/k,x1:a+(b-a)*(i+1)/k,n}))}
+/* stepper(rootId,{frames,draw(frame,i),delay,labels}): builds Play / Back / Next / Reset and a status line (frame.say, HTML) */
+function stepper(root,o){const r=typeof root==='string'?$(root):root,c=document.createElement('div');c.className='controls';c.innerHTML='<button type="button" class="btn main">Play</button><button type="button" class="btn">Back</button><button type="button" class="btn">Next</button><button type="button" class="btn">Reset</button><span class="mono" style="font:600 .82rem var(--mono);color:var(--muted)"></span>';const st=document.createElement('div');st.className='status';st.setAttribute('aria-live','polite');r.append(c,st);
+ const[p,b,n,z]=c.querySelectorAll('button'),k=c.querySelector('span');let i=0,t=null,F=o.frames;const show=()=>{o.draw(F[i],i);st.innerHTML=F[i].say||'';k.textContent=`${i+1} / ${F.length}`;b.disabled=i===0;n.disabled=i===F.length-1};const stop=()=>{clearInterval(t);t=null;p.textContent='Play'};
+ p.onclick=()=>{if(t)return stop();if(i===F.length-1)i=-1;p.textContent='Pause';const go=()=>{if(i>=F.length-1)return stop();i++;show();if(i===F.length-1)stop()};t=setInterval(go,o.delay||1500);go()};
+ n.onclick=()=>{stop();if(i<F.length-1){i++;show()}};b.onclick=()=>{stop();if(i>0){i--;show()}};z.onclick=()=>{stop();i=0;show()};show();return{set(f){stop();F=f;i=0;show()},go(j){stop();i=j;show()}}}
+/* slider(container,{label,min,max,step,value,fmt,on(v)}) returns the input */
+function slider(parent,o){const p=typeof parent==='string'?$(parent):parent,l=document.createElement('label');l.className='slider';l.innerHTML='<span></span><input type="range"><output></output>';l.firstChild.textContent=o.label;const i=l.children[1],u=l.children[2];Object.assign(i,{min:o.min,max:o.max,step:o.step||1,value:o.value});const f=o.fmt||(v=>fmt(v,3));const go=()=>{u.textContent=f(+i.value);o.on&&o.on(+i.value)};i.oninput=go;u.textContent=f(o.value);p.appendChild(l);return i}
+function button(parent,text,fn,main){const b=document.createElement('button');b.type='button';b.className='btn'+(main?' main':'');b.textContent=text;b.onclick=()=>fn(b);(typeof parent==='string'?$(parent):parent).appendChild(b);return b}
+function table(target,cols,rows,cls){(typeof target==='string'?$(target):target).innerHTML='<table class="mini"><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>`<tr class="${cls?cls(r,i)||'':''}">`+r.map(v=>`<td>${v??'<i>NULL</i>'}</td>`).join('')+'</tr>').join('')+'</tbody></table>'}
+return{C,$,rng,sum,mean,sd,quantile,fmt,range,el,svg,ticks,plot,hist,stepper,slider,button,table,typeset:e=>window.MathJax?.typesetPromise?.([e])}})();
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button,.menu-panel a');if(!t){if(!e.target.closest('.menu'))document.querySelector('.menu')?.removeAttribute('open');return}
+ if(t.matches('.quiz-opt')){const q=t.closest('.quiz-box'),ok=t.dataset.correct==='true',f=q.querySelector('.quiz-feedback');q.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('correct','wrong'));t.classList.add(ok?'correct':'wrong');f.className='quiz-feedback '+(ok?'ok':'no');f.innerHTML='<strong>'+(ok?'Correct. ':'Not quite. ')+'</strong>'+t.nextElementSibling.innerHTML;DS.typeset(f)}
+ else if(t.matches('.fc-card')){flip(t,t.getAttribute('aria-pressed')!=='true')}
+ else if(t.dataset.fc){const g=t.closest('section').querySelector('.fc-grid'),c=[...g.children];if(t.dataset.fc==='shuffle')c.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(x=>g.append(x[1]));c.forEach(x=>flip(x,t.dataset.fc==='all'))}
+ else if(t.matches('.ct-btn')){const r=t.closest('.code-tabs'),b=[...r.querySelectorAll('.ct-btn')],i=b.indexOf(t);b.forEach((x,j)=>{x.classList.toggle('active',i===j);x.setAttribute('aria-selected',i===j)});r.querySelectorAll('.ct-panel').forEach((x,j)=>x.classList.toggle('active',i===j))}
+ else if(t.matches('.copy')){const x=t.closest('.code').querySelector('pre code').textContent;try{await navigator.clipboard.writeText(x);t.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(t.closest('.code').querySelector('pre code'));getSelection().removeAllRanges();getSelection().addRange(r);t.textContent='Press Ctrl+C'}setTimeout(()=>t.textContent='Copy',1800)}});
+function flip(c,on){c.setAttribute('aria-pressed',on);c.querySelector('.fc-front').setAttribute('aria-hidden',on);c.querySelector('.fc-back').setAttribute('aria-hidden',!on)}
+document.addEventListener('DOMContentLoaded',()=>{const L=[...document.querySelectorAll('.rail a')],S=L.map(a=>document.getElementById(a.hash.slice(1))),bar=document.querySelector('.progress i');const f=()=>{const y=scrollY+innerHeight*.3;let k=0;S.forEach((s,i)=>{if(s.offsetTop<=y)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k));bar.style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'};addEventListener('scroll',f,{passive:true});f()});
+/* Inline formulas wider than their column scroll inside themselves. */
+(()=>{const fit=()=>document.querySelectorAll('mjx-container:not([display])').forEach(m=>{m.classList.remove('wide');const p=m.closest('p,li,td,summary,dd,.quiz-fb,div');if(p&&m.getBoundingClientRect().width>p.clientWidth-2&&p.clientWidth)m.classList.add('wide')});
+addEventListener('load',()=>window.MathJax?.startup?.promise?.then(()=>{fit();return document.fonts.ready}).then(()=>requestAnimationFrame(fit)));addEventListener('resize',fit);document.addEventListener('click',()=>setTimeout(fit,60))})();
+</script>
+<a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html">Claim, Check, Ship</a><details class="menu"><summary>All pages</summary><div class="menu-panel"><div><p>Start here</p><a href="index.html">Home</a><a href="first_steps.html">First steps: shell, diff and Git</a><a href="setup.html">Set up your computer</a><a href="python.html">Python refresher</a><a href="numpy_pandas.html">NumPy and pandas</a><a href="plotting.html">Plots that tell the truth</a><a href="chance.html" aria-current=page>Chance from zero</a></div><div><p>Weekly chapters</p><a href="week1.html">Week 1: Reproducible work</a><a href="week2.html">Week 2: Working with an agent</a><a href="week3.html">Week 3: Tables and data contracts</a><a href="week4.html">Week 4: Simulation as evidence</a><a href="week5.html">Week 5: Honest models</a><a href="week6.html">Week 6: Counterexamples and proof</a><a href="week7.html">Week 7: Change points</a></div><div><p>Practice labs</p><a href="lab1.html">Lab 1: The stranger test</a><a href="lab2.html">Lab 2: One brief, five mistakes</a><a href="lab3.html">Lab 3: Sabotage and contracts</a><a href="lab4.html">Lab 4: The coverage wall</a><a href="lab5.html">Lab 5: The 98% model that knows nothing</a><a href="lab6.html">Lab 6: Break it, then prove it</a></div><div><p>Theory and reading</p><a href="inference.html">Probability and inference</a><a href="risk.html">Risk, regularisation and selection</a><a href="density_clustering.html">Density estimation and clustering</a><a href="highdim.html">High-dimensional probability</a><a href="xai.html">Explaining models</a><a href="neural.html">Neural networks in one sitting</a><a href="statistical_english.html">Reading and asking in statistical English</a></div><div><p>Optional toolbox</p><a href="cleaning.html">Cleaning and feature recipes</a><a href="tuning.html">Tuning and experiment tracking</a><a href="serving.html">Serving a model</a><a href="agent_extensions.html">MCP, skills and local models</a><a href="multi_agent.html">Several agents at once</a><a href="verification.html">The verification landscape</a><a href="finding_data.html">Colab, Kaggle and finding data</a></div><div><p>Look it up</p><a href="cheatsheet.html">Cheatsheet</a></div></div></details></header><div class="progress" aria-hidden="true"><i></i></div><div class="hero has-art" style="--hero-a:#5a2458;--hero-b:#24497a"><div class="hero-content"><div class="kicker">Preparation</div><h1>Chance from <em>zero</em></h1><p class="subtitle">Never took statistics? Start with treasure boxes and end with the reason why an average is itself random.</p><div class=facts><span>45 minutes</span><span>Before week 4</span><span>No statistics needed</span></div></div><svg class="hero-art" viewBox="0 0 480 350" role="img" aria-label="Simulated players who each open 20 boxes: bars show how many swords they find. 12 percent find none."><g class="hk" style="animation-delay:0.29s"><line x1="40.0" y1="268.0" x2="440.0" y2="268.0" stroke="#55556a" stroke-width="2"/></g><g class="hk" style="animation-delay:0.38s"><rect x="52.0" y="182.6" width="44.0" height="85.4" rx="3" fill="#e2b55a" stroke="none" stroke-width="1.5" /><text x="74.0" y="290.0" font-size="17" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">0</text><rect x="107.0" y="74.9" width="44.0" height="193.1" rx="3" fill="#86a8d6" stroke="none" stroke-width="1.5" /><text x="129.0" y="290.0" font-size="17" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">1</text><rect x="162.0" y="68.0" width="44.0" height="200.0" rx="3" fill="#86a8d6" stroke="none" stroke-width="1.5" /><text x="184.0" y="290.0" font-size="17" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">2</text><rect x="217.0" y="131.7" width="44.0" height="136.3" rx="3" fill="#86a8d6" stroke="none" stroke-width="1.5" /><text x="239.0" y="290.0" font-size="17" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">3</text><rect x="272.0" y="204.2" width="44.0" height="63.8" rx="3" fill="#86a8d6" stroke="none" stroke-width="1.5" /><text x="294.0" y="290.0" font-size="17" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">4</text><rect x="327.0" y="246.8" width="44.0" height="21.2" rx="3" fill="#86a8d6" stroke="none" stroke-width="1.5" /><text x="349.0" y="290.0" font-size="17" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">5</text><rect x="382.0" y="261.3" width="44.0" height="6.7" rx="3" fill="#86a8d6" stroke="none" stroke-width="1.5" /><text x="404.0" y="290.0" font-size="17" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">6</text></g><g class="hk" style="animation-delay:0.47s"><text x="74.0" y="170.6" font-size="24" fill="#7f560a" text-anchor="middle" font-weight="700" xml:space="preserve">12%</text></g><text x="240.0" y="310.0" font-size="16" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">swords found in 20 boxes</text><text x="240.0" y="342.0" font-size="16" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">Unlucky, or unfair?</text></svg></div><nav class="rail" aria-label="Sections"><a href="#why"><b>01</b><span>Is the game unfair, or am I unlucky?</span></a><a href="#probability"><b>02</b><span>Probability: what happens in the long run</span></a><a href="#distribution"><b>03</b><span>Distribution: all results and how often</span></a><a href="#spread"><b>04</b><span>Mean and standard deviation: the centre and the spread</span></a><a href="#independence"><b>05</b><span>Independence: when squares add</span></a><a href="#normal"><b>06</b><span>The normal curve</span></a><a href="#average"><b>07</b><span>An average is random too</span></a><a href="#words"><b>08</b><span>All words on one page</span></a></nav><main class="container" id="main"><div class="study-guide"><p>This page is for you if you have never taken a course in probability or statistics. You need calculus, a little linear algebra, and basic programming. You will learn the six ideas that week 4 uses all the time: probability, distribution, mean, spread, independence, and the surprising fact that an average is itself random. Each idea starts from a situation, then you let the computer play it many times, and only then comes the formula. Allow about 45 minutes. Nothing is handed in, and you can stop after any section.</p>
+</div><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#why">Is the game unfair, or am I unlucky?</a></li><li><a href="#probability">Probability: what happens in the long run</a></li><li><a href="#distribution">Distribution: all results and how often</a></li><li><a href="#spread">Mean and standard deviation: the centre and the spread</a></li><li><a href="#independence">Independence: when squares add</a></li><li><a href="#normal">The normal curve</a></li><li><a href="#average">An average is random too</a></li><li><a href="#words">All words on one page</a><em class=tg-ref>Reference</em></li></ol></nav><section id="why" data-tag=""><div class="section-number">01</div><h2>Is the game unfair, or am I unlucky?</h2><p>In a game, a treasure box contains a rare sword with probability 10%. So the shop says. You open 20 boxes and find no sword. Is the shop lying?</p>
+<p>Most people have a feeling about this, and feelings about chance are often wrong. Let us calculate. One box has no sword with probability $0.9$. If the boxes do not influence each other, 20 boxes in a row have no sword with probability</p>
+<div class="math">$$0.9\times 0.9\times\cdots\times 0.9 = 0.9^{20}\approx 0.12 .$$</div><p>So if the shop tells the truth, about one player in eight has your bad luck. Your result is annoying, but it is no evidence of a lie. After 60 boxes without a sword the number would be $0.9^{60}\approx 0.002$, and it would be time to complain.</p>
+<p>This is the question behind most of statistics: <strong>I have seen something remarkable. Would it also happen if nothing special were going on?</strong> You will ask it about boxes here, about bicycles in week 4, and about models in week 5.</p>
+<div class="quiz-box" id="quiz1"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>The probability $0.12$ in this example is the probability of what?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>That the shop is lying.</span></button><template>The calculation assumed that the shop tells the truth. It cannot at the same time give the probability that it lies.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>That the next box contains a sword.</span></button><template>That is 0.1 for every box, whatever happened before.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>That a player finds no sword in 20 boxes, if the shop tells the truth.</span></button><template>It is a statement about results in a world with a known rule. The words “if the shop tells the truth” are part of it.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>That you will never find a sword.</span></button><template>The number is about exactly 20 boxes.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="probability" data-tag=""><div class="section-number">02</div><h2>Probability: what happens in the long run</h2><p>What does “10%” mean? You cannot see it in one box. A box has a sword or it has none. The number describes what happens when you open <strong>very many</strong> boxes: the fraction with a sword comes close to $0.1$.</p>
+<p>You cannot open ten thousand boxes by hand. A computer can. It plays the same game again and again with different luck and writes down each result. This is a <strong>simulation</strong>.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
+rng = np.random.default_rng(<span class="num">2027</span>)
+
+u = rng.random(<span class="num">5</span>)
+<span class="fn">print</span>(u.round(<span class="num">2</span>))
+<span class="fn">print</span>(u &lt; <span class="num">0.1</span>)</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">[0.01 0.39 0.08 0.5  0.45]
+[ True False  True False False]</pre></div></figure><p>Two lines of explanation, because we use them on the whole page.</p>
+<ul>
+<li><code>rng</code> is a <strong>random number generator</strong>. <code>rng.random(5)</code> gives five numbers between 0 and 1, spread evenly. The number <code>2027</code> is the <strong>seed</strong>. It works like the seed of a generated game world: the same seed gives the same world. With it, you will see exactly the numbers on this page.</li>
+<li><code>u</code> is an <strong>array</strong>, NumPy’s word for a vector. <code>u &lt; 0.1</code> compares every entry and gives a vector of <code>True</code> and <code>False</code>. A number between 0 and 1 is below $0.1$ in 10% of the cases, so <code>True</code> plays the part of “sword”.</li>
+</ul>
+<p>Python counts <code>True</code> as 1 and <code>False</code> as 0. The mean of such a vector is therefore the <strong>fraction</strong> of <code>True</code>.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">swords = rng.random(<span class="num">100_000</span>) &lt; <span class="num">0.1</span>
+<span class="kw">for</span> n <span class="kw">in</span> [<span class="num">10</span>, <span class="num">100</span>, <span class="num">1000</span>, <span class="num">10_000</span>, <span class="num">100_000</span>]:
+    <span class="fn">print</span>(n, <span class="str">&quot;</span><span class="str">boxes: fraction with a sword</span><span class="str">&quot;</span>, swords[:n].mean())</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">10 boxes: fraction with a sword 0.3
+100 boxes: fraction with a sword 0.09
+1000 boxes: fraction with a sword 0.103
+10000 boxes: fraction with a sword 0.097
+100000 boxes: fraction with a sword 0.10023</pre></div></figure><p>The fraction moves around at first and then settles near $0.1$. You know this pattern from calculus: it looks like a sequence with a limit. There is one difference. A sequence like $1/n$ comes closer to its limit in every step. Here the fraction can also move away for a while. Only a large distance becomes less and less likely. This fact is called the <strong>law of large numbers</strong>.</p>
+<div class="info-box warm"><div class="info-label">Watch out</div><p class="box-title">The boxes have no memory</p><p>After 20 empty boxes, many people believe that a sword must come soon. It does not have to. The next box still has probability $0.1$. In the long run the fraction approaches $0.1$ because the early bad luck is <em>diluted</em> by thousands of later boxes, not because it is <em>repaid</em>.</p>
+</div><div class="quiz-box" id="quiz2"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A coin has shown heads five times in a row. You and a friend bet on the next toss. What is the probability of heads, if the coin is fair?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Less than one half, because tails is due.</span></button><template>The coin does not remember. Nothing pushes the next toss towards tails.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>One half, as before.</span></button><template>“Fair” and “independent tosses” mean exactly this. If you doubt that the coin is fair, that is a different question, and five tosses are weak evidence.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>More than one half, because heads is on a run.</span></button><template>For a fair coin a run has no influence on the next toss either.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>$0.5^6$.</span></button><template>This is the probability of six heads in a row, asked before the first toss. Five of them have already happened.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><p>Now replay the original question. One player opens 20 boxes. We need many players, so we use a matrix: <strong>one row per player, one column per box</strong>.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">boxes = rng.random((<span class="num">10_000</span>, <span class="num">20</span>)) &lt; <span class="num">0.1</span>
+found = boxes.sum(axis=<span class="num">1</span>)
+<span class="fn">print</span>(boxes.shape, found.shape)
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">first ten players found:</span><span class="str">&quot;</span>, found[:<span class="num">10</span>])
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">fraction with no sword :</span><span class="str">&quot;</span>, (found == <span class="num">0</span>).mean())
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">exact answer           :</span><span class="str">&quot;</span>, <span class="fn">round</span>(<span class="num">0.9</span>**<span class="num">20</span>, <span class="num">4</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">(10000, 20) (10000,)
+first ten players found: [1 3 3 2 4 2 2 1 4 3]
+fraction with no sword : 0.1207
+exact answer           : 0.1216</pre></div></figure><p><code>axis=1</code> means: add <strong>along each row</strong>, so that one number per player remains. In linear algebra this is the product $A\mathbf 1$ of the matrix with a vector of ones. The simulation and the formula agree in the first two digits. This is typical. A simulation gives an approximate answer, also in cases where you do not know a formula.</p>
+<div class="quiz-box" id="quiz3"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You have the matrix <code>boxes</code> with one row per player and one column per box. What does <code>boxes.sum(axis=0)</code> give?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>The number of swords of each player.</span></button><template>That is <code>axis=1</code>, a sum along each row.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>The total number of swords.</span></button><template>Without <code>axis</code>, NumPy adds everything.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>An error, because the entries are <code>True</code> and <code>False</code>.</span></button><template>They count as 1 and 0, so they can be added.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">D</span><span>For each of the 20 box positions, the number of players who found a sword there.</span></button><template><code>axis=0</code> adds down each column. The result has 20 entries, one per column.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 1</div><h4>How long until most players have a sword?</h4><p>How many boxes must a player open so that the probability of at least one sword is more than one half? Find the answer with a formula, and check it with a simulation.</p>
+<details class="sol"><summary>Show a solution</summary><p>The probability of no sword in $n$ boxes is $0.9^n$. We need $1-0.9^n&gt;\tfrac12$, so $0.9^n&lt;\tfrac12$ and $n&gt;\ln 0.5/\ln 0.9\approx 6.58$. Seven boxes are enough, not five, although $5\times 10\%=50\%$ looks convincing.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">for</span> n <span class="kw">in</span> [<span class="num">5</span>, <span class="num">6</span>, <span class="num">7</span>]:
+    lucky = (rng.random((<span class="num">100_000</span>, n)) &lt; <span class="num">0.1</span>).any(axis=<span class="num">1</span>).mean()
+    <span class="fn">print</span>(n, <span class="str">&quot;</span><span class="str">boxes  simulated</span><span class="str">&quot;</span>, <span class="fn">round</span>(lucky, <span class="num">3</span>), <span class="str">&quot;</span><span class="str"> exact</span><span class="str">&quot;</span>, <span class="fn">round</span>(<span class="num">1</span> - <span class="num">0.9</span>**n, <span class="num">3</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">5 boxes  simulated 0.408  exact 0.41
+6 boxes  simulated 0.468  exact 0.469
+7 boxes  simulated 0.523  exact 0.522</pre></div></figure><p><code>any(axis=1)</code> asks for each row whether at least one entry is <code>True</code>. Adding the probabilities, $5\times0.1$, counts players with two swords twice.</p>
+</details></div></section><section id="distribution" data-tag=""><div class="section-number">03</div><h2>Distribution: all results and how often</h2><p>“On average a player finds two swords.” This sentence is true, and it hides the interesting part. Some players find none and are angry. Some find five and tell everybody. If you know only the average, you cannot say whether <em>your</em> result is unusual. For this you need the whole picture: <strong>which results are possible, and how often each one happens</strong>. This is called a <strong>distribution</strong>.</p>
+<p>For the boxes, count how many players found 0, 1, 2, ... swords.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+values, counts = np.unique(found, return_counts=<span class="kw">True</span>)
+fig, ax = plt.subplots(figsize=(<span class="num">8</span>, <span class="num">3.2</span>))
+ax.bar(values, counts / <span class="fn">len</span>(found))
+ax.set(xlabel=<span class="str">&quot;</span><span class="str">swords in 20 boxes</span><span class="str">&quot;</span>, ylabel=<span class="str">&quot;</span><span class="str">fraction of players</span><span class="str">&quot;</span>)</code></pre><div class="figsvg"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="507.293047pt" height="224.808859pt" viewBox="0 0 507.293047 224.808859" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="chance-3a332-figure_1">
+  <g id="chance-3a332-patch_1">
+   <path d="M 0 224.808859
+L 507.293047 224.808859
+L 507.293047 0
+L 0 0
+L 0 224.808859
+z
+" style="fill: none"/>
+  </g>
+  <g id="chance-3a332-axes_1">
+   <g id="chance-3a332-patch_2">
+    <path d="M 53.693047 184.608
+L 500.093047 184.608
+L 500.093047 7.2
+L 53.693047 7.2
+L 53.693047 184.608
+z
+" style="fill: none"/>
+   </g>
+   <g id="chance-3a332-matplotlib.axis_1">
+    <g id="chance-3a332-xtick_1">
+     <g id="chance-3a332-line2d_1">
+      <path d="M 92.430237 184.608
+L 92.430237 7.2
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: none; stroke: #e8e2d6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="chance-3a332-line2d_2">
+      <defs>
+       <path id="chance-3a332-mf3d0657a58" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#chance-3a332-mf3d0657a58" x="92.430237" y="184.608" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="chance-3a332-text_1">
+      <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="92.430237" y="199.965422" transform="rotate(-0 92.430237 199.965422)">0</text>
+     </g>
+    </g>
+    <g id="chance-3a332-xtick_2">
+     <g id="chance-3a332-line2d_3">
+      <path d="M 184.661642 184.608
+L 184.661642 7.2
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: none; stroke: #e8e2d6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="chance-3a332-line2d_4">
+      <g>
+       <use xlink:href="#chance-3a332-mf3d0657a58" x="184.661642" y="184.608" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="chance-3a332-text_2">
+      <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="184.661642" y="199.965422" transform="rotate(-0 184.661642 199.965422)">2</text>
+     </g>
+    </g>
+    <g id="chance-3a332-xtick_3">
+     <g id="chance-3a332-line2d_5">
+      <path d="M 276.893047 184.608
+L 276.893047 7.2
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: none; stroke: #e8e2d6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="chance-3a332-line2d_6">
+      <g>
+       <use xlink:href="#chance-3a332-mf3d0657a58" x="276.893047" y="184.608" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="chance-3a332-text_3">
+      <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="276.893047" y="199.965422" transform="rotate(-0 276.893047 199.965422)">4</text>
+     </g>
+    </g>
+    <g id="chance-3a332-xtick_4">
+     <g id="chance-3a332-line2d_7">
+      <path d="M 369.124452 184.608
+L 369.124452 7.2
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: none; stroke: #e8e2d6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="chance-3a332-line2d_8">
+      <g>
+       <use xlink:href="#chance-3a332-mf3d0657a58" x="369.124452" y="184.608" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="chance-3a332-text_4">
+      <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="369.124452" y="199.965422" transform="rotate(-0 369.124452 199.965422)">6</text>
+     </g>
+    </g>
+    <g id="chance-3a332-xtick_5">
+     <g id="chance-3a332-line2d_9">
+      <path d="M 461.355857 184.608
+L 461.355857 7.2
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: none; stroke: #e8e2d6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="chance-3a332-line2d_10">
+      <g>
+       <use xlink:href="#chance-3a332-mf3d0657a58" x="461.355857" y="184.608" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="chance-3a332-text_5">
+      <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="461.355857" y="199.965422" transform="rotate(-0 461.355857 199.965422)">8</text>
+     </g>
+    </g>
+    <g id="chance-3a332-text_6">
+     <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="276.893047" y="214.966281" transform="rotate(-0 276.893047 214.966281)">swords in 20 boxes</text>
+    </g>
+   </g>
+   <g id="chance-3a332-matplotlib.axis_2">
+    <g id="chance-3a332-ytick_1">
+     <g id="chance-3a332-line2d_11">
+      <path d="M 53.693047 184.608
+L 500.093047 184.608
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: none; stroke: #e8e2d6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="chance-3a332-line2d_12">
+      <defs>
+       <path id="chance-3a332-m8672cdc741" d="M 0 0
+L -3.5 0
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#chance-3a332-m8672cdc741" x="53.693047" y="184.608" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="chance-3a332-text_7">
+      <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="46.693047" y="188.786711" transform="rotate(-0 46.693047 188.786711)">0.00</text>
+     </g>
+    </g>
+    <g id="chance-3a332-ytick_2">
+     <g id="chance-3a332-line2d_13">
+      <path d="M 53.693047 154.714157
+L 500.093047 154.714157
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: none; stroke: #e8e2d6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="chance-3a332-line2d_14">
+      <g>
+       <use xlink:href="#chance-3a332-m8672cdc741" x="53.693047" y="154.714157" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="chance-3a332-text_8">
+      <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="46.693047" y="158.892868" transform="rotate(-0 46.693047 158.892868)">0.05</text>
+     </g>
+    </g>
+    <g id="chance-3a332-ytick_3">
+     <g id="chance-3a332-line2d_15">
+      <path d="M 53.693047 124.820314
+L 500.093047 124.820314
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: none; stroke: #e8e2d6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="chance-3a332-line2d_16">
+      <g>
+       <use xlink:href="#chance-3a332-m8672cdc741" x="53.693047" y="124.820314" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="chance-3a332-text_9">
+      <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="46.693047" y="128.999025" transform="rotate(-0 46.693047 128.999025)">0.10</text>
+     </g>
+    </g>
+    <g id="chance-3a332-ytick_4">
+     <g id="chance-3a332-line2d_17">
+      <path d="M 53.693047 94.926471
+L 500.093047 94.926471
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: none; stroke: #e8e2d6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="chance-3a332-line2d_18">
+      <g>
+       <use xlink:href="#chance-3a332-m8672cdc741" x="53.693047" y="94.926471" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="chance-3a332-text_10">
+      <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="46.693047" y="99.105182" transform="rotate(-0 46.693047 99.105182)">0.15</text>
+     </g>
+    </g>
+    <g id="chance-3a332-ytick_5">
+     <g id="chance-3a332-line2d_19">
+      <path d="M 53.693047 65.032628
+L 500.093047 65.032628
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: none; stroke: #e8e2d6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="chance-3a332-line2d_20">
+      <g>
+       <use xlink:href="#chance-3a332-m8672cdc741" x="53.693047" y="65.032628" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="chance-3a332-text_11">
+      <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="46.693047" y="69.211339" transform="rotate(-0 46.693047 69.211339)">0.20</text>
+     </g>
+    </g>
+    <g id="chance-3a332-ytick_6">
+     <g id="chance-3a332-line2d_21">
+      <path d="M 53.693047 35.138786
+L 500.093047 35.138786
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: none; stroke: #e8e2d6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="chance-3a332-line2d_22">
+      <g>
+       <use xlink:href="#chance-3a332-m8672cdc741" x="53.693047" y="35.138786" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="chance-3a332-text_12">
+      <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: end" x="46.693047" y="39.317497" transform="rotate(-0 46.693047 39.317497)">0.25</text>
+     </g>
+    </g>
+    <g id="chance-3a332-text_13">
+     <text style="font-size: 11px; font-family: 'Noto Sans', 'DejaVu Sans', sans-serif; text-anchor: middle" x="15.558281" y="95.904" transform="rotate(-90 15.558281 95.904)">fraction of players</text>
+    </g>
+   </g>
+   <g id="chance-3a332-patch_3">
+    <path d="M 73.983956 184.608
+L 110.876518 184.608
+L 110.876518 112.444263
+L 73.983956 112.444263
+z
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: #2c3e7a"/>
+   </g>
+   <g id="chance-3a332-patch_4">
+    <path d="M 120.099658 184.608
+L 156.99222 184.608
+L 156.99222 21.507193
+L 120.099658 21.507193
+z
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: #2c3e7a"/>
+   </g>
+   <g id="chance-3a332-patch_5">
+    <path d="M 166.215361 184.608
+L 203.107923 184.608
+L 203.107923 15.648
+L 166.215361 15.648
+z
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: #2c3e7a"/>
+   </g>
+   <g id="chance-3a332-patch_6">
+    <path d="M 212.331063 184.608
+L 249.223625 184.608
+L 249.223625 69.456917
+L 212.331063 69.456917
+z
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: #2c3e7a"/>
+   </g>
+   <g id="chance-3a332-patch_7">
+    <path d="M 258.446766 184.608
+L 295.339328 184.608
+L 295.339328 130.739295
+L 258.446766 130.739295
+z
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: #2c3e7a"/>
+   </g>
+   <g id="chance-3a332-patch_8">
+    <path d="M 304.562468 184.608
+L 341.45503 184.608
+L 341.45503 166.731482
+L 304.562468 166.731482
+z
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: #2c3e7a"/>
+   </g>
+   <g id="chance-3a332-patch_9">
+    <path d="M 350.678171 184.608
+L 387.570733 184.608
+L 387.570733 178.987958
+L 350.678171 178.987958
+z
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: #2c3e7a"/>
+   </g>
+   <g id="chance-3a332-patch_10">
+    <path d="M 396.793873 184.608
+L 433.686435 184.608
+L 433.686435 183.591609
+L 396.793873 183.591609
+z
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: #2c3e7a"/>
+   </g>
+   <g id="chance-3a332-patch_11">
+    <path d="M 442.909576 184.608
+L 479.802138 184.608
+L 479.802138 184.488425
+L 442.909576 184.488425
+z
+" clip-path="url(#chance-3a332-p7029c9e796)" style="fill: #2c3e7a"/>
+   </g>
+   <g id="chance-3a332-patch_12">
+    <path d="M 53.693047 184.608
+L 53.693047 7.2
+" style="fill: none; stroke: #8a8578; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="chance-3a332-patch_13">
+    <path d="M 53.693047 184.608
+L 500.093047 184.608
+" style="fill: none; stroke: #8a8578; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="chance-3a332-p7029c9e796">
+   <rect x="53.693047" y="7.2" width="446.4" height="177.408"/>
+  </clipPath>
+ </defs>
+</svg>
+</div></figure><p>The heights add up to 1, because every player is in exactly one bar. To find how unusual “five or more” is, add the heights from 5 to the right.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="fn">print</span>(<span class="str">&quot;</span><span class="str">five or more swords:</span><span class="str">&quot;</span>, (found &gt;= <span class="num">5</span>).mean())</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">five or more swords: 0.0412</pre></div></figure><p>Swords can be counted. Waiting times, lengths and temperatures cannot: between two values there is always another one. For such quantities we use intervals. This picture is a <strong>histogram</strong>: each bar shows how many values fall into one interval.</p>
+<p>Now make the intervals narrower and use more data. The steps become a smooth curve, which is called the <strong>density</strong>. You have seen this step before, in the definition of the integral. The bars are a Riemann sum, and</p>
+<div class="math">$$\text{probability of a value between } a \text{ and } b=\int_a^b f(x)\,dx .$$</div><div class="info-box green"><div class="info-label">Key idea</div><p class="box-title">Probability is area</p><p>For a quantity that can take every value in an interval, the <strong>height</strong> of the curve is not a probability. The <strong>area</strong> under it is. The whole area is 1. The probability of exactly one value, for example a height of exactly 170 cm with infinitely many zeros, is $\int_a^a f=0$.</p>
+</div><div class="viz-panel" id="w-ch-area"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>From bars to an area</h4></div><div id="ch-area-v"></div><div id="ch-area-c"></div><div class="status" id="ch-area-st" aria-live="polite"></div>
+<script>(()=>{const f=x=>Math.exp(-(((x-170)/8)**2)/2)/(8*Math.sqrt(2*Math.PI)),I=(a,b)=>{const n=400,h=(b-a)/n;let s=0;for(let i=0;i<n;i++)s+=f(a+(i+.5)*h);return s*h};
+let a=162,b=178,w=8;function go(){const lo=Math.min(a,b),hi=Math.max(a,b),p=DS.plot('ch-area-v',{x:[142,198],y:[0,.056],xlabel:'height in cm (simulated)',ylabel:'density',h:290,label:'Density of heights with the area between a and b shaded'});
+for(let x=142;x<198-1e-9;x+=w){const e=Math.min(198,x+w),d=I(x,e)/(e-x);p.bar(x,e,d,{color:DS.C.blue,opacity:.22})}
+const pts=DS.range(142,198,200).map(x=>[x,f(x)]);if(hi>lo)p.area(DS.range(lo,hi,80).map(x=>[x,f(x)]),{color:DS.C.gold,opacity:.55});p.line(pts,{color:DS.C.blue});p.vline(lo,{color:DS.C.amber,text:'a',anchor:'end'});p.vline(hi,{color:DS.C.amber,text:'b'});
+DS.$('ch-area-st').innerHTML=hi===lo?'The interval has no width, so the area is <b>0</b>. One exact value has probability zero.':`The shaded area is <b>${(100*I(lo,hi)).toFixed(1)}%</b>: the probability of a height between ${lo} and ${hi} cm. The bars have width ${w} cm.`}
+DS.slider('ch-area-c',{label:'a',min:146,max:194,step:1,value:a,on:v=>{a=v;go()}});DS.slider('ch-area-c',{label:'b',min:146,max:194,step:1,value:b,on:v=>{b=v;go()}});DS.slider('ch-area-c',{label:'width of the bars',min:1,max:3,step:1,value:3,fmt:v=>[2,4,8][v-1]+' cm',on:v=>{w=[2,4,8][v-1];go()}});go()})()</script>
+<div class="viz-cap"><p>Move the two sliders for a and b. The shaded area is the probability between them. Then make the intervals narrower and watch the bars approach the curve.</p>
+</div></div><div class="quiz-box" id="quiz4"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A density has height $f(170)=0.05$ at 170 cm. What does this say?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">A</span><span>About 5% of the people are between 169.5 and 170.5 cm tall.</span></button><template>The area of a strip with width 1 and height about 0.05 is about 0.05. This is correct if the curve is nearly flat over the strip.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>5% of the people are exactly 170 cm tall.</span></button><template>The probability of one exact value is zero. The height of the curve is not a probability.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>5% of the people are shorter than 170 cm.</span></button><template>That would be the area to the left of 170.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>The average height is 170 cm.</span></button><template>One point of the curve does not give the average.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="spread" data-tag=""><div class="section-number">04</div><h2>Mean and standard deviation: the centre and the spread</h2><p>Two bus lines both take 30 minutes on average. One always needs between 28 and 32 minutes. The other needs 10 minutes on a good day and 60 on a bad day. Which one do you take to an examination? The average is the same, so you need a second number: how far the values usually are from their average.</p>
+<p>Write the data as a vector $x=(x_1,\dots,x_n)$. The <strong>mean</strong> is $\bar x=\frac1n\sum x_i$. Now look at the vector of the distances from it, $x-\bar x\mathbf 1$. How large is it? Linear algebra has an answer for the size of a vector: its length. We square the length, divide by the number of entries, and take the root at the end:</p>
+<div class="math">$$\text{variance}=\frac{\lVert x-\bar x\mathbf 1\rVert^2}{n},\qquad \text{standard deviation}=\sqrt{\text{variance}} .$$</div><p>The <strong>standard deviation</strong> has the same unit as the data. You can read it as a typical distance from the mean.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">steady = np.array([<span class="num">29</span>, <span class="num">31</span>, <span class="num">30</span>, <span class="num">28</span>, <span class="num">32</span>, <span class="num">30</span>])
+wild = np.array([<span class="num">12</span>, <span class="num">55</span>, <span class="num">20</span>, <span class="num">38</span>, <span class="num">10</span>, <span class="num">45</span>])
+<span class="kw">for</span> name, x <span class="kw">in</span> [(<span class="str">&quot;</span><span class="str">steady</span><span class="str">&quot;</span>, steady), (<span class="str">&quot;</span><span class="str">wild</span><span class="str">&quot;</span>, wild)]:
+    d = x - x.mean()
+    <span class="fn">print</span>(name, <span class="str">&quot;</span><span class="str"> mean</span><span class="str">&quot;</span>, x.mean(), <span class="str">&quot;</span><span class="str"> distances</span><span class="str">&quot;</span>, d, <span class="str">&quot;</span><span class="str"> sd</span><span class="str">&quot;</span>, <span class="fn">round</span>(np.sqrt((d @ d) / <span class="fn">len</span>(x)), <span class="num">2</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">steady  mean 30.0  distances [-1.  1.  0. -2.  2.  0.]  sd 1.29
+wild  mean 30.0  distances [-18.  25. -10.   8. -20.  15.]  sd 17.02</pre></div></figure><p><code>d @ d</code> is the dot product, so it is the squared length. <code>x.std()</code> does the same calculation in one call.</p>
+<p>Why not take the average of the distances themselves? Because positive and negative distances cancel. Their sum is always zero: the vector $x-\bar x\mathbf 1$ is orthogonal to $\mathbf 1$.</p>
+<div class="info-box "><div class="info-label">Note</div><p class="box-title">Dividing by n or by n − 1</p><p>In many books, and later in this course, you see $n-1$ instead of $n$. The reason is that the distances are measured from the mean of the <em>same</em> data, which makes them slightly too small. Dividing by $n-1$ corrects this. In NumPy it is <code>x.std(ddof=1)</code>. For large $n$ there is almost no difference.</p>
+</div><div class="quiz-box" id="quiz5"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You add 10 to every value of a data set. What happens?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Mean and standard deviation both grow by 10.</span></button><template>The distances from the mean do not change when everything moves together.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>The mean grows by 10, and the standard deviation stays the same.</span></button><template>Moving all points and their centre by the same amount leaves the vector of distances unchanged.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>Nothing changes.</span></button><template>The centre has moved.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>The standard deviation grows by $\sqrt{10}$.</span></button><template>It would change only if you stretched the data, for example by multiplying.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 2</div><h4>Which box do you buy?</h4><p>Box A always contains 10 coins. Box B contains 0 coins with probability 0.9 and 100 coins with probability 0.1. Calculate mean and standard deviation of the coins in each box. You need at least 50 coins today and can buy one box. Which one do you take?</p>
+<details class="sol"><summary>Show a solution</summary><p>The mean of B is $0.9\times0+0.1\times100=10$, the same as for A. For the variance, weight each squared distance with its probability: $0.9\times(0-10)^2+0.1\times(100-10)^2=90+810=900$. The standard deviation of B is 30 coins, and that of A is 0.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">coins = np.where(rng.random(<span class="num">100_000</span>) &lt; <span class="num">0.1</span>, <span class="num">100</span>, <span class="num">0</span>)
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">mean</span><span class="str">&quot;</span>, <span class="fn">round</span>(coins.mean(), <span class="num">1</span>), <span class="str">&quot;</span><span class="str"> sd</span><span class="str">&quot;</span>, <span class="fn">round</span>(coins.std(), <span class="num">1</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">mean 10.0  sd 30.0</pre></div></figure><p>If you need 50 coins, only B can help, with probability 0.1. If you need 10 coins for certain, only A is safe. The mean alone cannot tell the two boxes apart.</p>
+</details></div></section><section id="independence" data-tag=""><div class="section-number">05</div><h2>Independence: when squares add</h2><p>You throw a die twice. The first result tells you nothing about the second. Two quantities are <strong>independent</strong> if knowing one does not change the probabilities of the other. It matters because almost every formula in statistics assumes it, and real data often break it. Today’s temperature tells you a lot about tomorrow’s.</p>
+<p>What happens to the spread when you add two independent quantities? Many people expect the standard deviations to add. Try it.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">a = rng.normal(<span class="num">0</span>, <span class="num">3</span>, <span class="num">100_000</span>)
+b = rng.normal(<span class="num">0</span>, <span class="num">4</span>, <span class="num">100_000</span>)
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">sd of a, b      :</span><span class="str">&quot;</span>, <span class="fn">round</span>(a.std(), <span class="num">2</span>), <span class="fn">round</span>(b.std(), <span class="num">2</span>))
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">sd of a + b     :</span><span class="str">&quot;</span>, <span class="fn">round</span>((a + b).std(), <span class="num">2</span>))
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">sd of a + a     :</span><span class="str">&quot;</span>, <span class="fn">round</span>((a + a).std(), <span class="num">2</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">sd of a, b      : 3.01 3.99
+sd of a + b     : 4.99
+sd of a + a     : 6.03</pre></div></figure><p><code>rng.normal(m, s, n)</code> draws <code>n</code> values with mean <code>m</code> and standard deviation <code>s</code>. The next section explains the name.</p>
+<p>The result is not $3+4=7$. It is $5$, and $3^2+4^2=5^2$. This is the theorem of Pythagoras, and that is no accident. For independent quantities, the vectors of distances from the mean are nearly orthogonal in a large sample, and for orthogonal vectors $\lVert u+v\rVert^2=\lVert u\rVert^2+\lVert v\rVert^2$. So for independent quantities the <strong>variances</strong> add, not the standard deviations.</p>
+<p>The last line shows the opposite case. <code>a</code> is certainly not independent of itself. Both vectors point in the same direction, and the lengths add: $3+3=6$.</p>
+<div class="info-box green"><div class="info-label">Key idea</div><p class="box-title">What to remember</p><p>Independent errors partly cancel. Errors that move together do not. This is why 100 measurements from one broken thermometer do not help you, while 100 independent measurements do.</p>
+</div><div class="quiz-box" id="quiz6"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Three independent waiting times each have a standard deviation of 2 minutes. What is the standard deviation of their sum?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>6 minutes</span></button><template>This would be correct if the three always moved together. Independent times partly cancel.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>2 minutes</span></button><template>The sum varies more than a single waiting time.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>about 3.5 minutes</span></button><template>The variances add: $4+4+4=12$, and $\sqrt{12}\approx3.46$.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>12 minutes</span></button><template>This is the variance, in square minutes. Take the square root.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="normal" data-tag=""><div class="section-number">06</div><h2>The normal curve</h2><p>The height of people, the error of a careful measurement, the total of 100 dice: very different things, and their histograms have nearly the same shape, a bell. When you know this shape, two numbers are enough to answer “is this value unusual?”.</p>
+<p>The bell is called the <strong>normal distribution</strong>. Its density is</p>
+<div class="math">$$f(x)=\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}} ,$$</div><p>where $\mu$ (<em>mu</em>) is the mean and $\sigma$ (<em>sigma</em>) is the standard deviation. You do not need to learn the formula. Notice only that $x$ appears as $(x-\mu)/\sigma$: the <strong>distance from the mean, counted in standard deviations</strong>. Three areas are worth remembering.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Distance from the mean</th>
+<th>Area under the curve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>within 1 standard deviation</td>
+<td>about 68%</td>
+</tr>
+<tr>
+<td>within 2 standard deviations</td>
+<td>about 95%</td>
+</tr>
+<tr>
+<td>within 3 standard deviations</td>
+<td>about 99.7%</td>
+</tr>
+</tbody>
+</table></div><p>Where does the bell come from? Often from <strong>adding many independent things</strong>. One die is flat: every number has the same probability. The total of many dice is not.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">for</span> k <span class="kw">in</span> [<span class="num">1</span>, <span class="num">2</span>, <span class="num">10</span>, <span class="num">50</span>]:
+    total = rng.integers(<span class="num">1</span>, <span class="num">7</span>, size=(<span class="num">50_000</span>, k)).sum(axis=<span class="num">1</span>)
+    z = (total - total.mean()) / total.std()
+    <span class="fn">print</span>(<span class="str">f</span><span class="str">&quot;</span><span class="str">{</span>k<span class="str">:</span><span class="str">2</span><span class="str">}</span><span class="str"> dice: within 1 sd </span><span class="str">{</span>np.mean(<span class="fn">abs</span>(z) &lt;= <span class="num">1</span>)<span class="str">:</span><span class="str">.3f</span><span class="str">}</span><span class="str">   within 2 sd </span><span class="str">{</span>np.mean(<span class="fn">abs</span>(z) &lt;= <span class="num">2</span>)<span class="str">:</span><span class="str">.3f</span><span class="str">}</span><span class="str">&quot;</span>)</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0"> 1 dice: within 1 sd 0.672   within 2 sd 1.000
+ 2 dice: within 1 sd 0.665   within 2 sd 0.945
+10 dice: within 1 sd 0.688   within 2 sd 0.949
+50 dice: within 1 sd 0.698   within 2 sd 0.956</pre></div></figure><p>With 50 dice the fractions are close to 0.68 and 0.95. The totals are whole numbers, so they cannot fit exactly. This fact, that sums of many independent parts look normal, is called the <strong>central limit theorem</strong>.</p>
+<div class="info-box warm"><div class="info-label">Watch out</div><p class="box-title">Not everything is a bell</p><p>Income, waiting times and the number of bicycles per hour are often far from normal. The 68 and 95 percent are then wrong. Look at a histogram before you use them.</p>
+</div><div class="quiz-box" id="quiz7"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>The heights in a group are normal with mean 170 cm and standard deviation 8 cm. How unusual is a person of 190 cm?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">A</span><span>Rare: 2.5 standard deviations above the mean.</span></button><template>Only about 5% of the values are more than 2 standard deviations away, on both sides together. At 2.5 it is about 1%, and half of these are tall.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>Very common, because 190 is close to 170.</span></button><template>“Close” must be measured in standard deviations. The distance is 2.5 of them.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>Impossible, because it is outside the 95%.</span></button><template>Outside 95% means that about 5% are there. Rare is not impossible.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>It cannot be said without the formula of the curve.</span></button><template>The distance in standard deviations and the table are enough for a rough answer.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="average" data-tag=""><div class="section-number">07</div><h2>An average is random too</h2><p>You want to know how long students need to get to the university. You ask 25 people and calculate the average: 41.4 minutes. Your friend asks 25 other people and gets 39.8. Nobody made a mistake. You asked different people, so you got a different average. <strong>An average that comes from a random sample is itself random.</strong> If you forget this, you will explain differences that need no explanation.</p>
+<p>How much do averages differ? Simulate many friends. Each one asks 25 people from the same population, with a true mean of 40 minutes and a standard deviation of 5.</p>
+<details class="reveal"><summary><span class="rv-tag">Predict first</span>The single travel times have a standard deviation of 5 minutes. Guess the standard deviation of the averages of 25 people.<span class="rv-hint">Commit to an answer, then open</span></summary><div class="rv-body"><figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">people = rng.normal(<span class="num">40</span>, <span class="num">5</span>, size=(<span class="num">20_000</span>, <span class="num">25</span>))
+averages = people.mean(axis=<span class="num">1</span>)
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">sd of single people:</span><span class="str">&quot;</span>, <span class="fn">round</span>(people.std(), <span class="num">2</span>))
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">sd of the averages :</span><span class="str">&quot;</span>, <span class="fn">round</span>(averages.std(), <span class="num">2</span>))
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">first five friends :</span><span class="str">&quot;</span>, averages[:<span class="num">5</span>].round(<span class="num">1</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">sd of single people: 5.01
+sd of the averages : 1.0
+first five friends : [40.  40.7 39.6 40.2 40.3]</pre></div></figure><p>The answer is 1 minute, five times smaller. High and low values in one sample partly cancel.</p>
+</div></details><p>You can derive this from what you know. The sum of $n$ independent values has variance $n\sigma^2$, so its standard deviation is $\sqrt n\,\sigma$. The average is the sum divided by $n$:</p>
+<div class="math">$$\text{sd of the average}=\frac{\sqrt n\,\sigma}{n}=\frac{\sigma}{\sqrt n}.$$</div><p>This number has its own name, the <strong>standard error</strong>. Keep two things apart:</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th></th>
+<th>Question</th>
+<th>Here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>standard deviation</strong></td>
+<td>How different are single people?</td>
+<td>5 minutes</td>
+</tr>
+<tr>
+<td><strong>standard error</strong></td>
+<td>How different are averages of $n$ people?</td>
+<td>$5/\sqrt{25}=1$ minute</td>
+</tr>
+</tbody>
+</table></div><p>More data make the average more reliable. They do not make people more equal. And the root is expensive: to halve the standard error you need <strong>four</strong> times as many people.</p>
+<div class="viz-panel" id="w-ch-average"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>Single values and averages</h4></div><div id="ch-average-c"></div><div id="ch-average-f"></div><div id="ch-average-u"></div><div id="ch-average-l"></div><div class="status" id="ch-average-st" aria-live="polite"></div>
+<script>(()=>{const N=[1,4,9,25,100];let k=3;function go(){const n=N[k-1],r=DS.rng(2027),one=[],av=[],first=[];for(let i=0;i<2000;i++){let s=0;for(let j=0;j<n;j++){const v=40+5*r.n();if(j===0)one.push(v);if(i<4)(first[i]??=[]).push(v);s+=v}av.push(s/n)}
+const q=DS.plot('ch-average-f',{x:[24,56],y:[.4,4.6],h:190,xlabel:'four friends: each dot is one person, each bar is the average (minutes)',label:'The samples of four friends with their averages',yticks:[1,2,3,4],yfmt:v=>'friend '+(5-v),left:70});first.forEach((x,i)=>{q.dots(x.map(v=>[v,4-i]),{color:DS.C.blue,opacity:.35});q.line([[av[i],4-i-.32],[av[i],4-i+.32]],{color:DS.C.green,width:5})});
+const show=(id,x,c,l)=>{const h=DS.hist(x,24,56,64),p=DS.plot(id,{x:[24,56],y:[0,Math.max(...h.map(q=>q.n))*1.08],h:170,xlabel:l,ylabel:'count',label:l,yticks:[]});h.forEach(q=>{if(q.n)p.bar(q.x0,q.x1,q.n,{color:c})});p.vline(40,{color:DS.C.red,text:'true mean 40'})};
+show('ch-average-u',one,DS.C.blue,'one person: travel time in minutes (simulated)');show('ch-average-l',av,DS.C.green,n===1?'average of 1 person':'average of '+n+' people');
+DS.$('ch-average-st').innerHTML=`2000 friends each ask <b>${n}</b> ${n===1?'person':'people'}. Standard deviation of single people: <b>${DS.sd(one).toFixed(2)}</b>. Standard deviation of the averages: <b>${DS.sd(av).toFixed(2)}</b>. Formula: 5 / &radic;${n} = <b>${(5/Math.sqrt(n)).toFixed(2)}</b>.`}
+DS.slider('ch-average-c',{label:'people asked by each friend',min:1,max:5,step:1,value:k,fmt:v=>N[v-1],on:v=>{k=v;go()}});go()})()</script>
+<div class="viz-cap"><p>Choose how many people each friend asks. The first picture shows the samples of four friends. Below it are the single travel times and the averages of 2000 friends. Which of the two histograms becomes narrow?</p>
+</div></div><div class="quiz-box" id="quiz8"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You raise the sample from 100 to 400 people. What happens to the standard error?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>It becomes four times smaller.</span></button><template>The variance of the average becomes four times smaller. The standard error is its root.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>It stays the same, because the people are the same kind of people.</span></button><template>The spread of single people stays the same. The average becomes more reliable.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>It doubles.</span></button><template>More independent data never make the average less reliable.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">D</span><span>It is halved.</span></button><template>$\sigma/\sqrt{400}$ is half of $\sigma/\sqrt{100}$.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 3</div><h4>Two classes</h4><p>Class A has 9 students and an average of 78 points. Class B has 9 students and an average of 72. In both classes the standard deviation of single students is about 12. Is class A better, or could this be luck? Use the standard error of each average and the rule for the variance of a sum of independent quantities. It holds for a difference too.</p>
+<details class="sol"><summary>Show a solution</summary><p>Each average has a standard error of $12/\sqrt9=4$ points. The variance of the difference is $4^2+4^2=32$, so its standard deviation is $\sqrt{32}\approx5.7$. The observed difference of 6 points is about one standard deviation. If both classes were equally good, a difference of this size or more, in one direction or the other, would appear in roughly 30% of the cases.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">diff = rng.normal(<span class="num">0</span>, <span class="num">4</span>, <span class="num">100_000</span>) - rng.normal(<span class="num">0</span>, <span class="num">4</span>, <span class="num">100_000</span>)
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">sd of the difference       :</span><span class="str">&quot;</span>, <span class="fn">round</span>(diff.std(), <span class="num">2</span>))
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">fraction at least 6 points :</span><span class="str">&quot;</span>, <span class="fn">round</span>(np.mean(<span class="fn">abs</span>(diff) &gt;= <span class="num">6</span>), <span class="num">3</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">sd of the difference       : 5.64
+fraction at least 6 points : 0.288</pre></div></figure><p>This does <strong>not</strong> show that the classes are equal. It shows that these data cannot tell. This is how week 4 argues: build a world in which nothing is going on, replay it, and look where your result falls.</p>
+</details></div><p>You are ready for <a href="week4.html">week 4</a>.</p>
+</section><section id="words" data-tag="ref"><div class="section-number">08 / Reference</div><h2>All words on one page</h2><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Idea</th>
+<th>In one sentence</th>
+<th>In NumPy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>probability</td>
+<td>the fraction in the long run</td>
+<td><code>(x &lt; 0.1).mean()</code></td>
+</tr>
+<tr>
+<td>simulation</td>
+<td>playing the same rules many times with different luck</td>
+<td><code>rng.random((replays, n))</code></td>
+</tr>
+<tr>
+<td>distribution</td>
+<td>all possible results and how often each happens</td>
+<td><code>np.unique</code>, a histogram</td>
+</tr>
+<tr>
+<td>density</td>
+<td>a curve whose area is probability</td>
+<td></td>
+</tr>
+<tr>
+<td>mean</td>
+<td>the centre</td>
+<td><code>x.mean()</code></td>
+</tr>
+<tr>
+<td>standard deviation</td>
+<td>a typical distance from the mean</td>
+<td><code>x.std()</code></td>
+</tr>
+<tr>
+<td>independence</td>
+<td>knowing one tells you nothing about the other</td>
+<td>separate draws</td>
+</tr>
+<tr>
+<td>standard error</td>
+<td>how much an average moves from sample to sample</td>
+<td><code>x.std(ddof=1) / np.sqrt(n)</code></td>
+</tr>
+</tbody>
+</table></div><div class="fc-controls"><button type="button" data-fc="shuffle">Shuffle</button><button type="button" data-fc="all">Flip all</button><button type="button" data-fc="none">Reset</button></div><div class="fc-grid"><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">probability<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the fraction of times something happens when you repeat it very often</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">law of large numbers<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the observed fraction or average settles near the true value as the number of independent repetitions grows</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">simulation<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">letting the computer play the same rules many times</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">seed<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the number that fixes the random numbers; the same seed gives the same numbers</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">distribution<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">which results are possible, and how often each one happens</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">density<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">a curve; the area between $a$ and $b$ is the probability of a value there</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">variance<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the squared length of the vector of distances from the mean, divided by $n$</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">standard deviation<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the root of the variance; a typical distance from the mean</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">independent<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">knowing one quantity does not change the probabilities of the other</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">variance of a sum<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">for independent quantities the variances add</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">normal distribution<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the bell curve; about 95% lies within 2 standard deviations of the mean</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">standard error<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the standard deviation of an average; $\sigma/\sqrt n$ for independent values</span></span></button></div></section><nav class="pager" aria-label="Page order"><a href="plotting.html" class="pv"><small>Previous</small>Plots that tell the truth</a><a href="week1.html" class="nx"><small>Next</small>Week 1: Reproducible work</a></nav></main>
+<footer>Claim, Check, Ship: Tools for Trustworthy Data Science. NSYSU MATH457 / MATH608, Spring 2027. Bicycle counts: City of Seattle (public domain). Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</footer></body></html>

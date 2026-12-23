@@ -1,0 +1,29 @@
+<div class="controls" id="np-axis-controls"></div><div id="np-axis-slider"></div><div id="np-axis-picture"></div><div class="status" id="np-axis-status" aria-live="polite"></div>
+<script>(() => {
+ const a=[[12,8],[24,16],[18,9]],C=DS.C;
+ let axis=0;
+ function draw(){
+  const s=DS.svg('np-axis-picture',640,300,'Grid with reduction arrows and sums');
+  const text=(x,y,t)=>DS.el(s,'text',{x,y,'text-anchor':'middle','font-size':18,fill:C.ink},t);
+  const arrow=(x,y,u,v)=>{DS.el(s,'line',{x1:x,y1:y,x2:u,y2:v,stroke:C.ink,'stroke-width':2});
+   const ang=Math.atan2(v-y,u-x);
+   DS.el(s,'path',{d:'M'+u+' '+v+' L'+(u-9*Math.cos(ang-.5))+' '+(v-9*Math.sin(ang-.5))+' L'+(u-9*Math.cos(ang+.5))+' '+(v-9*Math.sin(ang+.5))+' Z',fill:C.ink});};
+  text(220,25,'nb');text(340,25,'sb');
+  a.forEach((r,i)=>{
+   text(80,70+i*65,'Hour '+i);
+   r.forEach((v,j)=>{
+    DS.el(s,'rect',{x:165+j*120,y:40+i*65,width:110,height:48,rx:6,
+      fill:axis===0?(j===0?'#dde5f1':'#f8e8bf'):(i%2===0?'#dde5f1':'#f8e8bf'),stroke:i===0&&j===0?C.red:C.line,'stroke-width':2});
+    text(220+j*120,70+i*65,v);
+   });
+   if(axis===1){arrow(395,65+i*65,465,65+i*65);text(500,70+i*65,DS.sum(r));}
+  });
+  if(axis===0){[0,1].forEach(j=>{arrow(220+j*120,220,220+j*120,245);text(220+j*120,270,DS.sum(a.map(r=>r[j])))})}
+  else text(500,25,'Row sum');
+  DS.$('np-axis-status').textContent=(axis===0?'Rows disappear: shape (2,).':'Channels disappear: shape (3,).')+' Grand total: '+DS.sum(a.flat());
+ }
+ DS.button('np-axis-controls','Axis 0',()=>{axis=0;draw()});
+ DS.button('np-axis-controls','Axis 1',()=>{axis=1;draw()});
+ DS.slider('np-axis-slider',{label:'First nb count',min:0,max:40,value:12,on:v=>{a[0][0]=v;draw()}});
+ draw();
+})()</script>

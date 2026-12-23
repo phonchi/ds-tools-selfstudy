@@ -1,0 +1,27 @@
+<div id="hd-projection-controls" class="controls"></div>
+<div id="hd-projection-plot"></div>
+<div id="hd-projection-status" class="status"></div>
+<script>(() => {
+const controls=DS.$("hd-projection-controls"),target=DS.$("hd-projection-plot"),status=DS.$("hd-projection-status");
+const r=DS.rng(2027), points=Array.from({length:24},()=>r.normals(60)), rows=Array.from({length:60},()=>r.normals(60));
+const pairs=[];
+const squared=(a,b)=>DS.sum(a.map((v,i)=>(v-b[i])**2));
+for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++)pairs.push([i,j,squared(points[i],points[j])]);
+let k=15;
+function draw(){
+ const projected=points.map(v=>rows.slice(0,k).map(row=>DS.sum(row.map((a,i)=>a*v[i]))/Math.sqrt(k)));
+ const xy=pairs.map(([i,j,d])=>[d,squared(projected[i],projected[j])]);
+ const ratios=xy.map(q=>q[1]/q[0]), max=Math.max(200,...xy.flat())*1.05;
+ const p=DS.plot(target,{x:[0,max],y:[0,max],xlabel:"Original squared distance",ylabel:"Projected squared distance"});
+ p.line([[0,0],[max,max]],{color:DS.C.ink,dash:"5 4"});
+ p.line([[0,0],[max,.8*max]],{color:DS.C.red,dash:"2 3"});
+ p.line([[0,0],[max/1.2,max]],{color:DS.C.red,dash:"2 3"});
+ p.dots(xy,{r:3,opacity:.65});
+ p.text(max*.05,max*.92,"Dashed diagonal: exact preservation");
+ p.text(max*.05,max*.84,"Dotted boundaries: 20% tolerance");
+ const violations=ratios.filter(v=>v<.8||v>1.2).length;
+ status.textContent="Projected dimension "+k+". Ratio range ["+DS.fmt(Math.min(...ratios),3)+", "+DS.fmt(Math.max(...ratios),3)+"]. "+violations+" of "+pairs.length+" simulated pairs outside tolerance.";
+}
+DS.slider(controls,{label:"Projection dimension",min:5,max:60,step:5,value:k,on:v=>{k=v;draw()}});
+draw();
+})()</script>

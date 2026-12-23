@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First steps: shell, diff and Git | Claim, Check, Ship</title><meta name="description" content="Never used a terminal? Start here. Give commands like in a game console, spot the difference between two files, and save your work like a game.">
+<meta property="og:title" content="First steps: shell, diff and Git"><meta property="og:description" content="Never used a terminal? Start here. Give commands like in a game console, spot the difference between two files, and save your work like a game."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a3c78'/%3E%3Cpath d='M8 17l5 5L24 10' stroke='%23e2b55a' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script>MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','template']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Serif:wght@600;700;900&display=swap" rel="stylesheet">
+<style>/* Colours of opencode-math-workshop: warm paper, cream cards, indigo titles, a little terracotta. Each page adds a pale wash of its own two tints. */
+:root{--ink:#1b1b2b;--ink-2:#4a4a5e;--paper:#f6f2e9;--card:#fffdf8;--sand:#f1ebdd;--red:#ab4733;--blue:#2a3c78;--green:#1a6247;--amber:#8a5d0b;--gold:#e2b55a;--purple:#6b4a86;--muted:#6b675f;--line:#ded6c6;--code:#23232e;--code-fg:#d8d5cc;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--serif:'Noto Serif',Georgia,serif;--sans:'Noto Sans',system-ui,sans-serif;--measure:84ch}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{font:17px/1.75 var(--sans);background:var(--paper);color:var(--ink);text-wrap:pretty}
+a{color:var(--blue);text-underline-offset:.2em}a:hover{color:var(--red)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #7b8fc9;outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:300;background:#fff;padding:.5rem 1rem}
+.topbar{position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:.55rem 1.4rem;background:rgba(246,242,233,.92);backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid var(--line)}
+.brand{font:700 1rem var(--serif);color:var(--ink);text-decoration:none}.brand:hover{color:var(--red)}
+.menu summary{list-style:none;cursor:pointer;font:600 .82rem var(--mono);padding:.35rem .8rem;border:1px solid var(--line);background:var(--card);border-radius:20px}.menu summary:hover{border-color:var(--blue);color:var(--blue)}.menu summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;right:1rem;top:3.2rem;width:min(1060px,calc(100vw - 2rem));max-height:78vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(27,27,43,.13);padding:1.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem}
+.menu-panel p{font:700 .85rem var(--serif);color:var(--green);margin-bottom:.4rem}.menu-panel a{display:block;font-size:.88rem;line-height:1.4;padding:.28rem 0;text-decoration:none}.menu-panel a[aria-current]{font-weight:700;color:var(--red)}
+.progress{position:sticky;top:0;z-index:201;height:3px;margin-top:-3px}.progress i{display:block;height:3px;width:0;background:var(--red);opacity:.75}
+.hero{position:relative;overflow:hidden;max-width:1240px;margin:1.6rem auto 0;border:1px solid var(--line);border-radius:16px;padding:4.5rem 1.5rem;text-align:center;background:var(--card);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 5%,var(--card)),color-mix(in srgb,var(--hero-b) 4%,var(--card)))}
+.hero.home{padding:6.5rem 1.5rem 5.5rem}
+.hero-content{position:relative;max-width:900px;margin:auto}
+.kicker{font:600 .92rem var(--mono);color:var(--ink-2);margin-bottom:.9rem}
+.hero h1{font:900 clamp(2.1rem,5.2vw,3.7rem)/1.15 var(--serif);text-wrap:balance;margin-bottom:1.1rem}
+.subtitle{font-size:clamp(1rem,2vw,1.2rem);color:var(--ink-2);max-width:62ch;margin:0 auto 1.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}.facts span{font:600 .82rem var(--mono);padding:.35rem .9rem;border-radius:8px;background:rgba(255,253,248,.75);border:1px solid var(--line);color:var(--ink-2)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero.has-art{display:grid;grid-template-columns:minmax(0,560px) minmax(0,500px);justify-content:center;align-items:center;gap:3rem;padding:3.6rem 2rem;text-align:left}.hero.has-art h1{font-size:clamp(2rem,3.9vw,3.2rem)}.hero.has-art .subtitle{margin-left:0}.hero.has-art .facts{justify-content:flex-start}
+.hero-art{position:relative;display:block;width:100%;height:auto;font-family:var(--sans)}.hero-art .mono{font-family:var(--mono)}
+.hk{animation:hk .5s ease-out both}@keyframes hk{from{opacity:0}to{opacity:1}}.hero-art a{text-decoration:none}.hero-art a .ring{opacity:0;transition:opacity .15s}.hero-art a:hover .ring,.hero-art a:focus-visible .ring{opacity:1}.hero-art a:focus-visible{outline:none}
+@media(max-width:1290px){.hero{margin:1.2rem 1.2rem 0}}@media(max-width:1020px){.hero.has-art{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:1.6rem;padding:2.8rem 1.1rem 2.2rem}.hero.has-art .subtitle{margin:0 auto 1.4rem}.hero.has-art .facts{justify-content:center}.hero-art{max-width:480px}}
+.container{max-width:920px;margin:auto;padding:2.6rem 1.5rem 4rem}
+.container p,.container li{max-width:var(--measure)}
+section{position:relative;padding:2.4rem 0;border-top:1px solid var(--line)}section::before{content:"";position:absolute;top:-1px;left:0;width:56px;height:2px;background:var(--red)}.toc+section,main>section:first-child{border-top-color:transparent;margin-top:1.4rem}main>p+section{margin-top:2.2rem}
+.section-number{font:600 .82rem var(--mono);color:var(--green);margin-bottom:.35rem}
+h2{font:700 clamp(1.45rem,3vw,1.95rem)/1.3 var(--serif);margin-bottom:1.1rem;text-wrap:balance}
+h3{font:700 1.24rem/1.4 var(--serif);color:var(--blue);margin:2rem 0 .7rem}h4{font:700 1.05rem/1.45 var(--serif);margin:1.2rem 0 .5rem}
+p{margin-bottom:1rem}ul,ol{margin:0 0 1.1rem 1.4rem}li{margin-bottom:.35rem}li>p{margin-bottom:.4rem}
+blockquote{margin:1.2rem 0;padding:.2rem 1.4rem;font:600 1.12rem/1.6 var(--serif);color:var(--blue)}
+code{font:.9em var(--mono);background:rgba(222,214,198,.42);color:var(--blue);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{font:.84rem/1.65 var(--mono);overflow-x:auto;tab-size:4}pre code{all:unset;font:inherit}
+.math{overflow-x:auto;overflow-y:hidden;margin:.6rem 0 1.1rem}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.study-guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.8rem;margin-bottom:1.4rem}.study-guide>:last-child{margin-bottom:0}.study-guide h3:first-child{margin-top:0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.8rem}.toc-title{font:700 1.02rem var(--serif);color:var(--green);margin-bottom:.6rem}
+.toc ol{list-style:none;counter-reset:t;margin:0;columns:2;column-gap:2.4rem}.toc li{counter-increment:t;break-inside:avoid;font-size:.95rem;line-height:1.45;padding:.22rem 0 .22rem 2.1rem;position:relative;margin:0}.toc li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;font:600 .78rem/1.8 var(--mono);color:var(--muted)}
+.toc a{text-decoration:none}.toc em{font:600 .72rem var(--mono);margin-left:.5rem;color:var(--muted);white-space:nowrap}.toc em.tg-mon{color:var(--red)}.toc em.tg-wed{color:var(--green)}
+.rail{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:90;max-height:84vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:0 6px 22px rgba(0,0,0,.09)}
+.rail a{display:flex;align-items:center;font-size:.8rem;line-height:1.3;padding:4px 8px;border-radius:7px;text-decoration:none;color:var(--ink)}.rail b{font:600 .7rem var(--mono)}.rail span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s}.rail:hover span,.rail:focus-within span{max-width:270px;padding-left:.6rem}.rail a.on{background:rgba(171,71,51,.11);color:var(--red);font-weight:700}
+@media(max-width:1240px){.rail{display:none}}
+.code{margin:1.1rem 0;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.code figcaption{display:flex;justify-content:space-between;align-items:center;background:#2c2c39;color:#cfcabd;font:600 .78rem var(--mono);padding:.4rem .5rem .4rem 1rem}
+.copy{border:1px solid #55556b;background:none;color:#ebe8e0;font:600 .74rem var(--mono);border-radius:6px;padding:.25rem .7rem}.copy:hover{background:#3b3b52}
+.code>pre{background:var(--code);color:var(--code-fg);padding:.95rem 1.1rem}.l-prompt{white-space:pre-wrap!important;overflow-wrap:anywhere}
+.kw{color:#e0a3b4}.fn{color:#8fc7e0}.num{color:#bdb2e2}.str{color:#e3c273}.com{color:#a09dad;font-style:italic}.ins{color:#8ec392}.del{color:#e59a8a}
+.out{position:relative;padding:.75rem 1.1rem .85rem}.out pre{color:var(--ink)}.out-tag{display:block;font:700 .74rem var(--mono);color:var(--green);margin-bottom:.25rem}.out.err .out-tag{color:var(--red)}
+.term-out{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0}
+.figsvg{padding:.6rem 1rem;text-align:center}.figsvg svg{max-width:100%;height:auto}
+.x-scroll{overflow-x:auto;margin:1rem 0 1.3rem}
+.cmp-table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.5;background:var(--card);border-radius:10px;overflow:hidden}.cmp-table th{background:var(--sand);color:var(--ink);border-bottom:1px solid var(--line);text-align:left;padding:.6rem .85rem}.cmp-table td{padding:.6rem .85rem;border-bottom:1px solid var(--line);vertical-align:top}.cmp-table td:first-child{font-weight:600}
+.info-box{position:relative;margin:1.7rem 0 1.4rem;padding:1.3rem 1.4rem .6rem;border:1px solid var(--c,var(--blue));background:var(--b,#f0f1f6);border-radius:12px}.info-label{position:absolute;top:-.8rem;left:1rem;background:var(--c,var(--blue));color:#fff;font:700 .78rem/1.5rem var(--mono);padding:0 .75rem;border-radius:6px}
+.info-box.warm{--c:var(--amber);--b:#fbf4e3}.info-box.green{--c:var(--green);--b:#eff5ee}.info-box.purple{--c:var(--purple);--b:#f5f0f5}.info-box.thm{--c:#4a4568;--b:var(--card)}.info-box.proof{--c:var(--muted)}
+.box-title{font-weight:700}
+.reveal{margin:1.2rem 0;border:1.5px dashed var(--red);border-radius:12px;background:var(--card)}.reveal.qa,.reveal.deep{border:1px solid var(--line)}
+.reveal>summary{cursor:pointer;padding:.9rem 1.2rem;font-weight:600;line-height:1.55;max-width:90ch;list-style-position:outside;margin-left:1.2rem}.rv-tag{font:700 .78rem var(--mono);color:var(--red);margin-right:.7rem}.qa .rv-tag,.deep .rv-tag{color:var(--blue)}.rv-hint{display:block;font:400 .78rem var(--mono);color:var(--muted)}.reveal[open] .rv-hint{display:none}.rv-body{padding:.2rem 1.4rem .6rem;border-top:1px solid var(--line);padding-top:1rem}
+.exercise{margin:1.4rem 0;padding:1.2rem 1.4rem .7rem;background:var(--card);border:1px solid var(--line);border-radius:12px}.ex-label{font:700 .8rem var(--mono);color:var(--amber)}.exercise h4{margin-top:.2rem}.sol summary{cursor:pointer;font:600 .86rem var(--mono);color:var(--green);margin-bottom:.8rem}
+.steps ol{list-style:none;counter-reset:s;margin-left:0}.steps ol>li{counter-increment:s;position:relative;padding-left:3rem;margin-bottom:1.1rem;max-width:none}.steps ol>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--green);color:#fff;font:700 .92rem/2rem var(--mono);text-align:center}.steps ol ul{list-style:disc}
+.ct-bar{display:flex;gap:.3rem;flex-wrap:wrap}.ct-btn{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--card);font:600 .8rem var(--mono);padding:.45rem 1rem;color:var(--muted)}.ct-btn.active{background:#2c2c39;color:#fff}.ct-panel{display:none}.ct-panel.active{display:block}.ct-panel>.code:first-child{margin-top:0;border-top-left-radius:0}.code-tabs{margin:1.2rem 0}
+.quiz-box{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1.5px solid var(--blue);border-radius:12px}.quiz-label{font:700 .82rem var(--mono);color:var(--red);margin-bottom:.5rem}.quiz-q{font-weight:500}.quiz-options{display:flex;flex-direction:column;gap:.5rem}
+.quiz-opt{display:flex;gap:.7rem;text-align:left;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);line-height:1.5;font-size:.96rem}.quiz-opt:hover{border-color:var(--blue)}.opt-letter{font:700 .9rem/1.6 var(--mono);color:var(--blue)}.quiz-opt.correct{background:#e6f0e6;border-color:var(--green)}.quiz-opt.wrong{background:#f8e6df;border-color:var(--red)}
+.quiz-feedback{display:none;margin-top:.8rem;padding:.75rem 1rem;border-radius:9px;font-size:.95rem;line-height:1.6}.quiz-feedback.ok{display:block;background:#e6f0e6;color:#154f3a}.quiz-feedback.no{display:block;background:#f8e6df;color:#7a2015}
+.viz-panel{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px rgba(60,45,10,.06)}.viz-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;margin-bottom:.7rem}.viz-head h4{margin:0}.viz-tag{font:700 .78rem var(--mono);color:var(--green)}.viz-cap{font-size:.92rem;color:var(--ink-2);margin-top:.8rem}.viz-cap p:last-child{margin:0}
+.viz-panel svg{display:block;width:100%;height:auto;max-width:100%}.viz-panel svg text{font-family:var(--sans)}.viz-panel svg .mono{font-family:var(--mono)}
+.viz-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.2rem;align-items:start}.viz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.9rem}
+.btn{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .84rem var(--mono);padding:.48rem 1rem;border-radius:8px}.btn:hover{background:#eceef5}.btn.main{background:var(--green);border-color:var(--green);color:#fff}.btn.main:hover{background:#154f3a}.btn.on{background:var(--blue);color:#fff}.btn:disabled{opacity:.42;cursor:not-allowed}
+.status{margin-top:.8rem;min-height:3.1rem;padding:.7rem 1rem;border-radius:9px;background:var(--sand);color:var(--ink);font-size:.93rem;line-height:1.55}.status b{color:var(--blue)}.status code{background:rgba(255,253,248,.8)}
+.slider{display:grid;grid-template-columns:minmax(7rem,auto) 1fr minmax(3.5rem,auto);gap:.8rem;align-items:center;font-size:.92rem;margin:.55rem 0}.slider input{width:100%;accent-color:var(--green);height:1.6rem}.slider output{font:700 .9rem var(--mono);color:var(--red);text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:.7rem 0}.tile{background:var(--paper);border-radius:9px;padding:.55rem .8rem;font-size:.82rem;color:var(--muted);line-height:1.4}.tile b{display:block;font:700 1.35rem/1.4 var(--mono);color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.86rem;margin:.5rem 0}.legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.4rem;vertical-align:-.1rem}
+.mini{border-collapse:collapse;font:.8rem/1.5 var(--mono);width:100%}.mini th{background:#e9ebf2;color:var(--blue);text-align:left;padding:.3rem .55rem}.mini td{padding:.28rem .55rem;border-bottom:1px solid var(--line);transition:background .25s}.mini .hi td,.mini td.hi{background:#f8e8bf}.mini .good td,.mini td.good{background:#dfeee0}.mini .bad td,.mini td.bad{background:#f5dbd2}.mini .dim td,.mini td.dim{opacity:.35}
+.fc-controls{display:flex;gap:.6rem;margin:.4rem 0 1.1rem}.fc-controls button{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .82rem var(--mono);border-radius:8px;padding:.4rem 1rem}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem}.fc-card{border:0;background:none;perspective:900px;height:190px}.fc-inner{display:block;position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.fc-card[aria-pressed=true] .fc-inner{transform:rotateY(180deg)}.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;border-radius:12px;backface-visibility:hidden;overflow:auto}.fc-front{background:#e6e9f3;border:1px solid #c9cfe3;color:var(--blue);font:700 1.05rem/1.4 var(--serif)}.fc-front code{background:rgba(255,253,248,.7)}.fc-back{display:block;background:var(--card);border:1.5px solid var(--green);transform:rotateY(180deg);font-size:.88rem;line-height:1.5;text-align:left}.fc-hint{font:400 .74rem var(--mono);color:#59648f;margin-top:.7rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}.pager a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;text-decoration:none;font-weight:700}.pager a:hover{border-color:var(--blue)}.pager small{display:block;font:600 .8rem var(--mono);color:var(--muted)}.pager .nx{grid-column:2;text-align:right}
+footer{background:var(--sand);border-top:1px solid var(--line);color:var(--ink-2);font-size:.88rem;text-align:center;padding:2rem 1.5rem}footer a{color:var(--blue)}
+.weekmap{display:grid;margin:1.4rem 0}.weekmap .wk{display:grid;grid-template-columns:118px 1fr auto;gap:1.4rem;align-items:center;padding:1.05rem 0;border-top:1px solid var(--line)}.weekmap .wk:last-child{border-bottom:1px solid var(--line)}
+.wk-t{position:relative;display:block;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 6%,var(--card)));padding:7px 7px 5px;transition:transform .2s}.wk:hover .wk-t{transform:scale(1.04)}.wk-t .hero-art{display:block;width:100%}.wk small{display:block;font:600 .78rem var(--mono);color:var(--green)}
+.wk h4{margin:0 0 .15rem;font-size:1.22rem;line-height:1.35}.wk p{margin:0;font-size:.94rem;line-height:1.55;color:var(--ink-2)}.wk-l{display:flex;flex-direction:column;gap:.35rem}.wk-l a{font:600 .82rem var(--mono);white-space:nowrap;border:1.5px solid var(--blue);border-radius:8px;padding:.32rem .8rem;text-align:center;text-decoration:none}.wk-l a.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}.exhibits p{grid-column:1/-1;margin:0}.ex-q{font:600 1.32rem/1.45 var(--serif)}.ex-q b{color:var(--green)}.ex-d{color:var(--ink-2);font-size:.97rem}
+.exhibits a{display:grid;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}.exhibits a:hover{border-color:var(--blue);transform:translateY(-2px)}.exhibits small{font:600 .78rem var(--mono);color:var(--green)}.exhibits a>b{font:700 1.62rem/1.35 var(--mono);color:var(--green);letter-spacing:-.03em}.exhibits span{font-size:.9rem;line-height:1.45;color:var(--ink-2)}.exhibits small.bad{margin-top:.8rem;padding-top:.75rem;border-top:1.5px dashed var(--line)}.exhibits .bad{color:var(--red)!important}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.4rem}.loop div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;font-size:.91rem;line-height:1.55}.loop b{display:block;font:700 .86rem var(--mono);color:var(--red);margin-bottom:.4rem}
+.cks{margin:1.4rem 0}.ck{display:grid;grid-template-columns:8.4rem 1fr;gap:1.6rem;position:relative;padding-bottom:1.3rem}.ck-d{font:700 1.12rem/1.4 var(--serif);text-align:right;padding-top:.75rem}.ck-d small{display:block;font:600 .76rem var(--mono);color:var(--green)}.ck::before{content:"";position:absolute;left:9.2rem;top:0;bottom:0;width:2px;background:var(--line)}.ck::after{content:"";position:absolute;left:calc(9.2rem - 6px);top:1.25rem;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.ck-p{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;padding-left:.7rem}.ck-p a{border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 5%,var(--card)));color:var(--ink-2);border-radius:12px;padding:1rem 1.15rem;text-decoration:none;font-size:.9rem;line-height:1.5;transition:transform .2s}.ck-p a:hover{transform:translateY(-2px)}.ck-p b{display:block;font:700 1.06rem/1.4 var(--serif);color:var(--hero-a);margin-bottom:.15rem}
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);column-gap:2.4rem;margin:1.2rem 0}.shelf a{display:grid;grid-template-columns:12px 1fr auto;column-gap:.8rem;padding:.8rem 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);line-height:1.5}.shelf a::before{content:"";width:12px;height:12px;border-radius:3px;margin-top:.45rem;background:color-mix(in srgb,var(--hero-a) 55%,var(--card));grid-row:1/3}.shelf b{font:700 1.02rem/1.55 var(--serif);color:var(--blue)}.shelf a:hover b{color:var(--red)}.shelf small{font:600 .78rem/1.9 var(--mono);color:var(--muted)}.shelf span{grid-column:2/4;grid-row:2;font-size:.89rem;color:var(--ink-2)}
+@media(max-width:760px){body{font-size:16px}.container{padding:1.6rem 1rem 3rem}.toc ol{columns:1}.toc em{display:none}.viz-grid,.viz-two{grid-template-columns:minmax(0,1fr)}.viz-panel,.quiz-box,.exercise,.info-box,.study-guide,.toc{padding-left:1rem;padding-right:1rem}.slider{grid-template-columns:1fr auto}.slider input{grid-column:1/-1;grid-row:2}.weekmap .wk{grid-template-columns:88px 1fr;gap:.8rem 1rem}.wk-l{grid-column:1/-1;flex-direction:row}.wk-l a{flex:1;padding:.6rem}.exhibits,.shelf,.ck-p{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.ck{grid-template-columns:minmax(0,1fr);gap:.6rem;padding-left:1.6rem}.ck-d{text-align:left;padding:0}.ck-p{padding:0}.ck::before{left:6px}.ck::after{left:0;top:1.3rem}.btn{min-height:44px}.hero{margin:.8rem .8rem 0;padding:3.6rem 1.1rem 3rem}}
+@media(prefers-reduced-motion:reduce){.hk{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.hk{animation:none}.hero-art{display:none}.topbar,.rail,.progress,.controls,.fc-controls,.pager{display:none}.hero{color:#000;background:none}}
+
+mjx-container.wide:not([display]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}mjx-container[display]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container{position:relative}mjx-container>mjx-assistive-mml{max-width:100%;left:0}main{overflow-x:clip}
+</style></head><body><script>/* Shared widget library. Everything a widget needs hangs off DS; see AUTHORING.md. */
+const DS=(()=>{
+const C={ink:'#1b1b2b',blue:'#2a3c78',red:'#ab4733',green:'#1a6247',amber:'#b9791a',gold:'#e2b55a',purple:'#75518f',muted:'#6b675f',line:'#ded6c6',paper:'#f6f2e9',card:'#fffdf8'};
+const $=id=>document.getElementById(id);
+/* deterministic random numbers (mulberry32 + Box-Muller) */
+function rng(seed){let a=seed>>>0,spare=null;const u=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const n=(m=0,s=1)=>{if(spare!==null){const v=spare;spare=null;return m+s*v}const r=Math.sqrt(-2*Math.log(1-u())),t=2*Math.PI*u();spare=r*Math.sin(t);return m+s*r*Math.cos(t)};
+ const int=(lo,hi)=>lo+Math.floor(u()*(hi-lo+1));const shuffle=x=>{x=x.slice();for(let i=x.length-1;i>0;i--){const j=int(0,i);[x[i],x[j]]=[x[j],x[i]]}return x};
+ return Object.assign(()=>u(),{u,n,int,shuffle,pick:x=>x[int(0,x.length-1)],exp:(rate=1)=>-Math.log(1-u())/rate,normals:k=>Array.from({length:k},()=>n())})}
+const sum=x=>x.reduce((a,b)=>a+b,0),mean=x=>sum(x)/x.length,sd=x=>{const m=mean(x);return Math.sqrt(sum(x.map(v=>(v-m)**2))/(x.length-1))};
+const quantile=(x,q)=>{x=x.slice().sort((a,b)=>a-b);const h=(x.length-1)*q,i=Math.floor(h);return x[i]+(h-i)*((x[i+1]??x[i])-x[i])};
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0}):'n/a';
+const range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const NS='http://www.w3.org/2000/svg';
+function el(parent,tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function svg(target,w=640,h=300,label=''){const t=typeof target==='string'?$(target):target;t.innerHTML='';const s=el(null,'svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});t.appendChild(s);return s}
+function ticks(a,b,n=5){const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(k=>k*p>=s*.999)*p,r=[];for(let v=Math.ceil(a/m-1e-9)*m;v<=b+m*1e-6;v+=m)r.push(+v.toPrecision(12));return r}
+/* plot(target,{x:[a,b],y:[a,b],xlabel,ylabel,label,w,h,xlog,ylog,xticks,yticks,xfmt,yfmt}) */
+function plot(target,o){const w=o.w||640,h=o.h||300,L=o.left||58,R=16,TP=o.top||16,B=o.xlabel?46:28,s=svg(target,w,h,o.label||o.ylabel||'chart');
+ const mk=(d,log,a,b)=>{const f=log?Math.log10:v=>v,[p,q]=d.map(f);return v=>a+(f(v)-p)/(q-p)*(b-a)};const X=mk(o.x,o.xlog,L,w-R),Y=mk(o.y,o.ylog,h-B,TP);
+ const pw=(a,b)=>{const r=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)r.push(10**e);return r};
+ const g=el(s,'g');(o.yticks||(o.ylog?pw(...o.y):ticks(...o.y,4))).forEach(v=>{el(g,'line',{x1:L,x2:w-R,y1:Y(v),y2:Y(v),stroke:C.line});el(g,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:C.muted},o.yfmt?o.yfmt(v):fmt(v,4))});
+ (o.xticks||(o.xlog?pw(...o.x):ticks(...o.x,6))).forEach(v=>el(g,'text',{x:X(v),y:h-B+18,'text-anchor':'middle','font-size':12,fill:C.muted},o.xfmt?o.xfmt(v):fmt(v,4)));
+ el(g,'line',{x1:L,x2:w-R,y1:h-B,y2:h-B,stroke:C.muted});if(o.xlabel)el(g,'text',{x:(L+w-R)/2,y:h-6,'text-anchor':'middle','font-size':13,fill:C.ink},o.xlabel);if(o.ylabel)el(g,'text',{x:14,y:(TP+h-B)/2,'text-anchor':'middle','font-size':13,fill:C.ink,transform:`rotate(-90 14 ${(TP+h-B)/2})`},o.ylabel);
+ const layer=el(s,'g'),path=p=>p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');
+ return{svg:s,layer,X,Y,w,h,L,B,clear(){layer.innerHTML=''},
+  line:(p,a={})=>p.length?el(layer,'path',{d:path(p),fill:'none',stroke:a.color||C.blue,'stroke-width':a.width||2.2,'stroke-dasharray':a.dash||'none','stroke-linejoin':'round',opacity:a.opacity??1}):null,
+  area:(p,a={})=>el(layer,'path',{d:path(p)+`L${X(p.at(-1)[0])} ${Y(a.base??o.y[0])}L${X(p[0][0])} ${Y(a.base??o.y[0])}Z`,fill:a.color||C.blue,opacity:a.opacity??.2}),
+  dots:(p,a={})=>p.map(q=>el(layer,'circle',{cx:X(q[0]),cy:Y(q[1]),r:a.r||4,fill:a.color||C.blue,opacity:a.opacity??.8,stroke:a.stroke||'none'})),
+  bar:(x0,x1,y,a={})=>el(layer,'rect',{x:Math.min(X(x0),X(x1))+.5,y:Math.min(Y(y),Y(a.base??o.y[0])),width:Math.max(0,Math.abs(X(x1)-X(x0))-1),height:Math.abs(Y(y)-Y(a.base??o.y[0])),fill:a.color||C.blue,opacity:a.opacity??.85}),
+  vline:(x,a={})=>{el(layer,'line',{x1:X(x),x2:X(x),y1:TP,y2:h-B,stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:X(x)+(a.anchor==='end'?-6:6),y:a.ty||TP+12,'text-anchor':a.anchor||'start','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  hline:(y,a={})=>{el(layer,'line',{x1:L,x2:w-R,y1:Y(y),y2:Y(y),stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:w-R-4,y:Y(y)-6,'text-anchor':'end','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  text:(x,y,t,a={})=>el(layer,'text',{x:X(x)+(a.dx||0),y:Y(y)+(a.dy||0),'text-anchor':a.anchor||'start','font-size':a.size||12.5,'font-weight':a.weight||600,fill:a.color||C.ink},t)}}
+function hist(x,a,b,k){const c=Array(k).fill(0);x.forEach(v=>{const i=Math.floor((v-a)/(b-a)*k);if(i>=0&&i<k)c[i]++;else if(v===b)c[k-1]++});return c.map((n,i)=>({x0:a+(b-a)*i/k,x1:a+(b-a)*(i+1)/k,n}))}
+/* stepper(rootId,{frames,draw(frame,i),delay,labels}): builds Play / Back / Next / Reset and a status line (frame.say, HTML) */
+function stepper(root,o){const r=typeof root==='string'?$(root):root,c=document.createElement('div');c.className='controls';c.innerHTML='<button type="button" class="btn main">Play</button><button type="button" class="btn">Back</button><button type="button" class="btn">Next</button><button type="button" class="btn">Reset</button><span class="mono" style="font:600 .82rem var(--mono);color:var(--muted)"></span>';const st=document.createElement('div');st.className='status';st.setAttribute('aria-live','polite');r.append(c,st);
+ const[p,b,n,z]=c.querySelectorAll('button'),k=c.querySelector('span');let i=0,t=null,F=o.frames;const show=()=>{o.draw(F[i],i);st.innerHTML=F[i].say||'';k.textContent=`${i+1} / ${F.length}`;b.disabled=i===0;n.disabled=i===F.length-1};const stop=()=>{clearInterval(t);t=null;p.textContent='Play'};
+ p.onclick=()=>{if(t)return stop();if(i===F.length-1)i=-1;p.textContent='Pause';const go=()=>{if(i>=F.length-1)return stop();i++;show();if(i===F.length-1)stop()};t=setInterval(go,o.delay||1500);go()};
+ n.onclick=()=>{stop();if(i<F.length-1){i++;show()}};b.onclick=()=>{stop();if(i>0){i--;show()}};z.onclick=()=>{stop();i=0;show()};show();return{set(f){stop();F=f;i=0;show()},go(j){stop();i=j;show()}}}
+/* slider(container,{label,min,max,step,value,fmt,on(v)}) returns the input */
+function slider(parent,o){const p=typeof parent==='string'?$(parent):parent,l=document.createElement('label');l.className='slider';l.innerHTML='<span></span><input type="range"><output></output>';l.firstChild.textContent=o.label;const i=l.children[1],u=l.children[2];Object.assign(i,{min:o.min,max:o.max,step:o.step||1,value:o.value});const f=o.fmt||(v=>fmt(v,3));const go=()=>{u.textContent=f(+i.value);o.on&&o.on(+i.value)};i.oninput=go;u.textContent=f(o.value);p.appendChild(l);return i}
+function button(parent,text,fn,main){const b=document.createElement('button');b.type='button';b.className='btn'+(main?' main':'');b.textContent=text;b.onclick=()=>fn(b);(typeof parent==='string'?$(parent):parent).appendChild(b);return b}
+function table(target,cols,rows,cls){(typeof target==='string'?$(target):target).innerHTML='<table class="mini"><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>`<tr class="${cls?cls(r,i)||'':''}">`+r.map(v=>`<td>${v??'<i>NULL</i>'}</td>`).join('')+'</tr>').join('')+'</tbody></table>'}
+return{C,$,rng,sum,mean,sd,quantile,fmt,range,el,svg,ticks,plot,hist,stepper,slider,button,table,typeset:e=>window.MathJax?.typesetPromise?.([e])}})();
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button,.menu-panel a');if(!t){if(!e.target.closest('.menu'))document.querySelector('.menu')?.removeAttribute('open');return}
+ if(t.matches('.quiz-opt')){const q=t.closest('.quiz-box'),ok=t.dataset.correct==='true',f=q.querySelector('.quiz-feedback');q.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('correct','wrong'));t.classList.add(ok?'correct':'wrong');f.className='quiz-feedback '+(ok?'ok':'no');f.innerHTML='<strong>'+(ok?'Correct. ':'Not quite. ')+'</strong>'+t.nextElementSibling.innerHTML;DS.typeset(f)}
+ else if(t.matches('.fc-card')){flip(t,t.getAttribute('aria-pressed')!=='true')}
+ else if(t.dataset.fc){const g=t.closest('section').querySelector('.fc-grid'),c=[...g.children];if(t.dataset.fc==='shuffle')c.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(x=>g.append(x[1]));c.forEach(x=>flip(x,t.dataset.fc==='all'))}
+ else if(t.matches('.ct-btn')){const r=t.closest('.code-tabs'),b=[...r.querySelectorAll('.ct-btn')],i=b.indexOf(t);b.forEach((x,j)=>{x.classList.toggle('active',i===j);x.setAttribute('aria-selected',i===j)});r.querySelectorAll('.ct-panel').forEach((x,j)=>x.classList.toggle('active',i===j))}
+ else if(t.matches('.copy')){const x=t.closest('.code').querySelector('pre code').textContent;try{await navigator.clipboard.writeText(x);t.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(t.closest('.code').querySelector('pre code'));getSelection().removeAllRanges();getSelection().addRange(r);t.textContent='Press Ctrl+C'}setTimeout(()=>t.textContent='Copy',1800)}});
+function flip(c,on){c.setAttribute('aria-pressed',on);c.querySelector('.fc-front').setAttribute('aria-hidden',on);c.querySelector('.fc-back').setAttribute('aria-hidden',!on)}
+document.addEventListener('DOMContentLoaded',()=>{const L=[...document.querySelectorAll('.rail a')],S=L.map(a=>document.getElementById(a.hash.slice(1))),bar=document.querySelector('.progress i');const f=()=>{const y=scrollY+innerHeight*.3;let k=0;S.forEach((s,i)=>{if(s.offsetTop<=y)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k));bar.style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'};addEventListener('scroll',f,{passive:true});f()});
+/* Inline formulas wider than their column scroll inside themselves. */
+(()=>{const fit=()=>document.querySelectorAll('mjx-container:not([display])').forEach(m=>{m.classList.remove('wide');const p=m.closest('p,li,td,summary,dd,.quiz-fb,div');if(p&&m.getBoundingClientRect().width>p.clientWidth-2&&p.clientWidth)m.classList.add('wide')});
+addEventListener('load',()=>window.MathJax?.startup?.promise?.then(()=>{fit();return document.fonts.ready}).then(()=>requestAnimationFrame(fit)));addEventListener('resize',fit);document.addEventListener('click',()=>setTimeout(fit,60))})();
+</script>
+<a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html">Claim, Check, Ship</a><details class="menu"><summary>All pages</summary><div class="menu-panel"><div><p>Start here</p><a href="index.html">Home</a><a href="first_steps.html" aria-current=page>First steps: shell, diff and Git</a><a href="setup.html">Set up your computer</a><a href="python.html">Python refresher</a><a href="numpy_pandas.html">NumPy and pandas</a><a href="plotting.html">Plots that tell the truth</a><a href="chance.html">Chance from zero</a></div><div><p>Weekly chapters</p><a href="week1.html">Week 1: Reproducible work</a><a href="week2.html">Week 2: Working with an agent</a><a href="week3.html">Week 3: Tables and data contracts</a><a href="week4.html">Week 4: Simulation as evidence</a><a href="week5.html">Week 5: Honest models</a><a href="week6.html">Week 6: Counterexamples and proof</a><a href="week7.html">Week 7: Change points</a></div><div><p>Practice labs</p><a href="lab1.html">Lab 1: The stranger test</a><a href="lab2.html">Lab 2: One brief, five mistakes</a><a href="lab3.html">Lab 3: Sabotage and contracts</a><a href="lab4.html">Lab 4: The coverage wall</a><a href="lab5.html">Lab 5: The 98% model that knows nothing</a><a href="lab6.html">Lab 6: Break it, then prove it</a></div><div><p>Theory and reading</p><a href="inference.html">Probability and inference</a><a href="risk.html">Risk, regularisation and selection</a><a href="density_clustering.html">Density estimation and clustering</a><a href="highdim.html">High-dimensional probability</a><a href="xai.html">Explaining models</a><a href="neural.html">Neural networks in one sitting</a><a href="statistical_english.html">Reading and asking in statistical English</a></div><div><p>Optional toolbox</p><a href="cleaning.html">Cleaning and feature recipes</a><a href="tuning.html">Tuning and experiment tracking</a><a href="serving.html">Serving a model</a><a href="agent_extensions.html">MCP, skills and local models</a><a href="multi_agent.html">Several agents at once</a><a href="verification.html">The verification landscape</a><a href="finding_data.html">Colab, Kaggle and finding data</a></div><div><p>Look it up</p><a href="cheatsheet.html">Cheatsheet</a></div></div></details></header><div class="progress" aria-hidden="true"><i></i></div><div class="hero has-art" style="--hero-a:#2c4a6e;--hero-b:#2f6b5a"><div class="hero-content"><div class="kicker">Preparation</div><h1>First <em>steps</em> in the shell, diff and Git</h1><p class="subtitle">Never used a terminal? Start here. Give commands like in a game console, spot the difference between two files, and save your work like a game.</p><div class=facts><span>60 minutes</span><span>Before week 1</span><span>No experience needed</span></div></div><svg class="hero-art" viewBox="0 0 480 350" role="img" aria-label="Three saves of a small game on a line, and below them the difference between two saves: gold 50 was replaced by gold 80."><g class="hk" style="animation-delay:0.29s"><line x1="90.0" y1="70.0" x2="390.0" y2="70.0" stroke="rgba(138,116,64,0.3)" stroke-width="4"/></g><g class="hk" style="animation-delay:0.38s"><circle cx="90.0" cy="70.0" r="24" fill="#86a8d6" stroke="none" stroke-width="1.5" /><text x="90.0" y="77.0" font-size="20" fill="#1b1b2b" text-anchor="middle" font-weight="700" xml:space="preserve">1</text><circle cx="240.0" cy="70.0" r="24" fill="#86a8d6" stroke="none" stroke-width="1.5" /><text x="240.0" y="77.0" font-size="20" fill="#1b1b2b" text-anchor="middle" font-weight="700" xml:space="preserve">2</text><circle cx="390.0" cy="70.0" r="24" fill="#e2b55a" stroke="none" stroke-width="1.5" /><text x="390.0" y="77.0" font-size="20" fill="#1b1b2b" text-anchor="middle" font-weight="700" xml:space="preserve">3</text></g><g class="hk" style="animation-delay:0.47s"><text x="90.0" y="118.0" font-size="16" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">village</text><text x="240.0" y="118.0" font-size="16" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">iron sword</text><text x="390.0" y="118.0" font-size="16" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">forest</text></g><g class="hk" style="animation-delay:0.56s"><rect x="60.0" y="142.0" width="360.0" height="158.0" rx="11" fill="#f4eee1" stroke="#cfc5b1" stroke-width="1.5" /><circle cx="80.0" cy="160.0" r="5" fill="#ab4733" stroke="none" stroke-width="1.5" /><circle cx="98.0" cy="160.0" r="5" fill="#7f560a" stroke="none" stroke-width="1.5" /><circle cx="116.0" cy="160.0" r="5" fill="#24704f" stroke="none" stroke-width="1.5" /><line x1="60.0" y1="176.0" x2="420.0" y2="176.0" stroke="rgba(138,116,64,0.3)" stroke-width="1"/></g><g class="hk" style="animation-delay:0.65s"><text x="84.0" y="204.0" font-size="17" fill="#55556a" text-anchor="start" font-weight="600" class=mono xml:space="preserve">  level 1</text><rect x="74.0" y="214.0" width="332.0" height="27.0" rx="4" fill="rgba(227,154,136,0.4)" stroke="none" stroke-width="1.5" /><text x="84.0" y="233.0" font-size="17" fill="#ab4733" text-anchor="start" font-weight="600" class=mono xml:space="preserve">- gold 50</text><rect x="74.0" y="245.0" width="332.0" height="27.0" rx="4" fill="rgba(125,189,155,0.4)" stroke="none" stroke-width="1.5" /><text x="84.0" y="264.0" font-size="17" fill="#24704f" text-anchor="start" font-weight="600" class=mono xml:space="preserve">+ gold 80</text><text x="84.0" y="290.0" font-size="17" fill="#55556a" text-anchor="start" font-weight="600" class=mono xml:space="preserve">  place village</text></g><text x="240.0" y="342.0" font-size="16" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">Save. Compare. Go back.</text></svg></div><nav class="rail" aria-label="Sections"><a href="#terminal"><b>01</b><span>Talking to the computer by typing</span></a><a href="#rooms"><b>02</b><span>Where am I? Folders as rooms</span></a><a href="#files"><b>03</b><span>Making, reading and copying files</span></a><a href="#diff"><b>04</b><span>Spot the difference: reading a diff</span></a><a href="#git"><b>05</b><span>Git: a save system for your project</span></a><a href="#save"><b>06</b><span>Your first save, step by step</span></a><a href="#back"><b>07</b><span>Play on, compare, go back</span></a><a href="#share"><b>08</b><span>Two routes, and a place to share</span></a><a href="#errors"><b>09</b><span>When the computer says no</span></a><a href="#words"><b>10</b><span>All words on one page</span></a></nav><main class="container" id="main"><div class="study-guide"><p>This page is for you if you have written small programs before but have never used a terminal, Bash, Git or a diff. You will move between folders by typing, compare two files line by line, and save your work so that you can always go back. The example is the save file of a small adventure game, because Git works much like the save system of a game. Allow about 60 minutes, or read one part a day. You need a terminal and Git: follow <a href="setup.html#install">the first section of the set-up page</a>, then come back here. Type the commands yourself. Nothing is handed in.</p>
+</div><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#terminal">Talking to the computer by typing</a></li><li><a href="#rooms">Where am I? Folders as rooms</a></li><li><a href="#files">Making, reading and copying files</a></li><li><a href="#diff">Spot the difference: reading a diff</a></li><li><a href="#git">Git: a save system for your project</a></li><li><a href="#save">Your first save, step by step</a></li><li><a href="#back">Play on, compare, go back</a></li><li><a href="#share">Two routes, and a place to share</a></li><li><a href="#errors">When the computer says no</a></li><li><a href="#words">All words on one page</a><em class=tg-ref>Reference</em></li></ol></nav><section id="terminal" data-tag=""><div class="section-number">01</div><h2>Talking to the computer by typing</h2><p>Suppose you have 200 photos from a trip and want to put the year in front of every file name. With the mouse, this is the same small job 200 times, and next year you do it again. With one typed line it takes a second, and you can keep the line.</p>
+<p>Many games have a <strong>command console</strong>: a hidden line in which you type an instruction instead of using the menus. It can do things that no menu offers. Some players go further, write their instructions into a file, and share it with others as a small <strong>mod</strong>. Your computer has such a console too.</p>
+<ul>
+<li>The <strong>terminal</strong> is the window in which you type.</li>
+<li>The <strong>shell</strong> is the program inside that window. It reads one line, does what the line says, prints the answer and waits for the next line.</li>
+<li><strong>Bash</strong> is the name of the shell that we use. There are others. They follow the same idea with small differences.</li>
+</ul>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>In a game</th>
+<th>On your computer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the console</td>
+<td>the terminal with the shell</td>
+</tr>
+<tr>
+<td>one console command</td>
+<td>one line of Bash</td>
+</tr>
+<tr>
+<td>a mod: commands in a file that others can use</td>
+<td>a <strong>script</strong>: commands in a file that others can run</td>
+</tr>
+</tbody>
+</table></div><p>The comparison breaks in one important place. A console command changes a game world, and you can start a new game. The shell works on your <strong>real files</strong>.</p>
+<div class="info-box green"><div class="info-label">Key idea</div><p class="box-title">Why learn this, if there is a mouse?</p><p><strong>You can repeat it.</strong> A click leaves no trace. A line can be copied, kept, and sent to a friend. <strong>You can explain it.</strong> “Click on the third folder” depends on the screen. <code>cd data</code> does not. <strong>Other tools need it.</strong> The programs of this course, and the AI agents of week 2, work by typing commands. To check what an agent does, you must be able to read them.</p>
+</div><p>You already know one program that works like this: a chat window. You write a line, press Enter, and get an answer. The difference is that the shell understands only exact commands. It does not guess what you mean.</p>
+<p>Open your terminal. You see something like this, and a place to type:</p>
+<pre class="term-out" tabindex="0">mei@laptop:~$</pre><p>This is the <strong>prompt</strong>. It says “I am ready”. Your own prompt looks a little different.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mei</code></td>
+<td>your user name</td>
+</tr>
+<tr>
+<td><code>laptop</code></td>
+<td>the name of the computer</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>the folder you are in now; <code>~</code> is short for your home folder</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>the end of the prompt; you type after it</td>
+</tr>
+</tbody>
+</table></div><p>Books and websites often print the <code>$</code> in front of a command. <strong>Do not type it.</strong> On this site it is left out, so you can copy a command as it is.</p>
+<p>Now type your first command and press Enter.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">echo</span> <span class="str">&quot;Hello, I am ready&quot;</span></code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">Hello, I am ready</pre></div></figure><p><code>echo</code> repeats what you give it. Most commands have this shape:</p>
+<pre class="term-out" tabindex="0">command   options   what to work on
+ls        -l        data</pre><p>You can read it like a function call. <code>ls -l data</code> is close to <code>ls(&quot;data&quot;, long=True)</code>: a name first, then the arguments. The parts are separated by <strong>spaces</strong>, not by brackets and commas. This is why a file name with a space in it, such as <code>my notes.txt</code>, causes trouble. The shell sees two names. Write <code>&quot;my notes.txt&quot;</code> in quotation marks, or better, use names without spaces.</p>
+<div class="info-box "><div class="info-label">Note</div><p class="box-title">Three keys that help from the first day</p><p><strong>Tab</strong> completes a name that you have started to type. The <strong>up arrow</strong> brings back your last command. <strong>Ctrl+C</strong> stops a command that does not end. If you see <code>&gt;</code> instead of your prompt, the shell is waiting for the rest of the line, usually a closing quotation mark. Press Ctrl+C and start again.</p>
+</div><p>Many commands print nothing when they succeed. In the shell, silence usually means “done”.</p>
+<div class="quiz-box" id="quiz1"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You type <code>$ echo hi</code>, copied from a website, and get <code>$: command not found</code>. What happened?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span><code>echo</code> is not installed.</span></button><template><code>echo</code> is part of the shell. The message complains about <code>$</code>, not about <code>echo</code>.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>You typed the prompt sign as if it were a command.</span></button><template>The <code>$</code> in the book is the prompt. The shell took the first word, <code>$</code>, as the name of a command. Type only <code>echo hi</code>.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>You need administrator rights.</span></button><template>Printing a word needs no special rights, and the message would mention permission.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>The word needs quotation marks.</span></button><template><code>echo hi</code> works without them. Quotation marks matter when a name contains spaces.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="rooms" data-tag=""><div class="section-number">02</div><h2>Where am I? Folders as rooms</h2><p>The most frequent error message in this course is <code>No such file or directory</code>. Usually the file exists, and the shell is looking in a different folder. If you always know where you are, this error takes ten seconds instead of an hour.</p>
+<p>In an adventure game your character is always in one room. You can look around, walk through a door, and pick up only what is in reach. The shell works in the same way: at every moment it is <strong>in one folder</strong>. This is called the <strong>current folder</strong>, or <em>working directory</em>.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>In the game</th>
+<th>Command</th>
+<th>The letters stand for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which room am I in?</td>
+<td><code>pwd</code></td>
+<td>print working directory</td>
+</tr>
+<tr>
+<td>What is in this room?</td>
+<td><code>ls</code></td>
+<td>list</td>
+</tr>
+<tr>
+<td>Walk into the room <code>data</code></td>
+<td><code>cd data</code></td>
+<td>change directory</td>
+</tr>
+<tr>
+<td>Go back to the room that contains this one</td>
+<td><code>cd ..</code></td>
+<td><code>..</code> means “one level up”</td>
+</tr>
+<tr>
+<td>Go home</td>
+<td><code>cd</code></td>
+<td>with no name, it goes to your home folder</td>
+</tr>
+</tbody>
+</table></div><p>Let us build a small house to walk in. Start from your home folder: <code>cd</code> alone brings you there. <code>mkdir</code> makes a folder (<em>make directory</em>).</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">cd</span>
+mkdir quest
+<span class="fn">cd</span> quest
+mkdir saves maps
+<span class="fn">pwd</span>
+ls</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">~/quest
+maps
+saves</pre></div></figure><p>You made a folder <code>quest</code>, walked in, and made two rooms inside it. <code>pwd</code> answers with the address of the room. On your computer it prints the full address, for example <code>/home/mei/quest</code>. On this page the home folder is always shortened to <code>~</code>.</p>
+<p>Walk into a room and look around:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">cd</span> saves
+<span class="fn">pwd</span>
+ls
+<span class="fn">cd</span> ..
+pwd</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">~/quest/saves
+~/quest</pre></div></figure><p><code>ls</code> printed nothing in <code>saves</code>, because the room is empty. That is an answer, not an error.</p>
+<div class="viz-panel" id="w-fs-rooms"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>Walk through the folders</h4></div><div id="fs-rooms-v"></div><div id="fs-rooms-r"></div>
+<script>(()=>{const T=[['quest',10,14,620,222],['saves',40,70,250,146],['maps',350,70,250,146]];
+const F=[{at:'quest',c:'pwd',o:'/home/mei/quest',say:'You are in <b>quest</b>. <code>pwd</code> prints the address of the room you are in.'},
+{at:'quest',c:'ls',o:'maps  saves',say:'<code>ls</code> lists what is in this room: two doors. You have not moved.'},
+{at:'saves',c:'cd saves',o:'',say:'You walk through the door <b>saves</b>. The shell prints nothing. No message means that it worked.'},
+{at:'saves',c:'ls ../maps',o:'castle.txt',look:'maps',say:'<code>..</code> is the room around this one. You look into <b>maps</b> from where you stand. You have not moved.'},
+{at:'saves',c:'cd saves',o:'cd: saves: No such file or directory',bad:1,say:'The same command as in step 3, but now you are <b>inside</b> saves. There is no second door called saves here. The command is fine. The place is different.'},
+{at:'quest',c:'cd ..',o:'',say:'One level up. You are in <b>quest</b> again.'},
+{at:'maps',c:'cd maps',o:'',say:'From here, the door <b>maps</b> can be reached by its name.'}];
+function draw(f){const s=DS.svg('fs-rooms-v',640,316,'A folder quest with two folders inside, saves and maps. You are in '+f.at),e=(n,a,t)=>DS.el(s,n,a,t);
+T.forEach(([n,x,y,w,h])=>{const on=n===f.at,lk=n===f.look;e('rect',{x,y,width:w,height:h,rx:12,fill:on?'#fbf4e3':n==='quest'?DS.C.paper:DS.C.card,stroke:on?DS.C.amber:lk?DS.C.green:DS.C.line,'stroke-width':on||lk?3:2,'stroke-dasharray':lk?'6 5':'none'});e('text',{x:x+16,y:y+27,'font-size':16,'font-weight':700,class:'mono',fill:DS.C.blue},n+'/')});
+e('text',{x:366,y:134,'font-size':15,class:'mono',fill:DS.C.ink},'castle.txt');e('text',{x:56,y:134,'font-size':14,fill:DS.C.muted},'(empty)');
+const p={quest:[300,38],saves:[160,180],maps:[470,180]}[f.at];e('circle',{cx:p[0]-46,cy:p[1]-5,r:8,fill:DS.C.amber});e('text',{x:p[0]-32,y:p[1],'font-size':15,'font-weight':700,fill:DS.C.ink},'you are here');
+e('rect',{x:10,y:248,width:620,height:62,rx:8,fill:'#24232e'});e('text',{x:24,y:273,'font-size':16,class:'mono',fill:'#f5efe0'},'$ '+f.c);e('text',{x:24,y:298,'font-size':15,class:'mono',fill:f.bad?'#f2b3a2':'#bfe0cd'},f.o||'(no output)')}
+DS.stepper('fs-rooms-r',{frames:F,draw,delay:3000})})()</script>
+<div class="viz-cap"><p>Press Next. The marker shows where you are after each command. Watch what happens at step 5, when the same command that worked before gives an error.</p>
+</div></div><p>Where the comparison breaks: in a game, only one character walks around. You can have two terminals open, and each one is in its own folder. A command typed in one window does not move the other.</p>
+<p>The address of a file is called a <strong>path</strong>. A path is a list of doors, separated by <code>/</code>. There are two ways to give directions:</p>
+<ul>
+<li><code>saves/monday.txt</code> is a <strong>relative path</strong>. It starts from the room you are in: “through the door <em>saves</em>, then <em>monday.txt</em>”.</li>
+<li><code>/home/mei/quest/saves/monday.txt</code> is an <strong>absolute path</strong>. It starts with <code>/</code>, the top of the disk, and is the same from every room, but only on Mei’s computer.</li>
+</ul>
+<p>If you have met vectors, you know this distinction already. A relative path is a displacement: where it leads depends on where you start. An absolute path is a position measured from a fixed origin.</p>
+<div class="quiz-box" id="quiz2"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You are in <code>quest/saves</code> and want to see what is in <code>quest/maps</code>. Which command works?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span><code>ls maps</code></span></button><template>This looks for a room <code>maps</code> inside <code>saves</code>. There is none, so you get “No such file or directory”.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span><code>cd maps</code></span></button><template>The same problem, and <code>cd</code> would walk there instead of looking.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span><code>ls ../maps</code></span></button><template>Go up to <code>quest</code>, then through the door <code>maps</code>. You look without moving.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span><code>ls /maps</code></span></button><template>A path that starts with <code>/</code> begins at the top of the disk, not in <code>quest</code>.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="files" data-tag=""><div class="section-number">03</div><h2>Making, reading and copying files</h2><p>Data, programs and results are all files. Before you can compare or save versions, you need to make a file, look into it and copy it. This part is short, and it shows which commands are dangerous.</p>
+<p>The save file of our game is a plain text file with one fact per line. The sign <code>&gt;</code> sends the output of a command into a file instead of onto the screen.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">printf</span> <span class="str">&#x27;level 1\ngold 50\nweapon wooden sword\nplace village\n&#x27;</span> &gt; saves/monday.txt
+cat saves/monday.txt</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">level 1
+gold 50
+weapon wooden sword
+place village</pre></div></figure><p><code>printf</code> prints text, and <code>\n</code> starts a new line, as in many programming languages. <code>cat</code> shows the content of a file. You can also create and edit this file in your editor. It is the same file.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">cp saves/monday.txt saves/tuesday.txt
+ls saves
+ls -l saves | wc -l</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">monday.txt
+tuesday.txt
+3</pre></div></figure><p><code>cp</code> copies. In the last line, the sign <code>|</code> passes the output of <code>ls</code> on to <code>wc -l</code>, which counts lines. It is like the composition $g(f(x))$ of two functions, written from left to right. <code>ls -l</code> prints a first line with a total, so two files give three lines.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>Be careful</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cat file</code></td>
+<td>show the content</td>
+<td>use <code>head file</code> for a long file</td>
+</tr>
+<tr>
+<td><code>cp old new</code></td>
+<td>copy</td>
+<td>replaces <code>new</code> without asking</td>
+</tr>
+<tr>
+<td><code>mv old new</code></td>
+<td>move or rename</td>
+<td>replaces <code>new</code> without asking</td>
+</tr>
+<tr>
+<td><code>rm file</code></td>
+<td>delete</td>
+<td><strong>there is no recycle bin</strong></td>
+</tr>
+<tr>
+<td><code>command &gt; file</code></td>
+<td>write the output into a file</td>
+<td>replaces the old content</td>
+</tr>
+</tbody>
+</table></div><div class="info-box warm"><div class="info-label">Watch out</div><p class="box-title">Four commands on this list can destroy a file</p><p>The shell does what you say, at once, and does not ask “are you sure?”. Look at the names twice before you press Enter after <code>cp</code>, <code>mv</code>, <code>rm</code> or <code>&gt;</code>. The rest of this page is about a safety net for exactly this.</p>
+</div></section><section id="diff" data-tag=""><div class="section-number">04</div><h2>Spot the difference: reading a diff</h2><p>A teammate returns your program and writes: “I only corrected a spelling mistake.” The program is 300 lines long, and the result is now different. Would you read all 300 lines again? With a diff you read two or three.</p>
+<p>You may know the puzzle with two pictures and the question “find the five differences”. A <strong>diff</strong> solves this puzzle for two text files. It compares them line by line and prints only what changed.</p>
+<p>On Tuesday our character has earned money and found a better weapon. Here is the new file, and both files next to each other:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">printf</span> <span class="str">&#x27;level 1\ngold 80\nweapon iron sword\nplace village\n&#x27;</span> &gt; saves/tuesday.txt
+paste saves/monday.txt saves/tuesday.txt</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">level 1	level 1
+gold 50	gold 80
+weapon wooden sword	weapon iron sword
+place village	place village</pre></div></figure><p>With four lines you can see the changes yourself. With four hundred you cannot. Ask <code>diff</code>. The option <code>-u</code> chooses the layout that Git also uses.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">diff -u saves/monday.txt saves/tuesday.txt</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">--- saves/monday.txt	2027-02-22 20:00:00.000000000 +0800
++++ saves/tuesday.txt	2027-02-23 20:00:00.000000000 +0800
+@@ -1,4 +1,4 @@
+ level 1
+-gold 50
+-weapon wooden sword
++gold 80
++weapon iron sword
+ place village</pre></div></figure><p>Read it from top to bottom.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>In the diff</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--- saves/monday.txt</code></td>
+<td>the <strong>old</strong> file is marked with <code>-</code></td>
+</tr>
+<tr>
+<td><code>+++ saves/tuesday.txt</code></td>
+<td>the <strong>new</strong> file is marked with <code>+</code></td>
+</tr>
+<tr>
+<td><code>@@ -1,4 +1,4 @@</code></td>
+<td>this part shows lines 1 to 4 of the old file and lines 1 to 4 of the new one</td>
+</tr>
+<tr>
+<td>a line that starts with a space</td>
+<td>it is the same in both files; it is shown so that you know where you are</td>
+</tr>
+<tr>
+<td>a line that starts with <code>-</code></td>
+<td>it is only in the old file</td>
+</tr>
+<tr>
+<td>a line that starts with <code>+</code></td>
+<td>it is only in the new file</td>
+</tr>
+</tbody>
+</table></div><p>Now say it in words: <em>“gold 50” became “gold 80”, and the wooden sword became an iron sword. Level and place did not change.</em></p>
+<p>Three things surprise beginners.</p>
+<ol>
+<li><strong>There is no sign for “changed”.</strong> A diff knows only “removed” and “added”. A changed line appears as one <code>-</code> line and one <code>+</code> line.</li>
+<li><strong><code>-</code> does not mean “bad” or “negative”.</strong> It means “this was in the old version”. If you exchange the two files, all signs are reversed, just as $a-b$ and $b-a$ have opposite signs.</li>
+<li><strong>Neighbouring changes are grouped.</strong> First come all the old lines, then all the new ones. So the partner of <code>-gold 50</code> is <code>+gold 80</code>, two lines further down.</li>
+</ol>
+<details class="reveal"><summary><span class="rv-tag">Predict first</span>What will the diff show if you compare Monday’s file with an exact copy of itself?<span class="rv-hint">Commit to an answer, then open</span></summary><div class="rv-body"><p>Nothing at all. No difference, no output. The shell stays silent, and that silence is the answer.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">cp saves/monday.txt saves/copy.txt
+diff -u saves/monday.txt saves/copy.txt
+rm saves/copy.txt</code></pre></figure></div></details><p>A diff tells you <em>what</em> changed. It never tells you <em>why</em>, and it cannot tell you whether the change is right. Here is a change that somebody described as “Earned some gold”:</p>
+<figure class="code"><figcaption><span>Diff</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-diff"><span class=""> level 1</span>
+<span class="del">-gold 50</span>
+<span class="ins">+gold 80</span>
+<span class="del">-weapon iron sword</span>
+<span class=""> place village</span></code></pre></figure><p>The gold is there, as announced. But the weapon has disappeared, and nobody mentioned it. This is why you read <strong>every</strong> line that starts with <code>+</code> or <code>-</code>, not only the one you expect.</p>
+<div class="quiz-box" id="quiz3"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A diff shows only these marked lines: <code>-gold 80</code> and <code>+gold 800</code>. What happened?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>800 gold was added to 80, so there is now 880.</span></button><template>The signs do not calculate. They say which line is old and which one is new.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>The line “gold 80” was replaced by the line “gold 800”.</span></button><template>One removed line and one added line at the same place are a change. Whether 800 is right or a typing mistake, the diff cannot tell you.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>80 gold was lost and 800 found.</span></button><template>The diff compares two texts. It knows nothing about the events between them.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>Two lines were added.</span></button><template>Only the line with <code>+</code> is new. The line with <code>-</code> is from the old file.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz4"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>What does a line that starts with a space mean in a diff?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>The line was deleted.</span></button><template>Deleted lines start with <code>-</code>.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>The line is empty.</span></button><template>An empty line can be shown too, but the space at the start says something else.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>The line is the same in both versions and is shown for orientation.</span></button><template>It is called context. It helps you to find the place in the file.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>The line has an error.</span></button><template>A diff does not judge the content.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="git" data-tag=""><div class="section-number">05</div><h2>Git: a save system for your project</h2><p>It is 11 pm, and the assignment is due at midnight. Your program worked an hour ago. Since then you have changed something in five places, and now it does not run. How do you get back to the version that worked?</p>
+<p>In a long game you save before a difficult fight. If the fight goes badly, you go back to the save and try again. Without a save, you start from the beginning.</p>
+<p>Without Git, many people save a project like this:</p>
+<pre class="term-out" tabindex="0">report.docx   report2.docx   report_final.docx   report_final_REALLY.docx</pre><p>After a month nobody knows which file is the right one, what is different between them, or why there are four.</p>
+<p><strong>Git</strong> is a save system for a whole folder. One save is called a <strong>commit</strong>. Every commit keeps the state of all the files you chose, the time, your name, and a short message. You can compare any two saves with a diff, and you can go back.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>In the game</th>
+<th>In Git</th>
+<th>Where the comparison breaks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the save system</td>
+<td><strong>Git</strong></td>
+<td>Many games save automatically. Git never does. You decide when.</td>
+</tr>
+<tr>
+<td>a save point</td>
+<td>a <strong>commit</strong></td>
+<td>A new save does not replace the old one. All of them stay.</td>
+</tr>
+<tr>
+<td>the name of the save, “before the dragon”</td>
+<td>the <strong>commit message</strong></td>
+<td>The message is for other people too, so it says <em>why</em>.</td>
+</tr>
+<tr>
+<td>the number of the save slot</td>
+<td>the <strong>hash</strong>, for example <code>3f9a2c1</code></td>
+<td>It is not 1, 2, 3. It is computed from the content.</td>
+</tr>
+<tr>
+<td>choosing what to save</td>
+<td><code>git add</code></td>
+<td>A game saves everything. In Git you first choose the files.</td>
+</tr>
+<tr>
+<td>the list of saved games</td>
+<td><code>git log</code></td>
+<td></td>
+</tr>
+<tr>
+<td>the folder where the game keeps its saves</td>
+<td>the <strong>repository</strong>, in a hidden folder <code>.git</code></td>
+<td>Do not edit it by hand.</td>
+</tr>
+</tbody>
+</table></div><p>Git needs to know your name once per computer. If you have not done it on the set-up page, do it now, with your own name and address:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git config --global user.name <span class="str">&quot;Your Name&quot;</span>
+git config --global user.email <span class="str">&quot;you@example.com&quot;</span></code></pre></figure></section><section id="save" data-tag=""><div class="section-number">06</div><h2>Your first save, step by step</h2><p>We now keep one file, <code>hero.txt</code>, and let Git remember the past. Clean up the old copies first.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">rm -r saves
+<span class="fn">printf</span> <span class="str">&#x27;level 1\ngold 50\nweapon wooden sword\nplace village\n&#x27;</span> &gt; hero.txt
+ls</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">hero.txt
+maps</pre></div></figure><p><strong>Step 1. Switch on the save system</strong> in this folder. You do this once per project.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git init -b main</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">Initialized empty Git repository in ~/quest/.git/</pre></div></figure><p><code>-b main</code> gives the main line of saves the name <code>main</code>.</p>
+<p><strong>Step 2. Ask Git what it sees.</strong> You can ask this at any time. It changes nothing.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git status</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">On branch main
+
+No commits yet
+
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+	hero.txt
+
+nothing added to commit but untracked files present (use &quot;git add&quot; to track)</pre></div></figure><p><code>hero.txt</code> is <strong>untracked</strong>. Git sees the file, and it is not in any save yet. The empty folder <code>maps</code> is not mentioned, because Git keeps files, not empty folders.</p>
+<p><strong>Step 3. Choose what goes into the save.</strong> Think of packing a box before you close it. In Git, the box is called the <strong>staging area</strong>.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git add hero.txt
+git status --short</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">A  hero.txt</pre></div></figure><p><code>A</code> means <em>added to the box</em>. Nothing is saved yet.</p>
+<p><strong>Step 4. Close the box and write a label on it.</strong> This is the commit.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git commit -m <span class="str">&quot;Start the journey in the village&quot;</span>
+git log --oneline</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">[main (root-commit) fef2f3a] Start the journey in the village
+ 1 file changed, 4 insertions(+)
+ create mode 100644 hero.txt
+fef2f3a Start the journey in the village</pre></div></figure><p>The code at the start of the last line is the beginning of the hash, the number of this save. If you leave out <code>-m &quot;...&quot;</code>, Git opens a text editor and waits for a message. That surprises many people. Always use <code>-m</code>.</p>
+<div class="info-box green"><div class="info-label">Key idea</div><p class="box-title">The rhythm of working with Git</p><p><strong>Change</strong> something. <strong>Look</strong> with <code>git status</code> and <code>git diff</code>. <strong>Choose</strong> with <code>git add</code>. <strong>Save</strong> with <code>git commit -m &quot;why&quot;</code>. Then start again. Four small steps, many times a day.</p>
+</div><div class="viz-panel" id="w-fs-saves"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>Compare two saves</h4></div><div class="controls" id="fs-saves-a"><b style="min-width:3.2rem">Old</b></div><div class="controls" id="fs-saves-b"><b style="min-width:3.2rem">New</b></div><div class="controls"><button type="button" class="btn main" id="fs-saves-x">Exchange old and new</button></div>
+<div id="fs-saves-v"></div><div class="status" id="fs-saves-st" aria-live="polite"></div>
+<script>(()=>{const S=[['1 Start',['level 1','gold 50','weapon wooden sword','place village']],['2 Buy a sword',['level 1','gold 80','weapon iron sword','place village']],['3 Enter the forest',['level 2','gold 80','weapon iron sword','place forest']]];
+let a=0,b=1;const mk=(id,set)=>S.map((s,i)=>DS.button(id,s[0],()=>{set(i);go()})),A=mk('fs-saves-a',i=>a=i),B=mk('fs-saves-b',i=>b=i);DS.$('fs-saves-x').onclick=()=>{[a,b]=[b,a];go()};
+function diff(p,q){const out=[];let del=[],add=[];const fl=()=>{out.push(...del,...add);del=[];add=[]};p.forEach((l,i)=>{if(l===q[i]){fl();out.push([' ',l])}else{del.push(['-',l]);add.push(['+',q[i]])}});fl();return out}
+function go(){A.forEach((x,i)=>{x.classList.toggle('on',i===a);x.setAttribute('aria-pressed',i===a)});B.forEach((x,i)=>{x.classList.toggle('on',i===b);x.setAttribute('aria-pressed',i===b)});
+const D=diff(S[a][1],S[b][1]),n=D.filter(d=>d[0]==='-').length,s=DS.svg('fs-saves-v',640,34+Math.max(D.length,4)*30,'Diff between save '+(a+1)+' and save '+(b+1)),e=(t,o,x)=>DS.el(s,t,o,x);
+e('text',{x:12,y:20,'font-size':14.5,'font-weight':700,fill:DS.C.muted},'hero.txt, from save '+(a+1)+' to save '+(b+1));
+D.forEach(([k,l],i)=>{const y=32+i*30;if(k!==' ')e('rect',{x:6,y,width:628,height:27,rx:5,fill:k==='+'?'#dfeee0':'#f5dbd2'});e('text',{x:16,y:y+19,'font-size':16,'font-weight':700,class:'mono',fill:DS.C.ink},k);e('text',{x:42,y:y+19,'font-size':16,class:'mono',fill:DS.C.ink},l);if(k!==' ')e('text',{x:624,y:y+19,'text-anchor':'end','font-size':13,fill:k==='+'?DS.C.green:DS.C.red,'font-weight':700},k==='+'?'only in the new one':'only in the old one')});
+DS.$('fs-saves-st').innerHTML=a===b?'The same save on both sides. Git would print <b>nothing</b>: no difference, no output.':`<b>${n} line${n>1?'s':''} changed.</b> Each one appears twice: once with - as it was in save ${a+1}, once with + as it is in save ${b+1}.`+(a>b?' You are comparing backwards in time, so the signs are exchanged.':'')}
+go()})()</script>
+<div class="viz-cap"><p>Choose an older and a newer save. The figure shows the diff between them. Then exchange the two and see what happens to the signs.</p>
+</div></div><div class="quiz-box" id="quiz5"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You changed <code>hero.txt</code> and ran <code>git add hero.txt</code>. The computer shuts down before you commit. Do you have a save?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Yes, <code>git add</code> saves the file.</span></button><template><code>git add</code> puts the file in the box. The save is made when you close the box with <code>git commit</code>.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>No. The file was chosen for the next save, but there is no commit yet.</span></button><template>The staging area is a preparation. <code>git log</code> would show no new line.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>Yes, Git saves automatically every few minutes.</span></button><template>Git never saves by itself. This is the biggest difference from many games.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>No, and all earlier commits are lost as well.</span></button><template>Earlier commits are stored in <code>.git</code> and are not affected.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="back" data-tag=""><div class="section-number">07</div><h2>Play on, compare, go back</h2><p>Saves are useful only if you can compare them and load them. This part answers the 11 pm question.</p>
+<p>Play one more round: more gold, a better sword. In your own folder, change the two lines in your editor. Here a command does the same.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">printf</span> <span class="str">&#x27;level 1\ngold 80\nweapon iron sword\nplace village\n&#x27;</span> &gt; hero.txt
+git diff</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">diff --git a/hero.txt b/hero.txt
+index ab04b4f..70c590d 100644
+--- a/hero.txt
++++ b/hero.txt
+@@ -1,4 +1,4 @@
+ level 1
+-gold 50
+-weapon wooden sword
++gold 80
++weapon iron sword
+ place village</pre></div></figure><p>This is the diff that you already know. You did not need a second file, because Git compares your folder with what it has stored. Two lines at the top are new. You can skip them. <code>a/hero.txt</code> is the old version and <code>b/hero.txt</code> the new one.</p>
+<p>You have read every line, and every change was intended. Save it.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git add hero.txt
+git commit -q -m <span class="str">&quot;Buy an iron sword before leaving the village&quot;</span>
+git log --oneline</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">41c6fdd Buy an iron sword before leaving the village
+fef2f3a Start the journey in the village</pre></div></figure><p><code>-q</code> means <em>quiet</em>: do the same and print less. The newest save is at the top.</p>
+<p><strong>You break something and have not saved it.</strong> Somebody empties the file by accident:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">echo</span> <span class="str">&quot;oops&quot;</span> &gt; hero.txt
+cat hero.txt
+git restore hero.txt
+cat hero.txt</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">oops
+level 1
+gold 80
+weapon iron sword
+place village</pre></div></figure><p><code>git restore hero.txt</code> brings back the version you stored last. This is “load the last save”. Like loading a game, it has a price: everything you did in that file since then is gone, and Git cannot bring it back.</p>
+<p><strong>You saved something that turns out to be a mistake.</strong> Suppose the character sells the sword, and you regret it.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">printf</span> <span class="str">&#x27;level 1\ngold 110\nplace village\n&#x27;</span> &gt; hero.txt
+git add hero.txt
+git commit -q -m <span class="str">&quot;Sell the sword&quot;</span>
+git revert --no-edit HEAD
+cat hero.txt
+git log --oneline</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">[main 6aafb55] Revert &quot;Sell the sword&quot;
+ Date: Wed Feb 24 10:00:00 2027 +0800
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+level 1
+gold 80
+weapon iron sword
+place village
+6aafb55 Revert &quot;Sell the sword&quot;
+ff35a61 Sell the sword
+41c6fdd Buy an iron sword before leaving the village
+fef2f3a Start the journey in the village</pre></div></figure><p><code>HEAD</code> is Git’s word for “the save I am at now”. <code>git revert</code> makes a <strong>new</strong> save which does the opposite of the bad one: what was removed is added, and what was added is removed. Here the comparison with a game breaks. Time does not go back. The history now has four saves, and the mistake and its correction are both visible. This is what you want when other people may already have copied your work.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Situation</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I broke a file and have not saved it</td>
+<td><code>git restore file</code></td>
+</tr>
+<tr>
+<td>I saved something wrong</td>
+<td><code>git revert &lt;hash&gt;</code>, or <code>HEAD</code> for the last save</td>
+</tr>
+<tr>
+<td>I only want to look at an old version</td>
+<td><code>git show &lt;hash&gt;:hero.txt</code></td>
+</tr>
+</tbody>
+</table></div><div class="quiz-box" id="quiz6"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You spent an hour on <code>hero.txt</code> without a commit. Now the last line has a typing mistake. You run <code>git restore hero.txt</code>. What happens?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Only the typing mistake is corrected.</span></button><template>Git does not know which of your changes is the mistake.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>The whole hour of work in that file is lost.</span></button><template><code>git restore</code> loads the last stored version. Everything after it disappears. Correct the line in your editor, or commit first.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>Nothing, because there was no commit.</span></button><template>The command does not need a new commit. It uses the older one.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>Git asks you which lines to keep.</span></button><template>This command does not ask.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 1</div><h4>Your own round</h4><p>Continue in <code>quest</code>. The character reaches level 2 and moves from the village to the forest. Make the change in your editor, look at the diff, and save it. Then answer from Git, without opening the file: which lines changed in the last save?</p>
+<details class="sol"><summary>Show a solution</summary><figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">printf</span> <span class="str">&#x27;level 2\ngold 80\nweapon iron sword\nplace forest\n&#x27;</span> &gt; hero.txt
+git diff
+git add hero.txt
+git commit -q -m <span class="str">&quot;Reach level 2 and enter the forest&quot;</span>
+git show --stat --oneline HEAD</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">diff --git a/hero.txt b/hero.txt
+index 70c590d..e34fafe 100644
+--- a/hero.txt
++++ b/hero.txt
+@@ -1,4 +1,4 @@
+-level 1
++level 2
+ gold 80
+ weapon iron sword
+-place village
++place forest
+f9f9828 Reach level 2 and enter the forest
+ hero.txt | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)</pre></div></figure><p>The diff has two removed lines and two added lines: <code>level</code> and <code>place</code>. <code>git show HEAD</code> prints the last save with its diff. With <code>--stat</code> you get the short form: one file, two insertions, two deletions. If your diff shows more, your editor changed something else, for example a line ending. It is good that you looked.</p>
+</details></div></section><section id="share" data-tag=""><div class="section-number">08</div><h2>Two routes, and a place to share</h2><p>So far you have one line of saves and one computer. Two wishes come soon: to try a risky idea without losing the version that works, and to work with other people without sending files by email.</p>
+<p>The forest has two paths. You would like to try the dangerous one without risking your good save. In a game you would copy the save and play on in the copy. In Git this is a <strong>branch</strong>: a second line of saves that starts from the same point.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git switch -c dark-path
+<span class="fn">echo</span> <span class="str">&quot;a bridge behind the old tree&quot;</span> &gt; map.txt
+git add map.txt
+git commit -q -m <span class="str">&quot;Find a bridge on the dark path&quot;</span>
+ls
+git switch main
+ls</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">Switched to a new branch &#x27;dark-path&#x27;
+hero.txt
+map.txt
+maps
+Switched to branch &#x27;main&#x27;
+hero.txt
+maps</pre></div></figure><p><code>git switch -c</code> creates the branch and moves you onto it. On <code>dark-path</code> there is a file <code>map.txt</code>. Back on <code>main</code> it is not there. It is not lost. It belongs to the other route.</p>
+<p>The dangerous path was a success, so bring its result into the main route. This is a <strong>merge</strong>.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git merge dark-path
+ls
+git log --oneline | head -n <span class="num">3</span></code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">Updating f9f9828..14ae816
+Fast-forward
+ map.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 map.txt
+hero.txt
+map.txt
+maps
+14ae816 Find a bridge on the dark path
+f9f9828 Reach level 2 and enter the forest
+6aafb55 Revert &quot;Sell the sword&quot;</pre></div></figure><p>No game can do this: two routes become one again, with the results of both. If both routes had changed the <em>same line</em> in different ways, Git would stop and ask you which version you want. This is called a <strong>conflict</strong>. It is a question, not an accident, and <a href="week1.html#branches">week 1</a> shows how to answer it.</p>
+<p>So far everything is on your own computer. <strong>GitHub</strong> is a website which keeps a copy of your repository, like cloud storage for saved games that your team can also open. Three commands connect the two:</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Command</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git push</code></td>
+<td>send my new saves to GitHub</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>get the new saves of the others</td>
+</tr>
+<tr>
+<td><code>git clone &lt;address&gt;</code></td>
+<td>get the whole project, with all its saves, for the first time</td>
+</tr>
+</tbody>
+</table></div><p>Cloud saves of a game are synchronised without your help. GitHub is not. What you did not commit <strong>and</strong> push is not there.</p>
+<div class="quiz-box" id="quiz7"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You committed your work on your laptop at home. At the university you open the project page on GitHub, and the new commit is missing. Why?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>GitHub needs a day to update.</span></button><template>The page changes a moment after new commits arrive.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>The commit was deleted.</span></button><template>It is still in the repository on your laptop.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>You did not run <code>git push</code>.</span></button><template>A commit is stored on your computer only. <code>git push</code> sends it to GitHub.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>A commit can be seen only by its author.</span></button><template>Everyone who has access to the repository can see it, once it has been pushed.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="errors" data-tag=""><div class="section-number">09</div><h2>When the computer says no</h2><p>Everybody who works with these tools sees error messages every day. The difference between a beginner and an experienced user is that the experienced user reads them.</p>
+<p>An error message is not a punishment. It is the most precise information you can get. Read the <strong>last line</strong> first, find the file name or the command in it, and compare it with this table.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Message</th>
+<th>What it usually means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command not found</code></td>
+<td>a typing mistake, or the program is not installed</td>
+<td>check the first word; you may have typed <code>$</code> too</td>
+</tr>
+<tr>
+<td><code>No such file or directory</code></td>
+<td>you are in another room than you think, or the name is wrong</td>
+<td><code>pwd</code>, then <code>ls</code></td>
+</tr>
+<tr>
+<td><code>Is a directory</code></td>
+<td>you gave a folder where a file was expected</td>
+<td>add the file name</td>
+</tr>
+<tr>
+<td><code>not a git repository</code></td>
+<td>this folder has no save system</td>
+<td>go to the project folder with <code>cd</code></td>
+</tr>
+<tr>
+<td><code>nothing to commit, working tree clean</code></td>
+<td>everything is already saved</td>
+<td>nothing, this is good news</td>
+</tr>
+<tr>
+<td><code>no changes added to commit</code></td>
+<td>you changed files but did not choose any</td>
+<td><code>git add</code> first</td>
+</tr>
+<tr>
+<td><code>Please tell me who you are</code></td>
+<td>Git does not know your name yet</td>
+<td>the two <code>git config</code> lines above</td>
+</tr>
+<tr>
+<td>the screen is full and there is no prompt</td>
+<td>a reader for long texts is open</td>
+<td>press <code>q</code></td>
+</tr>
+</tbody>
+</table></div><p>Produce two of these errors on purpose, so that you recognise them later.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">cat heroo.txt</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">cat: heroo.txt: No such file or directory</pre></div></figure><figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">cd</span> maps/castle</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">~/b22.sh: line 1: cd: maps/castle: No such file or directory</pre></div></figure><div class="quiz-box" id="quiz8"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You type <code>cat hero.txt</code> and get <code>No such file or directory</code>. This morning the same command worked. What do you do first?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Write the file again.</span></button><template>The old file probably still exists in another folder. Now you would have two.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>Install Git again.</span></button><template>Git has nothing to do with <code>cat</code>, and nothing is broken.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>Use <code>git restore hero.txt</code>.</span></button><template>If you are in the wrong folder, this gives another error. Find out where you are first.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">D</span><span>Run <code>pwd</code> and <code>ls</code> to see where you are and what is here.</span></button><template>In most cases the file is where it was, and you are in a different room.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><p>When you ask somebody for help, send three things: the command, the whole message, and the output of <code>pwd</code>. With these, most problems can be solved in a minute.</p>
+<div class="exercise"><div class="ex-label">Exercise 2</div><h4>Read the situation</h4><p>A friend sends you this and writes “Git is broken”. What happened, and what should they type?</p>
+<pre class="term-out" tabindex="0">mei@laptop:~$ git status
+fatal: not a git repository (or any of the parent directories): .git
+mei@laptop:~$ ls
+Desktop  Documents  quest</pre><details class="sol"><summary>Show a solution</summary><p>Git is not broken. The prompt shows <code>~</code>, so your friend is in the home folder. The save system was switched on in <code>quest</code>, and it works only in that folder and the rooms inside it.</p>
+<pre class="term-out" tabindex="0">cd quest
+git status</pre><p>The friend sent the command, the message and enough of the prompt to see the place. That was a good question, even if the diagnosis was wrong.</p>
+</details></div><div class="exercise"><div class="ex-label">Exercise 3</div><h4>Which save do you want back?</h4><p>The log of a project looks like this, newest first:</p>
+<pre class="term-out" tabindex="0">c71e0d2 Tidy up the notes
+9ab40f3 Delete the maps that nobody uses
+51d2e88 Add the map of the castle
+0f3a6b7 Start the journey</pre><p>The map of the castle was needed after all. Your team has already copied these saves. Which command repairs the project, and how many saves are in the log afterwards?</p>
+<details class="sol"><summary>Show a solution</summary><p><code>git revert 9ab40f3</code>. It makes a new save that does the opposite of “Delete the maps”, so the maps come back. The later save <code>c71e0d2</code> stays. Afterwards the log has <strong>five</strong> saves. Nothing was removed from the history, so the copies of your team still fit.</p>
+<p><code>git restore</code> would not help here. It repairs changes that are not yet saved.</p>
+</details></div><p>You now have what you need for <a href="week1.html">week 1</a>, where the same commands work on a real data project.</p>
+</section><section id="words" data-tag="ref"><div class="section-number">10 / Reference</div><h2>All words on one page</h2><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>You want to</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>know where you are</td>
+<td><code>pwd</code></td>
+</tr>
+<tr>
+<td>look around</td>
+<td><code>ls</code>, with details <code>ls -l</code>, with hidden files <code>ls -a</code></td>
+</tr>
+<tr>
+<td>go somewhere</td>
+<td><code>cd folder</code>, up <code>cd ..</code>, home <code>cd</code></td>
+</tr>
+<tr>
+<td>make a folder</td>
+<td><code>mkdir name</code></td>
+</tr>
+<tr>
+<td>read a file</td>
+<td><code>cat file</code>, only the beginning <code>head file</code></td>
+</tr>
+<tr>
+<td>compare two files</td>
+<td><code>diff -u old new</code></td>
+</tr>
+<tr>
+<td>switch on Git in a folder</td>
+<td><code>git init -b main</code></td>
+</tr>
+<tr>
+<td>ask what has changed</td>
+<td><code>git status</code>, <code>git diff</code></td>
+</tr>
+<tr>
+<td>choose for the next save</td>
+<td><code>git add file</code></td>
+</tr>
+<tr>
+<td>save</td>
+<td><code>git commit -m &quot;why&quot;</code></td>
+</tr>
+<tr>
+<td>see all saves</td>
+<td><code>git log --oneline</code></td>
+</tr>
+<tr>
+<td>load the last stored version of a file</td>
+<td><code>git restore file</code></td>
+</tr>
+<tr>
+<td>undo a save with a new one</td>
+<td><code>git revert &lt;hash&gt;</code></td>
+</tr>
+<tr>
+<td>try another route</td>
+<td><code>git switch -c name</code>, then <code>git merge name</code></td>
+</tr>
+</tbody>
+</table></div><div class="fc-controls"><button type="button" data-fc="shuffle">Shuffle</button><button type="button" data-fc="all">Flip all</button><button type="button" data-fc="none">Reset</button></div><div class="fc-grid"><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">terminal<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the window in which you type commands</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">shell<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the program that reads a line, runs it and prints the answer; ours is Bash</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">prompt<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the text that says the shell is ready; do not type its <code>$</code></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">current folder<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the one folder the shell is in now; <code>pwd</code> shows it</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">relative path<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">directions from the current folder, such as <code>saves/monday.txt</code></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">absolute path<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">an address from the top of the disk; it starts with <code>/</code></span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">diff<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">a list of the lines that differ between two versions</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><code>-</code> and <code>+</code> in a diff<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">only in the old version, only in the new version</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Git<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">a save system for a folder; it never saves by itself</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">commit<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">one save, with a message; old saves are kept</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">staging area<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the box you pack with <code>git add</code> before you commit</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">hash<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the identifier of a commit, computed from its content and history</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><code>HEAD</code><span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">the commit you are at now</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">branch<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">a second line of commits that starts from the same point</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">merge<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">bring the results of two branches together</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">GitHub<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">a website that keeps a copy of a repository; send commits with <code>git push</code></span></span></button></div></section><nav class="pager" aria-label="Page order"><a href="index.html" class="pv"><small>Previous</small>Home</a><a href="setup.html" class="nx"><small>Next</small>Set up your computer</a></nav></main>
+<footer>Claim, Check, Ship: Tools for Trustworthy Data Science. NSYSU MATH457 / MATH608, Spring 2027. Bicycle counts: City of Seattle (public domain). Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</footer></body></html>

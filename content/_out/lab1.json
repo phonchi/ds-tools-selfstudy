@@ -1,0 +1,34 @@
+{
+ "3aed21f357cb4236": {
+  "out": "            timestamp  total   nb   sb\n0 2012-10-03 00:00:00   13.0  4.0  9.0\n1 2012-10-03 01:00:00   10.0  4.0  6.0\n2 2012-10-03 02:00:00    2.0  1.0  1.0\n3 2012-10-03 03:00:00    5.0  2.0  3.0\n4 2012-10-03 04:00:00    7.0  6.0  1.0\n",
+  "err": null
+ },
+ "c9aaf646681b169f": {
+  "out": "           size  count\ntimestamp             \nFalse      6264   6264\nTrue       2496   2495\n",
+  "err": null
+ },
+ "01c751d92aa08f15": {
+  "out": "timestamp\nFalse    539.3\nTrue      73.5\nName: total, dtype: float64\ntimestamp\nFalse    461.8\nTrue      74.7\nName: total, dtype: float64\n",
+  "err": null
+ },
+ "09e2e709c5654bb5": {
+  "out": "                timestamp  total  correct_weekend  changed_weekend\n54840 2019-01-05 00:00:00   15.0             True            False\n54841 2019-01-05 01:00:00    3.0             True            False\n54842 2019-01-05 02:00:00    3.0             True            False\n54843 2019-01-05 03:00:00    2.0             True            False\n54844 2019-01-05 04:00:00    6.0             True            False\n",
+  "err": null
+ },
+ "cb3a1c31b22fe737": {
+  "out": "140765.0 261\n539.3\n",
+  "err": null
+ },
+ "be1ecc76a0e4f9ea": {
+  "out": "7645.0 104\n73.5\n",
+  "err": null
+ },
+ "273b85303748e60f": {
+  "out": "         size  count\nseason              \nDec-Feb  2160   2160\nJun-Aug  2208   2208\nseason\nDec-Feb    268.2\nJun-Aug    503.8\nName: 8, dtype: float64\n",
+  "err": null
+ },
+ "32409d22fc476623": {
+  "out": "2322c8db3bb0902913e573bb6f3a7df9ff842ef1ad394edf4c578691dfbe176b\n",
+  "err": null
+ }
+}

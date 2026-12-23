@@ -1,0 +1,38 @@
+<div id="ext-date-controls" class="controls"></div>
+<div id="ext-date-chart"></div>
+<div id="ext-date-status" class="status" aria-live="polite"></div>
+<script>(() => {
+const samples=[
+ {input:'2026-11-14',canonical:'2026-11-14',rows:24,zero:24},
+ {input:'20261114',canonical:'2026-11-14',rows:24,zero:24},
+ {input:'2026-W46-6',canonical:'2026-11-14',rows:24,zero:24},
+ {input:'2026-11-31',canonical:null},
+ {input:'2027-01-01',canonical:'2027-01-01',rows:0,zero:0}
+];
+let index=0;
+function draw(){
+ const d=samples[index];
+ const s=DS.svg('ext-date-chart',640,315,'Date spelling, validation, canonical date and matching observations');
+ const box=(x,y,w,label,detail,ok)=>{
+   DS.el(s,'rect',{x,y,width:w,height:60,rx:5,stroke:ok?DS.C.green:DS.C.red,fill:DS.C.card});
+   DS.el(s,'text',{x:x+10,y:y+20,'font-size':14,fill:DS.C.ink},label);
+   DS.el(s,'text',{x:x+10,y:y+44,'font-size':16,fill:DS.C.ink},detail);
+ };
+ const arrow=(x,y,active)=>{
+   DS.el(s,'path',{d:'M'+x+' '+y+' v18 l-5 -6 m5 6 l5 -6',stroke:active?DS.C.blue:DS.C.muted,fill:'none','stroke-width':2});
+ };
+ box(30,8,580,'Request',d.input,true);
+ arrow(320,68,true);
+ box(30,88,580,'Parse and canonicalise',d.canonical??'Invalid date: stop',!!d.canonical);
+ arrow(320,148,!!d.canonical);
+ box(30,168,580,'Match timestamp labels',!d.canonical?'Lookup skipped':d.rows+' matched rows',!!d.rows);
+ for(let i=0;i<24;i++){
+  DS.el(s,'rect',{x:32+i*24,y:251,width:20,height:23,fill:d.rows?DS.C.amber:DS.C.paper,stroke:DS.C.line});
+  if(d.rows)DS.el(s,'text',{x:42+i*24,y:268,'font-size':12,'text-anchor':'middle',fill:DS.C.ink},'0');
+ }
+ DS.el(s,'text',{x:32,y:298,'font-size':14,fill:DS.C.ink},d.rows?'Recorded zero in every matched hour':'No measurements returned');
+ DS.$('ext-date-status').textContent=!d.canonical?'Invalid request.':d.rows?'Covered date; zero counts require interpretation.':'Valid date outside the snapshot.';
+}
+samples.forEach((d,i)=>DS.button('ext-date-controls',d.input,()=>{index=i;draw()}));
+draw();
+})()</script>

@@ -1,0 +1,130 @@
+{
+ "110940145a7d7206": {
+  "out": "[4, 8] [10, 14] group means: 9.0 pooled: 9\n[4] [10, 14] group means: 8.0 pooled: 9.333333333333334\n",
+  "err": null
+ },
+ "1d2d3a697588b8fd": {
+  "out": "                sum  count    mean\ntimestamp                         \nFalse        6436.0    104   61.88\nTrue       111954.0    261  428.94\nEqual group weight: 245.41\nObservation weight: 324.36\n",
+  "err": null
+ },
+ "327be8c534f60793": {
+  "out": "False False implies True\nFalse True implies True\nTrue False implies False\nTrue True implies True\n",
+  "err": null
+ },
+ "27635373b131dfea": {
+  "out": "True\nFalse\n",
+  "err": null
+ },
+ "0e34809a91146e27": {
+  "out": "row_id\n10    2\n11    0\n12    1\nViolating identifiers: [10, 11]\n",
+  "err": null
+ },
+ "984bef9749cadf0d": {
+  "out": "([0], [0, 1])\nTrue\n",
+  "err": null
+ },
+ "8310c4deb7f9ec0d": {
+  "out": "Generated pooling checks passed.\n",
+  "err": null
+ },
+ "c6a8a16aff61e785": {
+  "out": "Filter checks passed.\n",
+  "err": null
+ },
+ "ad20e631daa2c939": {
+  "out": "sat\n[count = 50]\n",
+  "err": null
+ },
+ "89f9ff1e4d9f09be": {
+  "out": "unsat\n",
+  "err": null
+ },
+ "391f37ab20a26541": {
+  "out": "sat\n[reading = 99/2]\n",
+  "err": null
+ },
+ "135bf792b7d92e04": {
+  "out": "sat\nNew: (1, 3) (1, 1)\nOld: (0, 3) (6, 8)\nRates new: ['1/3', '1', '1/2']\nRates old: ['0', '3/4', '6/11']\n",
+  "err": null
+ },
+ "1b72838516c98d40": {
+  "out": "New easy 1 hard 2/7 pooled 3/8 total 8\nOld easy 3/4 hard 1/4 pooled 1/2 total 8\n",
+  "err": null
+ },
+ "6c8520ffb89e8135": {
+  "out": "sat\n[0, 0, 3] median 0 mean 1\n[0, 1, 1] median 1 mean 0.6666666666666666\n",
+  "err": null
+ },
+ "5b4d76e45a7eb406": {
+  "out": "sat\n[q = True, p = False]\n",
+  "err": null
+ },
+ "47374715dade4b33": {
+  "out": "unsat\n",
+  "err": null
+ },
+ "ca9ecc531330a319": {
+  "out": "    a     b  original  changed  repaired\n True  True     False    False     False\nFalse  True      True    False      True\n <NA>  True      <NA>    False      <NA>\n True False      True    False      True\nFalse False      True     True      True\n <NA> False      True     <NA>      True\n True  <NA>      <NA>    False      <NA>\nFalse  <NA>      True     <NA>      True\n <NA>  <NA>      <NA>     <NA>      <NA>\n",
+  "err": null
+ },
+ "848c9e82125d5e8a": {
+  "out": "sat\ninputs 5 252 wrapped midpoint 0\n",
+  "err": null
+ },
+ "4e5f8cd576422d11": {
+  "out": "unsat\n",
+  "err": null
+ },
+ "54ca222dc64b7c5a": {
+  "out": "0.30000000000000004 False\nTrue\n",
+  "err": null
+ },
+ "647eded2e3990c04": {
+  "out": "[3, 0, 5] 8 8 True\n[3, -2, 5] 6 8 False\n",
+  "err": null
+ },
+ "3280cc7c29be1d73": {
+  "out": "'identityProof' does not depend on any axioms\n",
+  "err": null
+ },
+ "f5afc9f4513aef3f": {
+  "out": "'composeProof' does not depend on any axioms\n",
+  "err": null
+ },
+ "c9a37e5abc98cbb0": {
+  "out": "No messages: Lean accepted the file.\n",
+  "err": null
+ },
+ "8361649c7c41f36c": {
+  "out": "No messages: Lean accepted the file.\n",
+  "err": null
+ },
+ "0c8cb14e778ff8db": {
+  "out": "No messages: Lean accepted the file.\n",
+  "err": null
+ },
+ "30ae3dcab318d396": {
+  "out": "No messages: Lean accepted the file.\n",
+  "err": null
+ },
+ "73d0ddd5c1aedf2d": {
+  "out": "'retainLength' depends on axioms: [propext, Quot.sound]\n",
+  "err": null
+ },
+ "41f2c53607b79b09": {
+  "out": "'uselessSortOrdered' does not depend on any axioms\n[]\n",
+  "err": null
+ },
+ "e5b7caa18638180e": {
+  "out": "'vacuous' depends on axioms: [propext, Quot.sound]\n",
+  "err": null
+ },
+ "3e6106cb5ec4a35d": {
+  "out": "line 1: warning: declaration uses `sorry`\n'unfinished' depends on axioms: [sorryAx]\n",
+  "err": null
+ },
+ "274a876f1d529efc": {
+  "out": "line 2: error: Type mismatch\n  hp\nhas type\n  P\nbut is expected to have type\n  Q\n",
+  "err": null
+ }
+}

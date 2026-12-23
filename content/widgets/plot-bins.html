@@ -1,0 +1,27 @@
+<div id="plot-bins-slider"></div><div class="controls" id="plot-bins-mode"></div><div id="plot-bins-chart"></div><div id="plot-bins-status" class="status" aria-live="polite"></div>
+<script>(() => {
+ const rng=DS.rng(2027);
+ const x=Array.from({length:240},(_,i)=>Math.max(0,Math.min(6000,rng.n(i%2?1800:3400,500))));
+ let k=12,density=false;
+ function draw(){
+  const bins=DS.hist(x,0,6000,k),width=6000/k;
+  const height=b=>density?b.n/(x.length*width):b.n;
+  const maximum=Math.max(...bins.map(height));
+  const p=DS.plot('plot-bins-chart',{x:[0,6000],y:[0,maximum*1.3],
+    xlabel:'Simulated daily count',ylabel:density?'Density (per count)':'Days',
+    left:85,yfmt:v=>density?v.toExponential(1):DS.fmt(v)});
+  bins.forEach(b=>p.bar(b.x0,b.x1,height(b),{color:DS.C.blue}));
+  const largest=bins.reduce((a,b)=>b.n>a.n?b:a);
+  p.text((largest.x0+largest.x1)/2,height(largest),density?height(largest).toExponential(2):String(largest.n),{anchor:'middle',dy:-8});
+  const total=bins.reduce((s,b)=>s+b.n,0);
+  const area=bins.reduce((s,b)=>s+height(b)*width,0);
+  DS.$('plot-bins-status').textContent='Width: '+DS.fmt(width)+' counts. Observations: '+total+
+    (density?'. Total area: '+DS.fmt(area,4):'. Sum of bar heights: '+total)+'. Tallest interval: '+DS.fmt(largest.x0)+' to '+DS.fmt(largest.x1)+'.';
+  countButton.classList.toggle('on',!density);
+  densityButton.classList.toggle('on',density);
+ }
+ const countButton=DS.button('plot-bins-mode','Count',()=>{density=false;draw()});
+ const densityButton=DS.button('plot-bins-mode','Density',()=>{density=true;draw()});
+ DS.slider('plot-bins-slider',{label:'Number of bins',min:4,max:40,step:2,value:k,on:v=>{k=v;draw()}});
+ draw();
+})()</script>

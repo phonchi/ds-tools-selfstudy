@@ -1,0 +1,20 @@
+<div id="multi-errors-controls" class="controls"></div>
+<div id="multi-errors-plot"></div>
+<div id="multi-errors-status" class="status" aria-live="polite"></div>
+<script>(() => {
+let miss=.2, shared=.7;
+function draw(){
+ const p=DS.plot('multi-errors-plot',{x:[0,1],y:[0,1],xlabel:'Probability of a shared draw',ylabel:'Probability both miss',h:300});
+ const curve=DS.range(0,1,41).map(q=>[q,q*miss+(1-q)*miss*miss]);
+ p.line(curve,{color:DS.C.blue,width:3});
+ p.hline(miss*miss,{color:DS.C.green,dash:'5 4',text:'Independent baseline'});
+ const joint=shared*miss+(1-shared)*miss*miss;
+ p.vline(shared,{color:DS.C.muted,dash:'4 4'});
+ p.dots([[shared,joint]],{color:DS.C.red,r:6});
+ p.text(shared,joint,DS.fmt(joint,3),{dx:shared>.7?-9:9,dy:-10,anchor:shared>.7?'end':'start',size:15});
+ DS.$('multi-errors-status').textContent='Each reviewer misses with probability '+DS.fmt(miss,2)+'. Both miss with probability '+DS.fmt(joint,3)+' in the mixture, compared with '+DS.fmt(miss*miss,3)+' under independence.';
+}
+DS.slider('multi-errors-controls',{label:'Marginal miss probability',min:.05,max:.95,step:.05,value:miss,on:v=>{miss=v;draw()}});
+DS.slider('multi-errors-controls',{label:'Shared draw probability',min:0,max:1,step:.05,value:shared,on:v=>{shared=v;draw()}});
+draw();
+})()</script>

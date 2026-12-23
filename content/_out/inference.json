@@ -1,0 +1,74 @@
+{
+ "6fa7509812378d15": {
+  "out": "124098 109.53335267288756 133.19985350537598\n17742.2\n",
+  "err": null
+ },
+ "fe2b9973cd0ce131": {
+  "out": "0.0\n[[ 6605.5  3523.9 10129.4]\n [ 3523.9  4088.9  7612.8]\n [10129.4  7612.8 17742.2]]\n17742.200973853614 17742.200973853614\n",
+  "err": null
+ },
+ "559af955fa3a3b93": {
+  "out": "mean 109.53335267288753 109.53335267288756\nwithin, between, total 8840.450059696159 8901.750914157456 17742.200973853625\n",
+  "err": null
+ },
+ "0441b0e89ea54aa6": {
+  "out": "between fraction 0.0325\nidentity True\n",
+  "err": null
+ },
+ "cc68a65031172521": {
+  "out": "sample estimate 63.6\nsampling sd 20.93\ntheoretical se 21.06\n",
+  "err": null
+ },
+ "187415cc30a55c3a": {
+  "out": "0 [-9.53  0.   90.88]\n0.5 [ -4.89 109.52 133.44]\n1 [-2.5000e-01  4.3808e+02  4.3814e+02]\n",
+  "err": null
+ },
+ "562c9ab864bd8f43": {
+  "out": "17352.533718125\n17797.470480128206\n17742.200973853625\n",
+  "err": null
+ },
+ "a195f7fea879abb2": {
+  "out": "1 [-0.974 -0.335  2.655]\n8 [-1.586 -0.094  2.26 ]\n64 [-1.901 -0.048  2.066]\n",
+  "err": null
+ },
+ "39e346bbd1d35ae6": {
+  "out": "0.1 0.00048\n0.3 0.00222\n0.5 0.00098\n",
+  "err": null
+ },
+ "d428469e8fcdc0fd": {
+  "out": "successes, trials 33 80\ngrid, exact 0.41300000000000003 0.4125\n",
+  "err": null
+ },
+ "aac41d9a05fe7391": {
+  "out": "0.5953745977909869 0.6\n",
+  "err": null
+ },
+ "f5829915c33eaf55": {
+  "out": "normal critical value 1.959963984540054\ncoverage 0.9462\n",
+  "err": null
+ },
+ "a51aa3e975f721cb": {
+  "out": "null rejection fraction 0.0511\n0 0.0511\n1 0.1702\n2 0.5164\n3 0.848\n",
+  "err": null
+ },
+ "846c284b49e24ff5": {
+  "out": "estimate, interval, p [ 9.6772  8.5013 10.8532  0.5906]\nTrue True\n",
+  "err": null
+ },
+ "f37d082b2557ed65": {
+  "out": "bootstrap se 16.868172848207998\nempirical law se 16.982479712559645\n",
+  "err": null
+ },
+ "0415ff04034a7953": {
+  "out": "posterior shapes 35 49\nposterior mean 0.4166666666666667\nequal-tail interval [0.3140213  0.52307237]\n",
+  "err": null
+ },
+ "4929b968188ae7f2": {
+  "out": "2 2 [0.4167 0.314  0.5231]\n40 2 [0.5984 0.5104 0.6833]\n",
+  "err": null
+ },
+ "ea3560fd2689c29e": {
+  "out": "power simulation, exact, Monte Carlo SE 0.165 0.17007504575308752 0.005940318269360084\n",
+  "err": null
+ }
+}

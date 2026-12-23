@@ -1,0 +1,142 @@
+{
+ "e00fd71c102c82cf": {
+  "out": "[[62 70]\n [88 54]\n [45 91]\n [77 83]]\n(4, 2)\n",
+  "err": null
+ },
+ "bae35618fa6022c2": {
+  "out": "[272 298] [272 298]\n[132 142 136 160] [132 142 136 160]\n",
+  "err": null
+ },
+ "5651697d4d938ecf": {
+  "out": "[68.  74.5]\n",
+  "err": null
+ },
+ "27e09312fca5ccc7": {
+  "out": "[ True  True False  True]\n[[62 70]\n [88 54]\n [77 83]]\n3\n",
+  "err": null
+ },
+ "4c5bd4825819e075": {
+  "out": "    id group  quiz  exam\n0  101     A    62    70\n1  102     B    88    54\n2  103     A    45    91\n3  104     B    77    83\nid       int64\ngroup      str\nquiz     int64\nexam     int64\ndtype: object\n",
+  "err": null
+ },
+ "7eb143f7f0287c54": {
+  "out": "0    70\n1    54\n2    91\n3    83\nName: exam, dtype: int64\n0     True\n1    False\n2     True\n3     True\nName: exam, dtype: bool\n    id group  quiz  exam\n0  101     A    62    70\n2  103     A    45    91\n3  104     B    77    83\n",
+  "err": null
+ },
+ "72951897c51dc94c": {
+  "out": "group\nA    80.5\nB    68.5\nName: exam, dtype: float64\n",
+  "err": null
+ },
+ "b92a62ac2a20789f": {
+  "out": "    id phone\n0  101  0911\n1  103  0922\n2  103  0933\n3  105  0955\n",
+  "err": null
+ },
+ "fa5d0648932537eb": {
+  "out": "    id group  quiz  exam phone\n0  101     A    62    70  0911\n1  103     A    45    91  0922\n2  103     A    45    91  0933\n4 students, 3 rows after the match\nexam total, class list: 298\nexam total, matched list: 252\n",
+  "err": null
+ },
+ "d2d8dd3bec07234f": {
+  "out": "    id group  quiz  exam phone\n0  101     A    62    70  0911\n1  102     B    88    54   NaN\n2  103     A    45    91  0922\n3  103     A    45    91  0933\n4  104     B    77    83   NaN\nFalse\n2 rows without a phone number\n",
+  "err": null
+ },
+ "67577a0f77dadc1c": {
+  "out": "[[4. 9.]\n [4. 6.]\n [1. 1.]\n [2. 3.]] (4, 2) float64\n[11. 19.] [13. 10.  2.  5.]\n",
+  "err": null
+ },
+ "a3f43b0680ed75ce": {
+  "out": "(4,) (4, 1)\nTrue\n",
+  "err": null
+ },
+ "8ce9eb143854f2be": {
+  "out": "[4. 4. 1. 2.]\n[False False False False] []\n",
+  "err": null
+ },
+ "bcb02b4516ef5510": {
+  "out": "[[ 1.25  4.25]\n [ 1.25  1.25]\n [-1.75 -3.75]\n [-0.75 -1.75]]\n[0. 0.]\n",
+  "err": null
+ },
+ "dc626d8b35ebab4c": {
+  "out": "",
+  "err": "ValueError: operands could not be broadcast together with shapes (4,2) (4,) "
+ },
+ "745cbec6543409e5": {
+  "out": "[[-2.5  2.5]\n [-1.   1. ]\n [ 0.   0. ]\n [-0.5  0.5]]\n",
+  "err": null
+ },
+ "7c7aa850858e06f3": {
+  "out": "[[-2.5  2.5]\n [-1.   1. ]\n [ 0.   0. ]\n [-0.5  0.5]]\n",
+  "err": null
+ },
+ "8ee5da4d1c9c0f56": {
+  "out": "Wrong: [[-0.5  0.5]\n [ 0.5 -0.5]]\nRight: [[-1.  1.]\n [ 0.  0.]]\nBoth row means zero: True True\n",
+  "err": null
+ },
+ "0f8c375b3b9c431e": {
+  "out": "124098\nTrue\n",
+  "err": null
+ },
+ "a421dd5a7cc8d698": {
+  "out": "True False\n[[-1.  9.]\n [-1.  6.]\n [-1.  1.]\n [-1.  3.]]\n",
+  "err": null
+ },
+ "3c7db89e1d3aea7e": {
+  "out": "          timestamp  total    nb   sb\n2016-10-15 09:00:00   13.0   6.0  7.0\n2014-11-10 00:00:00    7.0   6.0  1.0\n2018-03-21 18:00:00  353.0 263.0 90.0\n2012-11-13 09:00:00  171.0 104.0 67.0\n2021-09-15 14:00:00  118.0  77.0 41.0\n",
+  "err": null
+ },
+ "dce5330cc5734f7c": {
+  "out": "timestamp    datetime64[us]\ntotal               float64\nnb                  float64\nsb                  float64\ndtype: object\nSeries DataFrame\nevening    50\nmorning    50\ndtype: int64\n",
+  "err": null
+ },
+ "9cd72068995a38a0": {
+  "out": "timestamp    datetime64[us]\ntotal                 Int64\nnb                    Int64\nsb                    Int64\ndtype: object\n",
+  "err": null
+ },
+ "bb2440551a78e985": {
+  "out": "              timestamp  total\n8   2012-10-03 08:00:00    437\n32  2012-10-04 08:00:00    418\n56  2012-10-05 08:00:00    370\n80  2012-10-06 08:00:00    105\n104 2012-10-07 08:00:00     69\nTrue\n",
+  "err": null
+ },
+ "1e5528c8320607cd": {
+  "out": "timestamp       0\ntotal          30\nnb             30\nsb             30\nchannel_sum    30\ndtype: int64\n0 <NA>\n",
+  "err": null
+ },
+ "fc9ac27f9a531f6b": {
+  "out": "3.1.2\n<block 26>:4: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment.\nSuch chained assignment never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).\n\nTry using '.loc[row_indexer, col_indexer] = value' instead, to perform the assignment in a single step.\n\nSee the documentation for a more detailed explanation: https://pandas.pydata.org/docs/dev/user_guide/migration.html#chained-assignment\nTrue\n0    0\n1    0\n2    0\n3    0\n4    0\nName: total, dtype: Int64\n",
+  "err": null
+ },
+ "816d55468b132dc0": {
+  "out": "30 2052\n",
+  "err": null
+ },
+ "4a2803047f4ec096": {
+  "out": "Missing measurements: 30\nRecorded zeros: 2052\nAbsent labels: 0\nUnexpected labels: 0\n",
+  "err": null
+ },
+ "b1b511b1699da51f": {
+  "out": "               mean  count  size\nweekend hour                    \nFalse   8     368.5   3693  3694\nTrue    8     60.96   1478  1478\n",
+  "err": null
+ },
+ "d1383ed9acbef67a": {
+  "out": "109.533 109.533\n",
+  "err": null
+ },
+ "76963a70b18ee426": {
+  "out": "date\n2012-10-01    2265.3\n2012-11-01    1688.2\n2012-12-01    1173.2\n2013-01-01    1447.9\n2013-02-01    1786.7\nFreq: MS, Name: total, dtype: float64\ndate\n2012-10-03       NaN\n2012-10-04       NaN\n2012-10-05       NaN\n2012-10-06       NaN\n2012-10-07       NaN\n2012-10-08       NaN\n2012-10-09    3047.1\n2012-10-10    3006.3\n2012-10-11    2945.1\nName: total, dtype: float64\n",
+  "err": null
+ },
+ "a352a04006742655": {
+  "out": "weekend\nFalse    (False, 17)\nTrue      (True, 14)\nName: mean, dtype: object\n",
+  "err": null
+ },
+ "abb2ac1f4877edb9": {
+  "out": "_merge\nboth          5172\nleft_only        0\nright_only       0\nName: count, dtype: int64\n",
+  "err": null
+ },
+ "08be6beea874aa1f": {
+  "out": "",
+  "err": "ValueError: The truth value of a Series is ambiguous. Use a.empty, a.item(), a.any() or a.all()."
+ },
+ "b199d4ebebdfa35a": {
+  "out": "",
+  "err": "KeyError: 'northbound'"
+ }
+}

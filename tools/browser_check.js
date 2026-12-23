@@ -1,0 +1,24 @@
+#!/usr/bin/env node
+/* node tools/browser_check.js [page ...]  Opens each page at 1440 and 390 px, presses every control, checks overflow and errors, saves screenshots. */
+const path=require('path'),fs=require('fs'),H=process.env.HOME,P=require(path.join(process.env.PPT_HOME||H+'/.cache/selfstudy-node','node_modules/puppeteer-core'));
+const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'tools/test-runs/shots');fs.mkdirSync(OUT,{recursive:true});
+const b=H+'/.cache/puppeteer/chrome',CH=process.env.CHROME_PATH||path.join(b,fs.readdirSync(b).sort().pop(),'chrome-linux64/chrome');
+const pages=process.argv.slice(2).length?process.argv.slice(2):fs.readdirSync(ROOT).filter(f=>f.endsWith('.html')).map(f=>f.slice(0,-5));
+(async()=>{const bad=[];
+const one=async(br,name,w)=>{const p=await br.newPage(),tag=`${name}@${w}`,say=m=>bad.push(`[${tag}] ${m}`);p.on('pageerror',e=>say('error: '+e.message));p.on('console',m=>m.type()==='error'&&say('console: '+m.text()));
+ await p.setViewport({width:w,height:900});await p.goto('file://'+path.join(ROOT,name+'.html'),{waitUntil:'load',timeout:60000});
+ await p.evaluate(async()=>{await document.fonts.ready;for(let i=0;i<60&&!window.MathJax?.startup?.promise;i++)await new Promise(r=>setTimeout(r,100));await MathJax.startup?.promise});
+ const layout=()=>p.evaluate(()=>{const r=[],o=document.documentElement.scrollWidth-innerWidth;if(o>1){const e=[...document.querySelectorAll('main *,.hero *')].filter(x=>x.getBoundingClientRect().right>innerWidth+1&&!x.closest('pre,.x-scroll,.math,.figsvg,.fc-card')).slice(0,3).map(x=>x.tagName+'.'+(x.className.baseVal??x.className)+' '+(x.textContent||'').trim().slice(0,30));r.push(`page overflows by ${o}px: ${e.join(' | ')}`)}
+  document.querySelectorAll('mjx-merror').forEach(e=>r.push('math error: '+e.textContent.slice(0,80)));
+  document.querySelectorAll('.viz-panel svg').forEach(s=>{const k=s.getBoundingClientRect().width/(s.viewBox.baseVal.width||1);s.querySelectorAll('text').forEach(t=>{const b=t.getBoundingClientRect(),q=s.getBoundingClientRect();if(b.width&&(b.right>q.right+3||b.left<q.left-3))r.push(`svg text cut in ${s.closest('.viz-panel').id}: "${t.textContent.slice(0,40)}"`)});if(/NaN|undefined/.test(s.outerHTML))r.push('NaN/undefined in '+s.closest('.viz-panel').id)});return[...new Set(r)]});
+ (await layout()).forEach(say);await p.screenshot({path:path.join(OUT,`${name}-${w}.png`),fullPage:true});
+ const act=await p.evaluate(async()=>{const r=[],Z=t=>new Promise(k=>setTimeout(k,t));document.querySelectorAll('details').forEach(d=>d.classList.contains('menu')||(d.open=true));
+  for(const v of document.querySelectorAll('.viz-panel')){const c=[...v.querySelectorAll('button,input,select')];if(!c.length)r.push('no control in '+v.id);for(const s of v.querySelectorAll('input[type=range]')){const o=s.value;for(const x of[s.min,s.max,(+s.min + +s.max)/2,o]){s.value=x;s.dispatchEvent(new Event('input',{bubbles:true}));await Z(5)}}
+   for(const s of v.querySelectorAll('select'))for(const o of s.options){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));s.dispatchEvent(new Event('input',{bubbles:true}))}
+   for(const b of v.querySelectorAll('button')){if(b.textContent==='Next'){for(let i=0;i<60&&!b.disabled;i++){b.click();await Z(3)}}else if(!b.disabled){b.click();await Z(20);if(b.textContent==='Pause')b.click()}}
+   const t=v.innerText;if(/\bNaN\b|\bundefined\b|Infinity/.test(t))r.push('bad value shown in '+v.id+': '+t.match(/.{0,30}(NaN|undefined|Infinity).{0,20}/)[0])}
+  for(const q of document.querySelectorAll('.quiz-box')){const o=[...q.querySelectorAll('.quiz-opt')];for(const b of o){b.click();const f=q.querySelector('.quiz-feedback');if(f.innerText.length<15)r.push('no feedback in '+q.id);if((b.dataset.correct==='true')!==f.classList.contains('ok'))r.push('wrong verdict in '+q.id)}}
+  document.querySelectorAll('.fc-card').forEach(c=>{c.click();if(c.getAttribute('aria-pressed')!=='true')r.push('card did not flip')});document.querySelectorAll('.fc-back').forEach(c=>{if(c.scrollHeight>c.clientHeight+3)r.push('card text too long: '+c.textContent.slice(0,40))});document.querySelectorAll('.fc-card').forEach(c=>c.click());document.querySelectorAll('.ct-btn').forEach(b=>b.click());await Z(300);return r});
+ act.forEach(say);(await layout()).forEach(m=>say('after use: '+m));await p.screenshot({path:path.join(OUT,`${name}-${w}-used.png`),fullPage:true});await p.close()};
+const jobs=pages.flatMap(n=>[[n,1440],[n,390]]);await Promise.all([0,1,2,3].map(async()=>{while(jobs.length){const j=jobs.shift(),br=await P.launch({executablePath:CH,args:['--no-sandbox','--disable-dev-shm-usage']});try{await one(br,...j)}catch(e){bad.push(`[${j}] ${e.message}`)}await br.close()}}));
+console.log(bad.length?[...new Set(bad)].join('\n'):`ok: ${pages.length} page(s), two widths, every control pressed`);process.exitCode=bad.length?1:0})();

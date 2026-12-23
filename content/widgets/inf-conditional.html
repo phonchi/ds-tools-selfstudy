@@ -1,0 +1,26 @@
+<div id="inf-conditional-controls" class="controls"></div>
+<div id="inf-conditional-chart"></div><div id="inf-conditional-detail"></div>
+<p class="status" id="inf-conditional-summary" aria-live="polite"></p>
+<script>(()=>{
+const chart='inf-conditional-chart', summary=DS.$('inf-conditional-summary');
+function draw(value){
+
+const low=[[0,.25],[1,.5],[2,.25]], high=[[4,.25],[5,.5],[6,.25]];
+const p=DS.plot(chart,{x:[-.5,6.5],y:[0,.55],xlabel:'Recorded value (simulated)',ylabel:'Probability'});
+for(const [x,y] of low) p.bar(x-.3,x+.3,y*(1-value),{color:DS.C.blue});
+for(const [x,y] of high) p.bar(x-.3,x+.3,y*value,{color:DS.C.green});
+const mean=1+4*value;
+p.vline(1,{color:DS.C.blue,dash:'5 4',text:'Low mean',ty:30});
+p.vline(5,{color:DS.C.green,dash:'5 4',text:'High mean',anchor:'end',ty:48});
+p.vline(mean,{color:DS.C.red,text:'Overall',ty:70});
+const detail=DS.plot('inf-conditional-detail',{x:[0,1],y:[0,5],xlabel:'High group probability',ylabel:'Variance'});
+detail.line(DS.range(0,1,101).map(t=>[t,0.5+16*t*(1-t)]),{color:DS.C.blue});
+detail.hline(.5,{text:'Within variance',color:DS.C.green});
+detail.dots([[value,.5+16*value*(1-value)]],{color:DS.C.red,r:6});
+detail.vline(value,{dash:'4 4',color:DS.C.muted});
+summary.textContent='Overall mean = '+DS.fmt(mean)+'; within variance = 0.5; between variance = '+DS.fmt(16*value*(1-value))+'. Bar heights show joint probability of group and value. The dashed means stay fixed while the solid overall mean moves.';
+
+}
+DS.slider('inf-conditional-controls',{label:'High group probability',min:0,max:1,step:0.05,value:0.5,on:draw});
+draw(0.5);
+})()</script>

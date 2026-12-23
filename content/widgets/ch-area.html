@@ -1,0 +1,7 @@
+<div id="ch-area-v"></div><div id="ch-area-c"></div><div class="status" id="ch-area-st" aria-live="polite"></div>
+<script>(()=>{const f=x=>Math.exp(-(((x-170)/8)**2)/2)/(8*Math.sqrt(2*Math.PI)),I=(a,b)=>{const n=400,h=(b-a)/n;let s=0;for(let i=0;i<n;i++)s+=f(a+(i+.5)*h);return s*h};
+let a=162,b=178,w=8;function go(){const lo=Math.min(a,b),hi=Math.max(a,b),p=DS.plot('ch-area-v',{x:[142,198],y:[0,.056],xlabel:'height in cm (simulated)',ylabel:'density',h:290,label:'Density of heights with the area between a and b shaded'});
+for(let x=142;x<198-1e-9;x+=w){const e=Math.min(198,x+w),d=I(x,e)/(e-x);p.bar(x,e,d,{color:DS.C.blue,opacity:.22})}
+const pts=DS.range(142,198,200).map(x=>[x,f(x)]);if(hi>lo)p.area(DS.range(lo,hi,80).map(x=>[x,f(x)]),{color:DS.C.gold,opacity:.55});p.line(pts,{color:DS.C.blue});p.vline(lo,{color:DS.C.amber,text:'a',anchor:'end'});p.vline(hi,{color:DS.C.amber,text:'b'});
+DS.$('ch-area-st').innerHTML=hi===lo?'The interval has no width, so the area is <b>0</b>. One exact value has probability zero.':`The shaded area is <b>${(100*I(lo,hi)).toFixed(1)}%</b>: the probability of a height between ${lo} and ${hi} cm. The bars have width ${w} cm.`}
+DS.slider('ch-area-c',{label:'a',min:146,max:194,step:1,value:a,on:v=>{a=v;go()}});DS.slider('ch-area-c',{label:'b',min:146,max:194,step:1,value:b,on:v=>{b=v;go()}});DS.slider('ch-area-c',{label:'width of the bars',min:1,max:3,step:1,value:3,fmt:v=>[2,4,8][v-1]+' cm',on:v=>{w=[2,4,8][v-1];go()}});go()})()</script>

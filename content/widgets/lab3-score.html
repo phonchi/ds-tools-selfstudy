@@ -1,0 +1,25 @@
+<div id="lab3-score-controls" class="controls"></div><div id="lab3-score-chart"></div><div id="lab3-score-table"></div><div id="lab3-score-status" class="status" aria-live="polite"></div>
+<script>(()=>{const names=['duplicate','absent','negative','imbalance','zero_run','partial_null'];
+const truth=new Set(['duplicate','imbalance','zero_run']), selected=new Set(), baseline=new Set();
+const controls=DS.$('lab3-score-controls');
+function draw(){
+ const rows=names.map(n=>[n,truth.has(n)?'planted':'not planted',selected.has(n)?'reported':'-',baseline.has(n)?'reported':'-']);
+ DS.table('lab3-score-table',['Class','Answer','You, mystery file','You, original'],rows);
+ const found=names.filter(n=>truth.has(n)&&selected.has(n)).length;
+ const missed=truth.size-found, falseChallenge=names.filter(n=>!truth.has(n)&&selected.has(n)).length;
+ const falseBaseline=baseline.size;
+ const p=DS.plot('lab3-score-chart',{x:[0,4],y:[0,7],ylabel:'Classes',xticks:[.5,1.5,2.5,3.5],xfmt:x=>['Found','Missed','False: mystery','False: original'][Math.floor(x)],label:'Counts for scoring the simulated investigation'});
+ [found,missed,falseChallenge,falseBaseline].forEach((v,i)=>{
+ p.bar(i+.15,i+.85,v,{color:i===0?DS.C.green:DS.C.amber});
+ p.text(i+.5,v,String(v),{anchor:'middle',dy: -5,size:17});
+ });
+ DS.$('lab3-score-status').textContent='Score = '+found+' found - '+falseChallenge+' false on the mystery file - '+falseBaseline+' false on the original = '+(found-falseChallenge-falseBaseline)+'. Missed: '+missed+'.';
+}
+function add(group,n,set){
+ const label=document.createElement('label');label.style.display='block';
+ const input=document.createElement('input');input.type='checkbox';
+ input.onchange=()=>{if(input.checked)set.add(n);else set.delete(n);draw()};
+ label.append(input,document.createTextNode(' '+group+': '+n));controls.append(label);
+}
+names.forEach(n=>add('Mystery file',n,selected));names.forEach(n=>add('Original',n,baseline));draw()
+})()</script>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheatsheet | Claim, Check, Ship</title><meta name="description" content="Commands, patterns and checks from all seven weeks on one page.">
+<meta property="og:title" content="Cheatsheet"><meta property="og:description" content="Commands, patterns and checks from all seven weeks on one page."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a3c78'/%3E%3Cpath d='M8 17l5 5L24 10' stroke='%23e2b55a' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script>MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','template']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Serif:wght@600;700;900&display=swap" rel="stylesheet">
+<style>/* Colours of opencode-math-workshop: warm paper, cream cards, indigo titles, a little terracotta. Each page adds a pale wash of its own two tints. */
+:root{--ink:#1b1b2b;--ink-2:#4a4a5e;--paper:#f6f2e9;--card:#fffdf8;--sand:#f1ebdd;--red:#ab4733;--blue:#2a3c78;--green:#1a6247;--amber:#8a5d0b;--gold:#e2b55a;--purple:#6b4a86;--muted:#6b675f;--line:#ded6c6;--code:#23232e;--code-fg:#d8d5cc;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--serif:'Noto Serif',Georgia,serif;--sans:'Noto Sans',system-ui,sans-serif;--measure:84ch}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{font:17px/1.75 var(--sans);background:var(--paper);color:var(--ink);text-wrap:pretty}
+a{color:var(--blue);text-underline-offset:.2em}a:hover{color:var(--red)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #7b8fc9;outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:300;background:#fff;padding:.5rem 1rem}
+.topbar{position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:.55rem 1.4rem;background:rgba(246,242,233,.92);backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid var(--line)}
+.brand{font:700 1rem var(--serif);color:var(--ink);text-decoration:none}.brand:hover{color:var(--red)}
+.menu summary{list-style:none;cursor:pointer;font:600 .82rem var(--mono);padding:.35rem .8rem;border:1px solid var(--line);background:var(--card);border-radius:20px}.menu summary:hover{border-color:var(--blue);color:var(--blue)}.menu summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;right:1rem;top:3.2rem;width:min(1060px,calc(100vw - 2rem));max-height:78vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(27,27,43,.13);padding:1.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem}
+.menu-panel p{font:700 .85rem var(--serif);color:var(--green);margin-bottom:.4rem}.menu-panel a{display:block;font-size:.88rem;line-height:1.4;padding:.28rem 0;text-decoration:none}.menu-panel a[aria-current]{font-weight:700;color:var(--red)}
+.progress{position:sticky;top:0;z-index:201;height:3px;margin-top:-3px}.progress i{display:block;height:3px;width:0;background:var(--red);opacity:.75}
+.hero{position:relative;overflow:hidden;max-width:1240px;margin:1.6rem auto 0;border:1px solid var(--line);border-radius:16px;padding:4.5rem 1.5rem;text-align:center;background:var(--card);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 5%,var(--card)),color-mix(in srgb,var(--hero-b) 4%,var(--card)))}
+.hero.home{padding:6.5rem 1.5rem 5.5rem}
+.hero-content{position:relative;max-width:900px;margin:auto}
+.kicker{font:600 .92rem var(--mono);color:var(--ink-2);margin-bottom:.9rem}
+.hero h1{font:900 clamp(2.1rem,5.2vw,3.7rem)/1.15 var(--serif);text-wrap:balance;margin-bottom:1.1rem}
+.subtitle{font-size:clamp(1rem,2vw,1.2rem);color:var(--ink-2);max-width:62ch;margin:0 auto 1.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}.facts span{font:600 .82rem var(--mono);padding:.35rem .9rem;border-radius:8px;background:rgba(255,253,248,.75);border:1px solid var(--line);color:var(--ink-2)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero.has-art{display:grid;grid-template-columns:minmax(0,560px) minmax(0,500px);justify-content:center;align-items:center;gap:3rem;padding:3.6rem 2rem;text-align:left}.hero.has-art h1{font-size:clamp(2rem,3.9vw,3.2rem)}.hero.has-art .subtitle{margin-left:0}.hero.has-art .facts{justify-content:flex-start}
+.hero-art{position:relative;display:block;width:100%;height:auto;font-family:var(--sans)}.hero-art .mono{font-family:var(--mono)}
+.hk{animation:hk .5s ease-out both}@keyframes hk{from{opacity:0}to{opacity:1}}.hero-art a{text-decoration:none}.hero-art a .ring{opacity:0;transition:opacity .15s}.hero-art a:hover .ring,.hero-art a:focus-visible .ring{opacity:1}.hero-art a:focus-visible{outline:none}
+@media(max-width:1290px){.hero{margin:1.2rem 1.2rem 0}}@media(max-width:1020px){.hero.has-art{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:1.6rem;padding:2.8rem 1.1rem 2.2rem}.hero.has-art .subtitle{margin:0 auto 1.4rem}.hero.has-art .facts{justify-content:center}.hero-art{max-width:480px}}
+.container{max-width:920px;margin:auto;padding:2.6rem 1.5rem 4rem}
+.container p,.container li{max-width:var(--measure)}
+section{position:relative;padding:2.4rem 0;border-top:1px solid var(--line)}section::before{content:"";position:absolute;top:-1px;left:0;width:56px;height:2px;background:var(--red)}.toc+section,main>section:first-child{border-top-color:transparent;margin-top:1.4rem}main>p+section{margin-top:2.2rem}
+.section-number{font:600 .82rem var(--mono);color:var(--green);margin-bottom:.35rem}
+h2{font:700 clamp(1.45rem,3vw,1.95rem)/1.3 var(--serif);margin-bottom:1.1rem;text-wrap:balance}
+h3{font:700 1.24rem/1.4 var(--serif);color:var(--blue);margin:2rem 0 .7rem}h4{font:700 1.05rem/1.45 var(--serif);margin:1.2rem 0 .5rem}
+p{margin-bottom:1rem}ul,ol{margin:0 0 1.1rem 1.4rem}li{margin-bottom:.35rem}li>p{margin-bottom:.4rem}
+blockquote{margin:1.2rem 0;padding:.2rem 1.4rem;font:600 1.12rem/1.6 var(--serif);color:var(--blue)}
+code{font:.9em var(--mono);background:rgba(222,214,198,.42);color:var(--blue);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{font:.84rem/1.65 var(--mono);overflow-x:auto;tab-size:4}pre code{all:unset;font:inherit}
+.math{overflow-x:auto;overflow-y:hidden;margin:.6rem 0 1.1rem}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.study-guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.8rem;margin-bottom:1.4rem}.study-guide>:last-child{margin-bottom:0}.study-guide h3:first-child{margin-top:0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.8rem}.toc-title{font:700 1.02rem var(--serif);color:var(--green);margin-bottom:.6rem}
+.toc ol{list-style:none;counter-reset:t;margin:0;columns:2;column-gap:2.4rem}.toc li{counter-increment:t;break-inside:avoid;font-size:.95rem;line-height:1.45;padding:.22rem 0 .22rem 2.1rem;position:relative;margin:0}.toc li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;font:600 .78rem/1.8 var(--mono);color:var(--muted)}
+.toc a{text-decoration:none}.toc em{font:600 .72rem var(--mono);margin-left:.5rem;color:var(--muted);white-space:nowrap}.toc em.tg-mon{color:var(--red)}.toc em.tg-wed{color:var(--green)}
+.rail{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:90;max-height:84vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:0 6px 22px rgba(0,0,0,.09)}
+.rail a{display:flex;align-items:center;font-size:.8rem;line-height:1.3;padding:4px 8px;border-radius:7px;text-decoration:none;color:var(--ink)}.rail b{font:600 .7rem var(--mono)}.rail span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s}.rail:hover span,.rail:focus-within span{max-width:270px;padding-left:.6rem}.rail a.on{background:rgba(171,71,51,.11);color:var(--red);font-weight:700}
+@media(max-width:1240px){.rail{display:none}}
+.code{margin:1.1rem 0;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.code figcaption{display:flex;justify-content:space-between;align-items:center;background:#2c2c39;color:#cfcabd;font:600 .78rem var(--mono);padding:.4rem .5rem .4rem 1rem}
+.copy{border:1px solid #55556b;background:none;color:#ebe8e0;font:600 .74rem var(--mono);border-radius:6px;padding:.25rem .7rem}.copy:hover{background:#3b3b52}
+.code>pre{background:var(--code);color:var(--code-fg);padding:.95rem 1.1rem}.l-prompt{white-space:pre-wrap!important;overflow-wrap:anywhere}
+.kw{color:#e0a3b4}.fn{color:#8fc7e0}.num{color:#bdb2e2}.str{color:#e3c273}.com{color:#a09dad;font-style:italic}.ins{color:#8ec392}.del{color:#e59a8a}
+.out{position:relative;padding:.75rem 1.1rem .85rem}.out pre{color:var(--ink)}.out-tag{display:block;font:700 .74rem var(--mono);color:var(--green);margin-bottom:.25rem}.out.err .out-tag{color:var(--red)}
+.term-out{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0}
+.figsvg{padding:.6rem 1rem;text-align:center}.figsvg svg{max-width:100%;height:auto}
+.x-scroll{overflow-x:auto;margin:1rem 0 1.3rem}
+.cmp-table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.5;background:var(--card);border-radius:10px;overflow:hidden}.cmp-table th{background:var(--sand);color:var(--ink);border-bottom:1px solid var(--line);text-align:left;padding:.6rem .85rem}.cmp-table td{padding:.6rem .85rem;border-bottom:1px solid var(--line);vertical-align:top}.cmp-table td:first-child{font-weight:600}
+.info-box{position:relative;margin:1.7rem 0 1.4rem;padding:1.3rem 1.4rem .6rem;border:1px solid var(--c,var(--blue));background:var(--b,#f0f1f6);border-radius:12px}.info-label{position:absolute;top:-.8rem;left:1rem;background:var(--c,var(--blue));color:#fff;font:700 .78rem/1.5rem var(--mono);padding:0 .75rem;border-radius:6px}
+.info-box.warm{--c:var(--amber);--b:#fbf4e3}.info-box.green{--c:var(--green);--b:#eff5ee}.info-box.purple{--c:var(--purple);--b:#f5f0f5}.info-box.thm{--c:#4a4568;--b:var(--card)}.info-box.proof{--c:var(--muted)}
+.box-title{font-weight:700}
+.reveal{margin:1.2rem 0;border:1.5px dashed var(--red);border-radius:12px;background:var(--card)}.reveal.qa,.reveal.deep{border:1px solid var(--line)}
+.reveal>summary{cursor:pointer;padding:.9rem 1.2rem;font-weight:600;line-height:1.55;max-width:90ch;list-style-position:outside;margin-left:1.2rem}.rv-tag{font:700 .78rem var(--mono);color:var(--red);margin-right:.7rem}.qa .rv-tag,.deep .rv-tag{color:var(--blue)}.rv-hint{display:block;font:400 .78rem var(--mono);color:var(--muted)}.reveal[open] .rv-hint{display:none}.rv-body{padding:.2rem 1.4rem .6rem;border-top:1px solid var(--line);padding-top:1rem}
+.exercise{margin:1.4rem 0;padding:1.2rem 1.4rem .7rem;background:var(--card);border:1px solid var(--line);border-radius:12px}.ex-label{font:700 .8rem var(--mono);color:var(--amber)}.exercise h4{margin-top:.2rem}.sol summary{cursor:pointer;font:600 .86rem var(--mono);color:var(--green);margin-bottom:.8rem}
+.steps ol{list-style:none;counter-reset:s;margin-left:0}.steps ol>li{counter-increment:s;position:relative;padding-left:3rem;margin-bottom:1.1rem;max-width:none}.steps ol>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--green);color:#fff;font:700 .92rem/2rem var(--mono);text-align:center}.steps ol ul{list-style:disc}
+.ct-bar{display:flex;gap:.3rem;flex-wrap:wrap}.ct-btn{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--card);font:600 .8rem var(--mono);padding:.45rem 1rem;color:var(--muted)}.ct-btn.active{background:#2c2c39;color:#fff}.ct-panel{display:none}.ct-panel.active{display:block}.ct-panel>.code:first-child{margin-top:0;border-top-left-radius:0}.code-tabs{margin:1.2rem 0}
+.quiz-box{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1.5px solid var(--blue);border-radius:12px}.quiz-label{font:700 .82rem var(--mono);color:var(--red);margin-bottom:.5rem}.quiz-q{font-weight:500}.quiz-options{display:flex;flex-direction:column;gap:.5rem}
+.quiz-opt{display:flex;gap:.7rem;text-align:left;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);line-height:1.5;font-size:.96rem}.quiz-opt:hover{border-color:var(--blue)}.opt-letter{font:700 .9rem/1.6 var(--mono);color:var(--blue)}.quiz-opt.correct{background:#e6f0e6;border-color:var(--green)}.quiz-opt.wrong{background:#f8e6df;border-color:var(--red)}
+.quiz-feedback{display:none;margin-top:.8rem;padding:.75rem 1rem;border-radius:9px;font-size:.95rem;line-height:1.6}.quiz-feedback.ok{display:block;background:#e6f0e6;color:#154f3a}.quiz-feedback.no{display:block;background:#f8e6df;color:#7a2015}
+.viz-panel{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px rgba(60,45,10,.06)}.viz-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;margin-bottom:.7rem}.viz-head h4{margin:0}.viz-tag{font:700 .78rem var(--mono);color:var(--green)}.viz-cap{font-size:.92rem;color:var(--ink-2);margin-top:.8rem}.viz-cap p:last-child{margin:0}
+.viz-panel svg{display:block;width:100%;height:auto;max-width:100%}.viz-panel svg text{font-family:var(--sans)}.viz-panel svg .mono{font-family:var(--mono)}
+.viz-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.2rem;align-items:start}.viz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.9rem}
+.btn{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .84rem var(--mono);padding:.48rem 1rem;border-radius:8px}.btn:hover{background:#eceef5}.btn.main{background:var(--green);border-color:var(--green);color:#fff}.btn.main:hover{background:#154f3a}.btn.on{background:var(--blue);color:#fff}.btn:disabled{opacity:.42;cursor:not-allowed}
+.status{margin-top:.8rem;min-height:3.1rem;padding:.7rem 1rem;border-radius:9px;background:var(--sand);color:var(--ink);font-size:.93rem;line-height:1.55}.status b{color:var(--blue)}.status code{background:rgba(255,253,248,.8)}
+.slider{display:grid;grid-template-columns:minmax(7rem,auto) 1fr minmax(3.5rem,auto);gap:.8rem;align-items:center;font-size:.92rem;margin:.55rem 0}.slider input{width:100%;accent-color:var(--green);height:1.6rem}.slider output{font:700 .9rem var(--mono);color:var(--red);text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:.7rem 0}.tile{background:var(--paper);border-radius:9px;padding:.55rem .8rem;font-size:.82rem;color:var(--muted);line-height:1.4}.tile b{display:block;font:700 1.35rem/1.4 var(--mono);color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.86rem;margin:.5rem 0}.legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.4rem;vertical-align:-.1rem}
+.mini{border-collapse:collapse;font:.8rem/1.5 var(--mono);width:100%}.mini th{background:#e9ebf2;color:var(--blue);text-align:left;padding:.3rem .55rem}.mini td{padding:.28rem .55rem;border-bottom:1px solid var(--line);transition:background .25s}.mini .hi td,.mini td.hi{background:#f8e8bf}.mini .good td,.mini td.good{background:#dfeee0}.mini .bad td,.mini td.bad{background:#f5dbd2}.mini .dim td,.mini td.dim{opacity:.35}
+.fc-controls{display:flex;gap:.6rem;margin:.4rem 0 1.1rem}.fc-controls button{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .82rem var(--mono);border-radius:8px;padding:.4rem 1rem}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem}.fc-card{border:0;background:none;perspective:900px;height:190px}.fc-inner{display:block;position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.fc-card[aria-pressed=true] .fc-inner{transform:rotateY(180deg)}.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;border-radius:12px;backface-visibility:hidden;overflow:auto}.fc-front{background:#e6e9f3;border:1px solid #c9cfe3;color:var(--blue);font:700 1.05rem/1.4 var(--serif)}.fc-front code{background:rgba(255,253,248,.7)}.fc-back{display:block;background:var(--card);border:1.5px solid var(--green);transform:rotateY(180deg);font-size:.88rem;line-height:1.5;text-align:left}.fc-hint{font:400 .74rem var(--mono);color:#59648f;margin-top:.7rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}.pager a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;text-decoration:none;font-weight:700}.pager a:hover{border-color:var(--blue)}.pager small{display:block;font:600 .8rem var(--mono);color:var(--muted)}.pager .nx{grid-column:2;text-align:right}
+footer{background:var(--sand);border-top:1px solid var(--line);color:var(--ink-2);font-size:.88rem;text-align:center;padding:2rem 1.5rem}footer a{color:var(--blue)}
+.weekmap{display:grid;margin:1.4rem 0}.weekmap .wk{display:grid;grid-template-columns:118px 1fr auto;gap:1.4rem;align-items:center;padding:1.05rem 0;border-top:1px solid var(--line)}.weekmap .wk:last-child{border-bottom:1px solid var(--line)}
+.wk-t{position:relative;display:block;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 6%,var(--card)));padding:7px 7px 5px;transition:transform .2s}.wk:hover .wk-t{transform:scale(1.04)}.wk-t .hero-art{display:block;width:100%}.wk small{display:block;font:600 .78rem var(--mono);color:var(--green)}
+.wk h4{margin:0 0 .15rem;font-size:1.22rem;line-height:1.35}.wk p{margin:0;font-size:.94rem;line-height:1.55;color:var(--ink-2)}.wk-l{display:flex;flex-direction:column;gap:.35rem}.wk-l a{font:600 .82rem var(--mono);white-space:nowrap;border:1.5px solid var(--blue);border-radius:8px;padding:.32rem .8rem;text-align:center;text-decoration:none}.wk-l a.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}.exhibits p{grid-column:1/-1;margin:0}.ex-q{font:600 1.32rem/1.45 var(--serif)}.ex-q b{color:var(--green)}.ex-d{color:var(--ink-2);font-size:.97rem}
+.exhibits a{display:grid;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}.exhibits a:hover{border-color:var(--blue);transform:translateY(-2px)}.exhibits small{font:600 .78rem var(--mono);color:var(--green)}.exhibits a>b{font:700 1.62rem/1.35 var(--mono);color:var(--green);letter-spacing:-.03em}.exhibits span{font-size:.9rem;line-height:1.45;color:var(--ink-2)}.exhibits small.bad{margin-top:.8rem;padding-top:.75rem;border-top:1.5px dashed var(--line)}.exhibits .bad{color:var(--red)!important}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.4rem}.loop div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;font-size:.91rem;line-height:1.55}.loop b{display:block;font:700 .86rem var(--mono);color:var(--red);margin-bottom:.4rem}
+.cks{margin:1.4rem 0}.ck{display:grid;grid-template-columns:8.4rem 1fr;gap:1.6rem;position:relative;padding-bottom:1.3rem}.ck-d{font:700 1.12rem/1.4 var(--serif);text-align:right;padding-top:.75rem}.ck-d small{display:block;font:600 .76rem var(--mono);color:var(--green)}.ck::before{content:"";position:absolute;left:9.2rem;top:0;bottom:0;width:2px;background:var(--line)}.ck::after{content:"";position:absolute;left:calc(9.2rem - 6px);top:1.25rem;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.ck-p{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;padding-left:.7rem}.ck-p a{border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 5%,var(--card)));color:var(--ink-2);border-radius:12px;padding:1rem 1.15rem;text-decoration:none;font-size:.9rem;line-height:1.5;transition:transform .2s}.ck-p a:hover{transform:translateY(-2px)}.ck-p b{display:block;font:700 1.06rem/1.4 var(--serif);color:var(--hero-a);margin-bottom:.15rem}
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);column-gap:2.4rem;margin:1.2rem 0}.shelf a{display:grid;grid-template-columns:12px 1fr auto;column-gap:.8rem;padding:.8rem 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);line-height:1.5}.shelf a::before{content:"";width:12px;height:12px;border-radius:3px;margin-top:.45rem;background:color-mix(in srgb,var(--hero-a) 55%,var(--card));grid-row:1/3}.shelf b{font:700 1.02rem/1.55 var(--serif);color:var(--blue)}.shelf a:hover b{color:var(--red)}.shelf small{font:600 .78rem/1.9 var(--mono);color:var(--muted)}.shelf span{grid-column:2/4;grid-row:2;font-size:.89rem;color:var(--ink-2)}
+@media(max-width:760px){body{font-size:16px}.container{padding:1.6rem 1rem 3rem}.toc ol{columns:1}.toc em{display:none}.viz-grid,.viz-two{grid-template-columns:minmax(0,1fr)}.viz-panel,.quiz-box,.exercise,.info-box,.study-guide,.toc{padding-left:1rem;padding-right:1rem}.slider{grid-template-columns:1fr auto}.slider input{grid-column:1/-1;grid-row:2}.weekmap .wk{grid-template-columns:88px 1fr;gap:.8rem 1rem}.wk-l{grid-column:1/-1;flex-direction:row}.wk-l a{flex:1;padding:.6rem}.exhibits,.shelf,.ck-p{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.ck{grid-template-columns:minmax(0,1fr);gap:.6rem;padding-left:1.6rem}.ck-d{text-align:left;padding:0}.ck-p{padding:0}.ck::before{left:6px}.ck::after{left:0;top:1.3rem}.btn{min-height:44px}.hero{margin:.8rem .8rem 0;padding:3.6rem 1.1rem 3rem}}
+@media(prefers-reduced-motion:reduce){.hk{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.hk{animation:none}.hero-art{display:none}.topbar,.rail,.progress,.controls,.fc-controls,.pager{display:none}.hero{color:#000;background:none}}
+
+mjx-container.wide:not([display]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}mjx-container[display]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container{position:relative}mjx-container>mjx-assistive-mml{max-width:100%;left:0}main{overflow-x:clip}
+</style></head><body><script>/* Shared widget library. Everything a widget needs hangs off DS; see AUTHORING.md. */
+const DS=(()=>{
+const C={ink:'#1b1b2b',blue:'#2a3c78',red:'#ab4733',green:'#1a6247',amber:'#b9791a',gold:'#e2b55a',purple:'#75518f',muted:'#6b675f',line:'#ded6c6',paper:'#f6f2e9',card:'#fffdf8'};
+const $=id=>document.getElementById(id);
+/* deterministic random numbers (mulberry32 + Box-Muller) */
+function rng(seed){let a=seed>>>0,spare=null;const u=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const n=(m=0,s=1)=>{if(spare!==null){const v=spare;spare=null;return m+s*v}const r=Math.sqrt(-2*Math.log(1-u())),t=2*Math.PI*u();spare=r*Math.sin(t);return m+s*r*Math.cos(t)};
+ const int=(lo,hi)=>lo+Math.floor(u()*(hi-lo+1));const shuffle=x=>{x=x.slice();for(let i=x.length-1;i>0;i--){const j=int(0,i);[x[i],x[j]]=[x[j],x[i]]}return x};
+ return Object.assign(()=>u(),{u,n,int,shuffle,pick:x=>x[int(0,x.length-1)],exp:(rate=1)=>-Math.log(1-u())/rate,normals:k=>Array.from({length:k},()=>n())})}
+const sum=x=>x.reduce((a,b)=>a+b,0),mean=x=>sum(x)/x.length,sd=x=>{const m=mean(x);return Math.sqrt(sum(x.map(v=>(v-m)**2))/(x.length-1))};
+const quantile=(x,q)=>{x=x.slice().sort((a,b)=>a-b);const h=(x.length-1)*q,i=Math.floor(h);return x[i]+(h-i)*((x[i+1]??x[i])-x[i])};
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0}):'n/a';
+const range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const NS='http://www.w3.org/2000/svg';
+function el(parent,tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function svg(target,w=640,h=300,label=''){const t=typeof target==='string'?$(target):target;t.innerHTML='';const s=el(null,'svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});t.appendChild(s);return s}
+function ticks(a,b,n=5){const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(k=>k*p>=s*.999)*p,r=[];for(let v=Math.ceil(a/m-1e-9)*m;v<=b+m*1e-6;v+=m)r.push(+v.toPrecision(12));return r}
+/* plot(target,{x:[a,b],y:[a,b],xlabel,ylabel,label,w,h,xlog,ylog,xticks,yticks,xfmt,yfmt}) */
+function plot(target,o){const w=o.w||640,h=o.h||300,L=o.left||58,R=16,TP=o.top||16,B=o.xlabel?46:28,s=svg(target,w,h,o.label||o.ylabel||'chart');
+ const mk=(d,log,a,b)=>{const f=log?Math.log10:v=>v,[p,q]=d.map(f);return v=>a+(f(v)-p)/(q-p)*(b-a)};const X=mk(o.x,o.xlog,L,w-R),Y=mk(o.y,o.ylog,h-B,TP);
+ const pw=(a,b)=>{const r=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)r.push(10**e);return r};
+ const g=el(s,'g');(o.yticks||(o.ylog?pw(...o.y):ticks(...o.y,4))).forEach(v=>{el(g,'line',{x1:L,x2:w-R,y1:Y(v),y2:Y(v),stroke:C.line});el(g,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:C.muted},o.yfmt?o.yfmt(v):fmt(v,4))});
+ (o.xticks||(o.xlog?pw(...o.x):ticks(...o.x,6))).forEach(v=>el(g,'text',{x:X(v),y:h-B+18,'text-anchor':'middle','font-size':12,fill:C.muted},o.xfmt?o.xfmt(v):fmt(v,4)));
+ el(g,'line',{x1:L,x2:w-R,y1:h-B,y2:h-B,stroke:C.muted});if(o.xlabel)el(g,'text',{x:(L+w-R)/2,y:h-6,'text-anchor':'middle','font-size':13,fill:C.ink},o.xlabel);if(o.ylabel)el(g,'text',{x:14,y:(TP+h-B)/2,'text-anchor':'middle','font-size':13,fill:C.ink,transform:`rotate(-90 14 ${(TP+h-B)/2})`},o.ylabel);
+ const layer=el(s,'g'),path=p=>p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');
+ return{svg:s,layer,X,Y,w,h,L,B,clear(){layer.innerHTML=''},
+  line:(p,a={})=>p.length?el(layer,'path',{d:path(p),fill:'none',stroke:a.color||C.blue,'stroke-width':a.width||2.2,'stroke-dasharray':a.dash||'none','stroke-linejoin':'round',opacity:a.opacity??1}):null,
+  area:(p,a={})=>el(layer,'path',{d:path(p)+`L${X(p.at(-1)[0])} ${Y(a.base??o.y[0])}L${X(p[0][0])} ${Y(a.base??o.y[0])}Z`,fill:a.color||C.blue,opacity:a.opacity??.2}),
+  dots:(p,a={})=>p.map(q=>el(layer,'circle',{cx:X(q[0]),cy:Y(q[1]),r:a.r||4,fill:a.color||C.blue,opacity:a.opacity??.8,stroke:a.stroke||'none'})),
+  bar:(x0,x1,y,a={})=>el(layer,'rect',{x:Math.min(X(x0),X(x1))+.5,y:Math.min(Y(y),Y(a.base??o.y[0])),width:Math.max(0,Math.abs(X(x1)-X(x0))-1),height:Math.abs(Y(y)-Y(a.base??o.y[0])),fill:a.color||C.blue,opacity:a.opacity??.85}),
+  vline:(x,a={})=>{el(layer,'line',{x1:X(x),x2:X(x),y1:TP,y2:h-B,stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:X(x)+(a.anchor==='end'?-6:6),y:a.ty||TP+12,'text-anchor':a.anchor||'start','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  hline:(y,a={})=>{el(layer,'line',{x1:L,x2:w-R,y1:Y(y),y2:Y(y),stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:w-R-4,y:Y(y)-6,'text-anchor':'end','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  text:(x,y,t,a={})=>el(layer,'text',{x:X(x)+(a.dx||0),y:Y(y)+(a.dy||0),'text-anchor':a.anchor||'start','font-size':a.size||12.5,'font-weight':a.weight||600,fill:a.color||C.ink},t)}}
+function hist(x,a,b,k){const c=Array(k).fill(0);x.forEach(v=>{const i=Math.floor((v-a)/(b-a)*k);if(i>=0&&i<k)c[i]++;else if(v===b)c[k-1]++});return c.map((n,i)=>({x0:a+(b-a)*i/k,x1:a+(b-a)*(i+1)/k,n}))}
+/* stepper(rootId,{frames,draw(frame,i),delay,labels}): builds Play / Back / Next / Reset and a status line (frame.say, HTML) */
+function stepper(root,o){const r=typeof root==='string'?$(root):root,c=document.createElement('div');c.className='controls';c.innerHTML='<button type="button" class="btn main">Play</button><button type="button" class="btn">Back</button><button type="button" class="btn">Next</button><button type="button" class="btn">Reset</button><span class="mono" style="font:600 .82rem var(--mono);color:var(--muted)"></span>';const st=document.createElement('div');st.className='status';st.setAttribute('aria-live','polite');r.append(c,st);
+ const[p,b,n,z]=c.querySelectorAll('button'),k=c.querySelector('span');let i=0,t=null,F=o.frames;const show=()=>{o.draw(F[i],i);st.innerHTML=F[i].say||'';k.textContent=`${i+1} / ${F.length}`;b.disabled=i===0;n.disabled=i===F.length-1};const stop=()=>{clearInterval(t);t=null;p.textContent='Play'};
+ p.onclick=()=>{if(t)return stop();if(i===F.length-1)i=-1;p.textContent='Pause';const go=()=>{if(i>=F.length-1)return stop();i++;show();if(i===F.length-1)stop()};t=setInterval(go,o.delay||1500);go()};
+ n.onclick=()=>{stop();if(i<F.length-1){i++;show()}};b.onclick=()=>{stop();if(i>0){i--;show()}};z.onclick=()=>{stop();i=0;show()};show();return{set(f){stop();F=f;i=0;show()},go(j){stop();i=j;show()}}}
+/* slider(container,{label,min,max,step,value,fmt,on(v)}) returns the input */
+function slider(parent,o){const p=typeof parent==='string'?$(parent):parent,l=document.createElement('label');l.className='slider';l.innerHTML='<span></span><input type="range"><output></output>';l.firstChild.textContent=o.label;const i=l.children[1],u=l.children[2];Object.assign(i,{min:o.min,max:o.max,step:o.step||1,value:o.value});const f=o.fmt||(v=>fmt(v,3));const go=()=>{u.textContent=f(+i.value);o.on&&o.on(+i.value)};i.oninput=go;u.textContent=f(o.value);p.appendChild(l);return i}
+function button(parent,text,fn,main){const b=document.createElement('button');b.type='button';b.className='btn'+(main?' main':'');b.textContent=text;b.onclick=()=>fn(b);(typeof parent==='string'?$(parent):parent).appendChild(b);return b}
+function table(target,cols,rows,cls){(typeof target==='string'?$(target):target).innerHTML='<table class="mini"><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>`<tr class="${cls?cls(r,i)||'':''}">`+r.map(v=>`<td>${v??'<i>NULL</i>'}</td>`).join('')+'</tr>').join('')+'</tbody></table>'}
+return{C,$,rng,sum,mean,sd,quantile,fmt,range,el,svg,ticks,plot,hist,stepper,slider,button,table,typeset:e=>window.MathJax?.typesetPromise?.([e])}})();
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button,.menu-panel a');if(!t){if(!e.target.closest('.menu'))document.querySelector('.menu')?.removeAttribute('open');return}
+ if(t.matches('.quiz-opt')){const q=t.closest('.quiz-box'),ok=t.dataset.correct==='true',f=q.querySelector('.quiz-feedback');q.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('correct','wrong'));t.classList.add(ok?'correct':'wrong');f.className='quiz-feedback '+(ok?'ok':'no');f.innerHTML='<strong>'+(ok?'Correct. ':'Not quite. ')+'</strong>'+t.nextElementSibling.innerHTML;DS.typeset(f)}
+ else if(t.matches('.fc-card')){flip(t,t.getAttribute('aria-pressed')!=='true')}
+ else if(t.dataset.fc){const g=t.closest('section').querySelector('.fc-grid'),c=[...g.children];if(t.dataset.fc==='shuffle')c.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(x=>g.append(x[1]));c.forEach(x=>flip(x,t.dataset.fc==='all'))}
+ else if(t.matches('.ct-btn')){const r=t.closest('.code-tabs'),b=[...r.querySelectorAll('.ct-btn')],i=b.indexOf(t);b.forEach((x,j)=>{x.classList.toggle('active',i===j);x.setAttribute('aria-selected',i===j)});r.querySelectorAll('.ct-panel').forEach((x,j)=>x.classList.toggle('active',i===j))}
+ else if(t.matches('.copy')){const x=t.closest('.code').querySelector('pre code').textContent;try{await navigator.clipboard.writeText(x);t.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(t.closest('.code').querySelector('pre code'));getSelection().removeAllRanges();getSelection().addRange(r);t.textContent='Press Ctrl+C'}setTimeout(()=>t.textContent='Copy',1800)}});
+function flip(c,on){c.setAttribute('aria-pressed',on);c.querySelector('.fc-front').setAttribute('aria-hidden',on);c.querySelector('.fc-back').setAttribute('aria-hidden',!on)}
+document.addEventListener('DOMContentLoaded',()=>{const L=[...document.querySelectorAll('.rail a')],S=L.map(a=>document.getElementById(a.hash.slice(1))),bar=document.querySelector('.progress i');const f=()=>{const y=scrollY+innerHeight*.3;let k=0;S.forEach((s,i)=>{if(s.offsetTop<=y)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k));bar.style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'};addEventListener('scroll',f,{passive:true});f()});
+/* Inline formulas wider than their column scroll inside themselves. */
+(()=>{const fit=()=>document.querySelectorAll('mjx-container:not([display])').forEach(m=>{m.classList.remove('wide');const p=m.closest('p,li,td,summary,dd,.quiz-fb,div');if(p&&m.getBoundingClientRect().width>p.clientWidth-2&&p.clientWidth)m.classList.add('wide')});
+addEventListener('load',()=>window.MathJax?.startup?.promise?.then(()=>{fit();return document.fonts.ready}).then(()=>requestAnimationFrame(fit)));addEventListener('resize',fit);document.addEventListener('click',()=>setTimeout(fit,60))})();
+</script>
+<a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html">Claim, Check, Ship</a><details class="menu"><summary>All pages</summary><div class="menu-panel"><div><p>Start here</p><a href="index.html">Home</a><a href="first_steps.html">First steps: shell, diff and Git</a><a href="setup.html">Set up your computer</a><a href="python.html">Python refresher</a><a href="numpy_pandas.html">NumPy and pandas</a><a href="plotting.html">Plots that tell the truth</a><a href="chance.html">Chance from zero</a></div><div><p>Weekly chapters</p><a href="week1.html">Week 1: Reproducible work</a><a href="week2.html">Week 2: Working with an agent</a><a href="week3.html">Week 3: Tables and data contracts</a><a href="week4.html">Week 4: Simulation as evidence</a><a href="week5.html">Week 5: Honest models</a><a href="week6.html">Week 6: Counterexamples and proof</a><a href="week7.html">Week 7: Change points</a></div><div><p>Practice labs</p><a href="lab1.html">Lab 1: The stranger test</a><a href="lab2.html">Lab 2: One brief, five mistakes</a><a href="lab3.html">Lab 3: Sabotage and contracts</a><a href="lab4.html">Lab 4: The coverage wall</a><a href="lab5.html">Lab 5: The 98% model that knows nothing</a><a href="lab6.html">Lab 6: Break it, then prove it</a></div><div><p>Theory and reading</p><a href="inference.html">Probability and inference</a><a href="risk.html">Risk, regularisation and selection</a><a href="density_clustering.html">Density estimation and clustering</a><a href="highdim.html">High-dimensional probability</a><a href="xai.html">Explaining models</a><a href="neural.html">Neural networks in one sitting</a><a href="statistical_english.html">Reading and asking in statistical English</a></div><div><p>Optional toolbox</p><a href="cleaning.html">Cleaning and feature recipes</a><a href="tuning.html">Tuning and experiment tracking</a><a href="serving.html">Serving a model</a><a href="agent_extensions.html">MCP, skills and local models</a><a href="multi_agent.html">Several agents at once</a><a href="verification.html">The verification landscape</a><a href="finding_data.html">Colab, Kaggle and finding data</a></div><div><p>Look it up</p><a href="cheatsheet.html" aria-current=page>Cheatsheet</a></div></div></details></header><div class="progress" aria-hidden="true"><i></i></div><div class="hero has-art" style="--hero-a:#2a3550;--hero-b:#4a6680"><div class="hero-content"><div class="kicker">Look it up</div><h1><em>Cheatsheet</em></h1><p class="subtitle">Commands, patterns and checks from all seven weeks on one page.</p></div><svg class="hero-art" viewBox="0 0 480 350" role="img" aria-label="Two number lines for the filters x &gt;= 50 and x &gt; 50. They agree everywhere except at x = 50, which the first keeps and the second drops. The solver Z3 returns exactly this value."><g class="hk" style="animation-delay:0.47s"><rect x="200.0" y="50.0" width="84.0" height="214.0" rx="10" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="2" stroke-dasharray="5 5"/><text x="242.0" y="38.0" font-size="24" fill="#7f560a" text-anchor="middle" font-weight="700" xml:space="preserve">x = 50</text></g><g class="hk" style="animation-delay:0.29s"><text style="font-variant-ligatures:none" x="20.0" y="78.0" font-size="21" fill="#1b1b2b" text-anchor="start" font-weight="700" class=mono xml:space="preserve">x &gt;= 50</text><line x1="42.0" y1="108.0" x2="456.0" y2="108.0" stroke="rgba(138,116,64,0.3)" stroke-width="2"/><path d="M242.0 108.0Q352.0 108.0 453.0 108.0" fill="none" stroke="#3f659f" stroke-width="6"/><path d="M462.0 108.0L453.0 113.0L453.0 103.0Z" fill="#3f659f"/><circle cx="62.0" cy="108.0" r="7" fill="#fffdf8" stroke="rgba(27,27,43,0.45)" stroke-width="2" /><circle cx="122.0" cy="108.0" r="7" fill="#fffdf8" stroke="rgba(27,27,43,0.45)" stroke-width="2" /><circle cx="182.0" cy="108.0" r="7" fill="#fffdf8" stroke="rgba(27,27,43,0.45)" stroke-width="2" /><circle cx="242.0" cy="108.0" r="13" fill="#e2b55a" stroke="#1b1b2b" stroke-width="2.5" /><circle cx="302.0" cy="108.0" r="11" fill="#86a8d6" stroke="#fffdf8" stroke-width="2" /><circle cx="362.0" cy="108.0" r="11" fill="#86a8d6" stroke="#fffdf8" stroke-width="2" /><circle cx="422.0" cy="108.0" r="11" fill="#86a8d6" stroke="#fffdf8" stroke-width="2" /><text x="242.0" y="144.0" font-size="16" fill="#24704f" text-anchor="middle" font-weight="700" xml:space="preserve">kept</text></g><g class="hk" style="animation-delay:0.38s"><text style="font-variant-ligatures:none" x="20.0" y="184.0" font-size="21" fill="#1b1b2b" text-anchor="start" font-weight="700" class=mono xml:space="preserve">x &gt; 50</text><line x1="42.0" y1="214.0" x2="456.0" y2="214.0" stroke="rgba(138,116,64,0.3)" stroke-width="2"/><path d="M302.0 214.0Q382.0 214.0 453.0 214.0" fill="none" stroke="#3f659f" stroke-width="6"/><path d="M462.0 214.0L453.0 219.0L453.0 209.0Z" fill="#3f659f"/><circle cx="62.0" cy="214.0" r="7" fill="#fffdf8" stroke="rgba(27,27,43,0.45)" stroke-width="2" /><circle cx="122.0" cy="214.0" r="7" fill="#fffdf8" stroke="rgba(27,27,43,0.45)" stroke-width="2" /><circle cx="182.0" cy="214.0" r="7" fill="#fffdf8" stroke="rgba(27,27,43,0.45)" stroke-width="2" /><circle cx="242.0" cy="214.0" r="12" fill="#fffdf8" stroke="#ab4733" stroke-width="3.5" /><path d="M237.0 209.0L247.0 219.0" fill="none" stroke="#ab4733" stroke-width="3" stroke-linejoin="round" /><path d="M237.0 219.0L247.0 209.0" fill="none" stroke="#ab4733" stroke-width="3" stroke-linejoin="round" /><circle cx="302.0" cy="214.0" r="11" fill="#86a8d6" stroke="#fffdf8" stroke-width="2" /><circle cx="362.0" cy="214.0" r="11" fill="#86a8d6" stroke="#fffdf8" stroke-width="2" /><circle cx="422.0" cy="214.0" r="11" fill="#86a8d6" stroke="#fffdf8" stroke-width="2" /><text x="242.0" y="250.0" font-size="16" fill="#ab4733" text-anchor="middle" font-weight="700" xml:space="preserve">dropped</text></g><g class="hk" style="animation-delay:0.56s"><text x="62.0" y="286.0" font-size="15" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">47</text><text x="242.0" y="286.0" font-size="15" fill="#7f560a" text-anchor="middle" font-weight="700" xml:space="preserve">50</text><text x="422.0" y="286.0" font-size="15" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">53</text><text x="240.0" y="312.0" font-size="15" fill="rgba(27,27,43,0.72)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">Z3 finds the one difference: sat [x = 50]</text></g><text x="240.0" y="342.0" font-size="16" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">One symbol changes which rows survive</text></svg></div><nav class="rail" aria-label="Sections"><a href="#always"><b>01</b><span>Every week</span></a><a href="#w1"><b>02</b><span>Week 1: shell, Git, uv</span></a><a href="#w2"><b>03</b><span>Week 2: working with an agent</span></a><a href="#w3"><b>04</b><span>Week 3: tables and SQL</span></a><a href="#w4"><b>05</b><span>Week 4: chance</span></a><a href="#w5"><b>06</b><span>Week 5: models</span></a><a href="#w6"><b>07</b><span>Week 6: counterexamples and proof</span></a><a href="#w7"><b>08</b><span>Week 7: changes</span></a><a href="#english"><b>09</b><span>Say it in English</span></a></nav><main class="container" id="main"><div class="study-guide"><p>Find the task on the left, copy the command, and follow the link when you need the reason. Python examples run from the project folder with <code>uv run python</code>.</p>
+</div><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#always">Every week</a></li><li><a href="#w1">Week 1: shell, Git, uv</a></li><li><a href="#w2">Week 2: working with an agent</a></li><li><a href="#w3">Week 3: tables and SQL</a></li><li><a href="#w4">Week 4: chance</a></li><li><a href="#w5">Week 5: models</a></li><li><a href="#w6">Week 6: counterexamples and proof</a></li><li><a href="#w7">Week 7: changes</a></li><li><a href="#english">Say it in English</a></li></ol></nav><section id="always" data-tag=""><div class="section-number">01</div><h2>Every week</h2><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Question</th>
+<th>Smallest check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Could a stranger rerun this?</td>
+<td>Clone into an empty folder, <code>uv sync --locked</code>, run the README command</td>
+</tr>
+<tr>
+<td>Did I lose or gain rows?</td>
+<td>Print <code>len()</code> before and after every filter and join</td>
+</tr>
+<tr>
+<td>Is a missing value hiding?</td>
+<td><code>isna().sum()</code> before any mean</td>
+</tr>
+<tr>
+<td>Would chance alone do this?</td>
+<td>Shuffle the labels 1000 times</td>
+</tr>
+<tr>
+<td>Did the model see the answer?</td>
+<td>Shuffle <code>y</code>; the score should fall to the baseline</td>
+</tr>
+<tr>
+<td>Is the claim stronger than the check?</td>
+<td>Write the claim, then the input that would break it</td>
+</tr>
+</tbody>
+</table></div></section><section id="w1" data-tag=""><div class="section-number">02</div><h2>Week 1: shell, Git, uv</h2><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>I want to</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>see where I am, and what is here</td>
+<td><code>pwd</code>, <code>ls -la</code></td>
+</tr>
+<tr>
+<td>look at the start of a file</td>
+<td><code>head -n 5 file</code></td>
+</tr>
+<tr>
+<td>count lines</td>
+<td><code>wc -l &lt; file</code></td>
+</tr>
+<tr>
+<td>search inside files</td>
+<td><code>grep -rn &quot;word&quot; src/</code></td>
+</tr>
+<tr>
+<td>count each different value</td>
+<td><code>cut -d, -f2 file.csv | sort | uniq -c | sort -rn</code></td>
+</tr>
+<tr>
+<td>save output, add to a file</td>
+<td><code>&gt; out.txt</code>, <code>&gt;&gt; out.txt</code></td>
+</tr>
+<tr>
+<td>start recording</td>
+<td><code>git init -b main</code></td>
+</tr>
+<tr>
+<td>see what changed</td>
+<td><code>git status</code>, <code>git diff</code>, <code>git diff --staged</code></td>
+</tr>
+<tr>
+<td>record a change</td>
+<td><code>git add file</code>, <code>git commit -m &quot;Why&quot;</code></td>
+</tr>
+<tr>
+<td>undo a published commit</td>
+<td><code>git revert COMMIT</code></td>
+</tr>
+<tr>
+<td>take a file out of the draft</td>
+<td><code>git restore --staged file</code></td>
+</tr>
+<tr>
+<td>work on a branch</td>
+<td><code>git switch -c name</code>, then <code>git switch main</code>, <code>git merge name</code></td>
+</tr>
+<tr>
+<td>build the exact environment</td>
+<td><code>uv sync --locked</code></td>
+</tr>
+<tr>
+<td>add a package</td>
+<td><code>uv add name</code></td>
+</tr>
+<tr>
+<td>run in the environment</td>
+<td><code>uv run python script.py</code>, <code>uv run pytest -q</code></td>
+</tr>
+</tbody>
+</table></div><p>Reasons: <a href="week1.html">chapter 1</a>.</p>
+</section><section id="w2" data-tag=""><div class="section-number">03</div><h2>Week 2: working with an agent</h2><p>A brief that can be checked has six parts:</p>
+<pre class="term-out" tabindex="0">GOAL        one sentence, one result
+INPUT       file, columns, units, what a missing value means
+RULES       what must not change; which files may be edited
+DONE WHEN   a command that passes, or a number with a tolerance
+SHOW ME     the diff, the command you ran, its real output
+STOP AND ASK if a rule and the goal disagree</pre><p>Read a patch in this order: which files changed, did a test change, did the number of rows change, how are missing values handled, does the code use information from the future, can I reproduce the number in a second way? Reasons: <a href="week2.html">chapter 2</a>.</p>
+</section><section id="w3" data-tag=""><div class="section-number">04</div><h2>Week 3: tables and SQL</h2><figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> duckdb
+q = <span class="str">&quot;&quot;&quot;</span>
+<span class="str">SELECT year(timestamp) AS year, count(*) AS hours, count(total) AS recorded, sum(total) AS total</span>
+<span class="str">FROM </span><span class="str">&#x27;</span><span class="str">data/raw/fremont_hourly.csv</span><span class="str">&#x27;</span>
+<span class="str">WHERE timestamp &gt;= </span><span class="str">&#x27;</span><span class="str">2024-01-01</span><span class="str">&#x27;</span>
+<span class="str">GROUP BY ALL ORDER BY year</span>
+<span class="str">&quot;&quot;&quot;</span>
+<span class="fn">print</span>(duckdb.sql(q).df().to_string(index=<span class="kw">False</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0"> year  hours  recorded     total
+ 2024   8784      8783  933596.0
+ 2025   8760      8759 1029510.0
+ 2026   8016      8015 1182759.0</pre></div></figure><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>I want to</th>
+<th>SQL</th>
+<th>pandas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>keep some rows</td>
+<td><code>WHERE total &gt; 500</code></td>
+<td><code>d[d[&quot;total&quot;] &gt; 500]</code></td>
+</tr>
+<tr>
+<td>find missing values</td>
+<td><code>WHERE total IS NULL</code></td>
+<td><code>d[d[&quot;total&quot;].isna()]</code></td>
+</tr>
+<tr>
+<td>filter after grouping</td>
+<td><code>HAVING count(*) &gt; 23</code></td>
+<td>filter the grouped result</td>
+</tr>
+<tr>
+<td>keep all left rows</td>
+<td><code>LEFT JOIN b USING (date)</code></td>
+<td><code>a.merge(b, on=&quot;date&quot;, how=&quot;left&quot;)</code></td>
+</tr>
+<tr>
+<td>find rows with no partner</td>
+<td><code>ANTI JOIN b USING (date)</code></td>
+<td><code>merge(..., indicator=True)</code></td>
+</tr>
+<tr>
+<td>find duplicate keys</td>
+<td><code>GROUP BY k HAVING count(*) &gt; 1</code></td>
+<td><code>d[d.duplicated(&quot;k&quot;, keep=False)]</code></td>
+</tr>
+<tr>
+<td>compare with the previous row</td>
+<td><code>lag(total) OVER (ORDER BY t)</code></td>
+<td><code>d[&quot;total&quot;].shift(1)</code></td>
+</tr>
+</tbody>
+</table></div><p>A join that cannot multiply rows without telling you:</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">from</span> src.bridge <span class="kw">import</span> load_hourly, load_weather, daily_totals
+day, w = daily_totals(load_hourly()), load_weather()
+j = day.merge(w, on=<span class="str">&quot;</span><span class="str">date</span><span class="str">&quot;</span>, how=<span class="str">&quot;</span><span class="str">left</span><span class="str">&quot;</span>, validate=<span class="str">&quot;</span><span class="str">one_to_one</span><span class="str">&quot;</span>, indicator=<span class="kw">True</span>)
+<span class="fn">print</span>(<span class="fn">len</span>(day), <span class="fn">len</span>(j), j[<span class="str">&quot;</span><span class="str">_merge</span><span class="str">&quot;</span>].value_counts().to_dict())</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">5172 5172 {&#x27;both&#x27;: 5172, &#x27;left_only&#x27;: 0, &#x27;right_only&#x27;: 0}</pre></div></figure><p>Reasons: <a href="week3.html">chapter 3</a>.</p>
+</section><section id="w4" data-tag=""><div class="section-number">05</div><h2>Week 4: chance</h2><figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
+rng = np.random.default_rng(<span class="num">2027</span>)
+a, b = rng.normal(<span class="num">0.0</span>, <span class="num">1</span>, <span class="num">40</span>), rng.normal(<span class="num">0.6</span>, <span class="num">1</span>, <span class="num">40</span>)
+<span class="com"># bootstrap: how much would the difference move with other samples?</span>
+boot = [rng.choice(b, <span class="num">40</span>).mean() - rng.choice(a, <span class="num">40</span>).mean() <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5000</span>)]
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">difference:</span><span class="str">&quot;</span>, <span class="fn">round</span>(b.mean() - a.mean(), <span class="num">2</span>), <span class="str">&quot;</span><span class="str"> 95</span><span class="str">% i</span><span class="str">nterval:</span><span class="str">&quot;</span>, np.quantile(boot, [<span class="num">.025</span>, <span class="num">.975</span>]).round(<span class="num">2</span>))
+<span class="com"># permutation: how often does a random labelling give a difference this large?</span>
+obs, z, more = <span class="fn">abs</span>(b.mean() - a.mean()), np.concatenate([a, b]), <span class="num">0</span>
+<span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4999</span>):
+    p = rng.permutation(z)
+    more += <span class="fn">abs</span>(p[<span class="num">40</span>:].mean() - p[:<span class="num">40</span>].mean()) &gt;= obs
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">p-value:</span><span class="str">&quot;</span>, (more + <span class="num">1</span>) / <span class="num">5000</span>)</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">difference: 0.28  95% interval: [-0.16  0.73]
+p-value: 0.2244</pre></div></figure><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>standard error of a mean</td>
+<td>$s/\sqrt n$</td>
+</tr>
+<tr>
+<td>interval for the mean of a normal sample</td>
+<td>$\bar x \pm t_{n-1,\,0.975}\; s/\sqrt n$</td>
+</tr>
+<tr>
+<td>error of a simulated proportion from $R$ runs</td>
+<td>$\sqrt{\hat p(1-\hat p)/R}$</td>
+</tr>
+<tr>
+<td>chance of at least one false alarm in $m$ independent tests</td>
+<td>$1-(1-\alpha)^m$</td>
+</tr>
+<tr>
+<td>Bonferroni level</td>
+<td>$\alpha/m$</td>
+</tr>
+</tbody>
+</table></div><p>The bootstrap above assumes independent observations. Hours of traffic are not independent: resample whole days or weeks. Reasons: <a href="week4.html">chapter 4</a>.</p>
+</section><section id="w5" data-tag=""><div class="section-number">06</div><h2>Week 5: models</h2><figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> make_pipeline
+<span class="kw">from</span> sklearn.feature_selection <span class="kw">import</span> SelectKBest, f_classif
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_val_score, StratifiedKFold
+rng = np.random.default_rng(<span class="num">2027</span>)
+X, y = rng.normal(size=(<span class="num">60</span>, <span class="num">2000</span>)), np.repeat([<span class="num">0</span>, <span class="num">1</span>], <span class="num">30</span>)      <span class="com"># pure noise</span>
+cv = StratifiedKFold(<span class="num">5</span>, shuffle=<span class="kw">True</span>, random_state=<span class="num">1</span>)
+leaky = cross_val_score(LogisticRegression(), SelectKBest(f_classif, k=<span class="num">20</span>).fit_transform(X, y), y, cv=cv)
+honest = cross_val_score(make_pipeline(SelectKBest(f_classif, k=<span class="num">20</span>), LogisticRegression()), X, y, cv=cv)
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">selection outside the folds:</span><span class="str">&quot;</span>, leaky.mean().round(<span class="num">2</span>), <span class="str">&quot;</span><span class="str">  inside a pipeline:</span><span class="str">&quot;</span>, honest.mean().round(<span class="num">2</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">selection outside the folds: 0.95   inside a pipeline: 0.53</pre></div></figure><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>The data have</th>
+<th>Split with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>independent rows</td>
+<td><code>KFold(shuffle=True, random_state=...)</code>, or <code>StratifiedKFold</code> for classes</td>
+</tr>
+<tr>
+<td>several rows per person or site</td>
+<td><code>GroupKFold</code></td>
+</tr>
+<tr>
+<td>an order in time, and we predict the future</td>
+<td><code>TimeSeriesSplit</code>; to predict $h$ days ahead, add <code>gap=h-1</code></td>
+</tr>
+</tbody>
+</table></div><p>Everything that learns from data goes <em>inside</em> the pipeline: scaling, imputation, selection, encoding. Always report a baseline beside the model. Reasons: <a href="week5.html">chapter 5</a>.</p>
+</section><section id="w6" data-tag=""><div class="section-number">07</div><h2>Week 6: counterexamples and proof</h2><figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> z3
+x = z3.Int(<span class="str">&quot;</span><span class="str">x</span><span class="str">&quot;</span>)
+s = z3.Solver()
+s.add((x &gt;= <span class="num">50</span>) != (x &gt; <span class="num">50</span>))          <span class="com"># ask for a case where the two filters differ</span>
+r = s.check()
+<span class="fn">print</span>(r, s.model() <span class="kw">if</span> r == z3.sat <span class="kw">else</span> <span class="str">&quot;</span><span class="str">&quot;</span>)</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">sat [x = 50]</pre></div></figure><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Answer about the <em>negated</em> claim</th>
+<th>Meaning for the claim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sat</code></td>
+<td>false: the model is a counterexample; check it by hand</td>
+</tr>
+<tr>
+<td><code>unsat</code></td>
+<td>true for every input in this model of the problem</td>
+</tr>
+<tr>
+<td><code>unknown</code></td>
+<td>the solver gave up; you know nothing new</td>
+</tr>
+</tbody>
+</table></div><figure class="code"><figcaption><span>Lean 4</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-lean"><span class="kw">theorem</span> swap (p q : <span class="kw">Prop</span>) (h : p <span class="fn">∧</span> q) : q <span class="fn">∧</span> p := <span class="fn">⟨</span>h<span class="fn">.</span><span class="num">2</span>, h<span class="fn">.</span><span class="num">1</span><span class="fn">⟩</span>
+<span class="fn">#</span>print axioms swap</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">&#x27;swap&#x27; does not depend on any axioms</pre></div></figure><p>Before you trust a proof, read the <em>statement</em>. Is it the claim you meant? Can its assumptions be true? Does <code>#print axioms</code> mention <code>sorryAx</code>? Reasons: <a href="week6.html">chapter 6</a>.</p>
+</section><section id="w7" data-tag=""><div class="section-number">08</div><h2>Week 7: changes</h2><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Pattern in a series</th>
+<th>First thing to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a run of exact zeros</td>
+<td>the instrument</td>
+</tr>
+<tr>
+<td>a step in the level</td>
+<td>a change of definition, place or device; then the world</td>
+</tr>
+<tr>
+<td>one extreme day</td>
+<td>weather, an event, a holiday</td>
+</tr>
+<tr>
+<td>a slow drift</td>
+<td>calibration, then a trend</td>
+</tr>
+</tbody>
+</table></div><p>Compare each period with the same season of other years. A detector finds <em>when</em>. It does not find <em>why</em>. Reasons: <a href="week7.html">chapter 7</a>.</p>
+</section><section id="english" data-tag=""><div class="section-number">09</div><h2>Say it in English</h2><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Instead of</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the result is significant</td>
+<td>the difference was 0.6 (95% interval 0.2 to 1.0)</td>
+</tr>
+<tr>
+<td>95% probability the mean is in here</td>
+<td>a method that covers the true mean in 95% of repeated samples produced this interval</td>
+</tr>
+<tr>
+<td>X causes Y</td>
+<td>days with more X had higher Y; we did not control for Z</td>
+</tr>
+<tr>
+<td>there is no effect</td>
+<td>our data do not rule out effects between -0.3 and 0.4</td>
+</tr>
+<tr>
+<td>the model is 98% accurate</td>
+<td>accuracy 0.98 on held-out weeks; the baseline scores 0.95</td>
+</tr>
+</tbody>
+</table></div><p>More phrases for reading and asking questions: <a href="statistical_english.html">statistical English</a>.</p>
+</section><nav class="pager" aria-label="Page order"><a href="finding_data.html" class="pv"><small>Previous</small>Colab, Kaggle and finding data</a></nav></main>
+<footer>Claim, Check, Ship: Tools for Trustworthy Data Science. NSYSU MATH457 / MATH608, Spring 2027. Bicycle counts: City of Seattle (public domain). Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</footer></body></html>

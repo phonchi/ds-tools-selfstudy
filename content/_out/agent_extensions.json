@@ -1,0 +1,42 @@
+{
+ "237afee6eda28166": {
+  "out": "{'rows': 24, 'missing': 0, 'zero': 24}\n",
+  "err": null
+ },
+ "ebc8209c0dbc5d1e": {
+  "out": "2026-11-14 {'status': 'covered date', 'rows': 24, 'missing': 0, 'zero': 24}\n20261114 {'status': 'covered date', 'rows': 24, 'missing': 0, 'zero': 24}\n2026-W46-6 {'status': 'covered date', 'rows': 24, 'missing': 0, 'zero': 24}\n2027-01-01 {'status': 'outside snapshot', 'rows': 0, 'missing': 0, 'zero': 0}\n",
+  "err": null
+ },
+ "c413b4a3ebad5539": {
+  "out": "reported: 100 actual: 0.0\ndiscrepancy: 100.0\n",
+  "err": null
+ },
+ "58f5e46572dd90e0": {
+  "out": "True\n24\n",
+  "err": null
+ },
+ "d1cc51ba4ff0a00b": {
+  "out": "4 4.0\n8 8.0\n16 16.0\n",
+  "err": null
+ },
+ "b9a668a359d5d44f": {
+  "out": "6.0971519999999995\n",
+  "err": null
+ },
+ "cf6731d04cb1e7f3": {
+  "out": "1 -23\n5 5\n10 40\n",
+  "err": null
+ },
+ "b919460b9d85a2b6": {
+  "out": "0.0 0\n",
+  "err": null
+ },
+ "415ce3e0e0acf9dc": {
+  "out": "2.0971519999999995\n",
+  "err": null
+ },
+ "a52abd6b7153dfef": {
+  "out": "5\n",
+  "err": null
+ }
+}

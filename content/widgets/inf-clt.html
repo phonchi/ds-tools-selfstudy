@@ -1,0 +1,33 @@
+<div id="inf-clt-controls" class="controls"></div>
+<div id="inf-clt-chart"></div><div id="inf-clt-detail"></div>
+<p class="status" id="inf-clt-summary" aria-live="polite"></p>
+<script>(()=>{
+const chart='inf-clt-chart', summary=DS.$('inf-clt-summary');
+function draw(value){
+
+const r=DS.rng(2027), z=Array.from({length:3500},()=>{let s=0;for(let i=0;i<value;i++)s+=r.exp();return (s-value)/Math.sqrt(value)});
+const bins=DS.hist(z,-4,5,45);
+const density=b=>b.n/z.length/(b.x1-b.x0);
+const ymax=Math.max(.45,...bins.map(density))*1.1;
+const p=DS.plot(chart,{x:[-4,5],y:[0,ymax],xlabel:'Standardised mean (simulated)',ylabel:'Density'});
+for(const b of bins)p.bar(b.x0,b.x1,b.n/z.length/(b.x1-b.x0),{color:DS.C.blue});
+p.line(DS.range(-4,5,200).map(x=>[x,Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)]),{color:DS.C.red,width:3});
+const detail=DS.plot('inf-clt-detail',{x:[-4,5],y:[0,1],xlabel:'Standardised mean',ylabel:'Cumulative probability'});
+const sorted=z.slice().sort((a,b)=>a-b);
+detail.line(sorted.map((x,i)=>[x,(i+1)/sorted.length]).filter(q=>q[0]>=-4&&q[0]<=5),{color:DS.C.blue});
+const phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+// Integrate symmetrically from zero, where the CDF is exactly one half.
+const cdf=x=>{const n=200, h=Math.abs(x)/n;
+ let area=(phi(0)+phi(Math.abs(x)))/2;
+ for(let i=1;i<n;i++)area+=phi(i*h);
+ return .5+Math.sign(x)*h*area;
+};
+const normal=DS.range(-4,5,451).map(x=>[x,cdf(x)]);
+detail.line(normal,{color:DS.C.red,dash:'5 4'});
+const omitted=z.filter(x=>x < -4 || x > 5).length;
+summary.textContent='Outside displayed range: '+omitted+' of '+z.length+'. Blue bars: sampling density estimate. Red curve: normal density. Empirical mean '+DS.fmt(DS.mean(z),3)+', standard deviation '+DS.fmt(DS.sd(z),3)+'. The normal curve stays fixed as you average more skewed observations.';
+
+}
+DS.slider('inf-clt-controls',{label:'Sample size',min:1,max:80,step:1,value:8,on:draw});
+draw(8);
+})()</script>

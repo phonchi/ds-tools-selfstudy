@@ -1,0 +1,25 @@
+<div id="clean-gap-controls"></div><div id="clean-gap-plot"></div><div id="clean-gap-errors"></div><p id="clean-gap-score" aria-live="polite"></p>
+<script>(()=> {
+const values=Array.from({length:24},(_,h)=>20+160*Math.exp(-((h-8)**2)/6)+120*Math.exp(-((h-17)**2)/8));
+function draw(width){
+ const lo=8-width,hi=8+width;
+ const chart=DS.plot("clean-gap-plot",{x:[0,23],y:[0,200],xlabel:"Simulated hour",ylabel:"Count"});
+ chart.line(values.map((v,h)=>[h,v]),{dash:"4 4",color:DS.C.muted});
+ const observed=values.flatMap((v,h)=>h>=lo&&h<=hi?[]:[[h,v]]);
+ chart.dots(observed,{r:4});
+ const a=lo-1,b=hi+1;
+ const estimate=Array.from({length:b-a+1},(_,k)=>[a+k,values[a]+k*(values[b]-values[a])/(b-a)]);
+ chart.line(estimate,{color:DS.C.red,width:3});
+ chart.dots(estimate.slice(1,-1),{color:DS.C.red,r:3});
+ chart.vline(lo,{dash:"2 4",text:"Gap begins"});
+ chart.vline(hi,{dash:"2 4"});
+ const errors=estimate.slice(1,-1).map(([h,v])=>[h,v-values[h]]);
+ const err=DS.plot("clean-gap-errors",{x:[0,23],y:[-180,180],xlabel:"Simulated hour",ylabel:"Estimate minus truth",h:200});
+ err.hline(0,{color:DS.C.muted});
+ errors.forEach(([h,e])=>err.bar(h-.35,h+.35,e,{base:0,color:DS.C.red}));
+ const mae=DS.mean(estimate.slice(1,-1).map(([h,v])=>Math.abs(v-values[h])));
+ document.getElementById("clean-gap-score").textContent="Dots: observed; dashed curve: held-out truth; straight segment: interpolation. Hidden-hour mean absolute error: "+mae.toFixed(1);
+}
+DS.slider("clean-gap-controls",{label:"Gap half-width",min:0,max:5,value:2,on:draw});
+draw(2);
+})()</script>

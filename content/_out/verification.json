@@ -1,0 +1,58 @@
+{
+ "14a5135f228c9836": {
+  "out": "True\nfaulty output: -1\nfaulty passes: False\ncorrect output: 13592870\ncorrect passes: True\n",
+  "err": null
+ },
+ "81c0b869b3df824b": {
+  "out": "False False True\nFalse True True\nTrue False False\nTrue True True\n",
+  "err": null
+ },
+ "0a789640d859701b": {
+  "out": "sat\n[x = 0, y = -1]\n",
+  "err": null
+ },
+ "b6c355abf221198f": {
+  "out": "unsat\n",
+  "err": null
+ },
+ "54fc9a4ad7019bdf": {
+  "out": "weakest precondition: x + y >= 0 counterexample query: sat\n[x = 0, y = -1]\nweakest precondition: x + y >= 0 counterexample query: unsat\n",
+  "err": null
+ },
+ "61d4e95b641abc21": {
+  "out": "1 13 13\n2 10 23\n3 2 25\n4 5 30\n5 7 37\n",
+  "err": null
+ },
+ "9f5ce1b8770f2d2e": {
+  "out": "13592870.0 13592870.0\n",
+  "err": null
+ },
+ "fea9a4e28e6559ba": {
+  "out": "weakest precondition: x - y >= 0 counterexample query: unsat\n",
+  "err": null
+ },
+ "3ba383ba1a342497": {
+  "out": "weakest precondition: x + y >= 0 counterexample query: sat\n[x = 0, y = -1]\n",
+  "err": null
+ },
+ "1c40d5456153904d": {
+  "out": "30 7 37\n",
+  "err": null
+ },
+ "dac1f2bfec1989f3": {
+  "out": "8\n",
+  "err": null
+ },
+ "2e15f0db40c38add": {
+  "out": "firstIndex (n : Nat) : Fin (n + 1)\n0\n",
+  "err": null
+ },
+ "ec7c29ce080e36dd": {
+  "out": "line 1: error: Tactic `decide` proved that the proposition\n  0 < 0\nis false\n",
+  "err": null
+ },
+ "40768ca1e7f3c62f": {
+  "out": "'keepLeft' does not depend on any axioms\n",
+  "err": null
+ }
+}

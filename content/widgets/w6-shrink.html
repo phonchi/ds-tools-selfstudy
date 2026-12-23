@@ -1,0 +1,10 @@
+<div id="w6-shrink-controls"></div><div id="w6-shrink-view"></div><div id="w6-shrink-steps"></div>
+<script>(()=>{let value=1,stepper;
+const frames=()=>[{a:[6,8],b:[1,2,3],say:'Start with a failing candidate.'},{a:[6],b:[1,2],say:'Try shorter lists.'},{a:[value],b:[0,0],say:'Try the selected surviving count.'},{a:[0],b:[0,0],say:'Try zero. A passing candidate cannot replace a failure.'},{a:[value],b:[0,0],say:'Revisit the selected candidate; keep it only if it fails.'}];
+const draw=f=>{const s=DS.svg('w6-shrink-view',640,280,'Shrinking candidate lists and their mean comparison');
+const label=(x,y,t)=>DS.el(s,'text',{x,y,'font-size':17,'text-anchor':'middle',fill:DS.C.ink},t);
+[f.a,f.b].forEach((arr,i)=>{const base=120+i*105;label(50,base-40,i?'B':'A');arr.forEach((v,j)=>{let x=110+100*j;DS.el(s,'rect',{x,y:base-v*10,width:62,height:Math.max(2,v*10),fill:i?DS.C.green:DS.C.blue});label(x+31,base+20,v)});DS.el(s,'line',{x1:95,y1:base,x2:420,y2:base,stroke:DS.C.muted});label(520,base-20,'n = '+arr.length)});
+const equal=(DS.mean(f.a)+DS.mean(f.b))/2, pooled=DS.mean(f.a.concat(f.b));
+label(320,20,'Equal-weight '+DS.fmt(equal)+' / pooled '+DS.fmt(pooled));
+label(320,269,Math.abs(equal-pooled)>1e-9?'FAIL: means differ':'PASS: means agree');
+};DS.slider('w6-shrink-controls',{label:'Surviving count',min:0,max:8,value,on:v=>{value=v;stepper.set(frames())}});stepper=DS.stepper('w6-shrink-steps',{frames:frames(),draw})})()</script>

@@ -1,0 +1,33 @@
+<div id="find-paging-controls"></div><div id="find-paging-plot"></div><p class="status" id="find-paging-info" aria-live="polite"></p>
+<script>(()=> {
+const original=[10,20,30,40,50,60],first=original.slice(0,3);
+function draw(n){
+ const inserted=Array.from({length:n},(_,i)=>i+1);
+ const current=[...inserted,...original];
+ const offset=current.slice(3,6),cursor=current.filter(k=>k>first.at(-1)).slice(0,3);
+ const s=DS.svg("find-paging-plot",640,320,"Simulated ordered records and paging");
+ function row(keys,y,label,selected=[],side=false){
+  DS.el(s,"text",{x:side?222:10,y:side?y+30:y-8,"font-size":15,fill:DS.C.ink},label);
+  keys.forEach((k,i)=>{
+   const x=15+i*65,seen=first.includes(k),chosen=selected.includes(k);
+   DS.el(s,"rect",{x,y,width:56,height:36,rx:4,fill:seen?"#e8daba":"#e5edf3",stroke:chosen?DS.C.red:DS.C.muted,"stroke-width":chosen?3:1});
+   DS.el(s,"text",{x:x+28,y:y+23,"text-anchor":"middle","font-size":15,fill:DS.C.ink},String(k));
+  });
+ }
+ row(original,26,"Original keys",first);
+ row(current,105,"Keys after insertion",offset);
+ row(offset,184,"Offset page: skip three positions",offset,true);
+ row(cursor,263,"Cursor page: key greater than 30",cursor,true);
+ offset.forEach((k,i)=>{
+  const from=current.indexOf(k);
+  DS.el(s,"line",{x1:43+65*from,y1:141,x2:43+65*i,y2:184,stroke:DS.C.red,"stroke-width":2});
+ });
+ cursor.forEach((k,i)=>{
+  const from=current.indexOf(k);
+  DS.el(s,"path",{d:"M"+(43+65*from)+" 141 Q630 215 "+(43+65*i)+" 263",fill:"none",stroke:DS.C.blue,"stroke-dasharray":"4 4"});
+ });
+ document.getElementById("find-paging-info").textContent="First page: "+first.join(", ")+". Offset duplicates: "+offset.filter(k=>first.includes(k)).length+". Cursor duplicates: "+cursor.filter(k=>first.includes(k)).length+". Solid arrows follow positions; dashed arrows follow keys.";
+}
+DS.slider("find-paging-controls",{label:"Inserted records",min:0,max:3,value:1,on:draw});
+draw(1);
+})()</script>

@@ -1,0 +1,26 @@
+<div id="risk-bayes-controls" class="controls"></div>
+<div id="risk-bayes-chart"></div><div id="risk-bayes-detail"></div>
+<p class="status" id="risk-bayes-summary" aria-live="polite"></p>
+<script>(()=>{
+const chart='risk-bayes-chart',detail='risk-bayes-detail',summary=DS.$('risk-bayes-summary');
+function draw(value){
+
+const ys=[2,5,8], weights=[.5,.3,.2];
+const mean=DS.sum(ys.map((y,i)=>y*weights[i]));
+const losses=ys.map((y,i)=>weights[i]*(y-value)**2);
+const p=DS.plot(chart,{x:[0,10],y:[0,.6],xlabel:'Possible outcome',ylabel:'Probability'});
+ys.forEach((y,i)=>{p.bar(y-.25,y+.25,weights[i],{color:DS.C.blue});
+p.line([[y,weights[i]],[value,weights[i]]],{color:DS.C.red,dash:'5 4'});
+p.text(y,weights[i],DS.fmt(losses[i],2),{dy:-8,anchor:'middle'});});
+p.vline(value,{text:'Action',color:DS.C.red});
+const q=DS.plot(detail,{x:[0,10],y:[0,45],xlabel:'Action',ylabel:'Expected squared loss'});
+const risk=x=>DS.sum(ys.map((y,i)=>weights[i]*(x-y)**2));
+q.line(DS.range(0,10,151).map(x=>[x,risk(x)]),{color:DS.C.blue});
+q.dots([[value,risk(value)]],{color:DS.C.red,r:6});
+q.vline(mean,{text:'Minimum',color:DS.C.green,dash:'5 4'});
+summary.textContent='Weighted errors above the outcome bars sum to '+DS.fmt(risk(value))+'. Conditional mean = '+DS.fmt(mean)+'. Minimum risk = '+DS.fmt(risk(mean))+'. The horizontal dashed segments show distances from the chosen action.';
+
+}
+DS.slider('risk-bayes-controls',{label:'Prediction',min:0,max:10,step:0.1,value:5,on:draw});
+draw(5);
+})()</script>

@@ -1,0 +1,11 @@
+<div class="controls" id="fs-saves-a"><b style="min-width:3.2rem">Old</b></div><div class="controls" id="fs-saves-b"><b style="min-width:3.2rem">New</b></div><div class="controls"><button type="button" class="btn main" id="fs-saves-x">Exchange old and new</button></div>
+<div id="fs-saves-v"></div><div class="status" id="fs-saves-st" aria-live="polite"></div>
+<script>(()=>{const S=[['1 Start',['level 1','gold 50','weapon wooden sword','place village']],['2 Buy a sword',['level 1','gold 80','weapon iron sword','place village']],['3 Enter the forest',['level 2','gold 80','weapon iron sword','place forest']]];
+let a=0,b=1;const mk=(id,set)=>S.map((s,i)=>DS.button(id,s[0],()=>{set(i);go()})),A=mk('fs-saves-a',i=>a=i),B=mk('fs-saves-b',i=>b=i);DS.$('fs-saves-x').onclick=()=>{[a,b]=[b,a];go()};
+function diff(p,q){const out=[];let del=[],add=[];const fl=()=>{out.push(...del,...add);del=[];add=[]};p.forEach((l,i)=>{if(l===q[i]){fl();out.push([' ',l])}else{del.push(['-',l]);add.push(['+',q[i]])}});fl();return out}
+function go(){A.forEach((x,i)=>{x.classList.toggle('on',i===a);x.setAttribute('aria-pressed',i===a)});B.forEach((x,i)=>{x.classList.toggle('on',i===b);x.setAttribute('aria-pressed',i===b)});
+const D=diff(S[a][1],S[b][1]),n=D.filter(d=>d[0]==='-').length,s=DS.svg('fs-saves-v',640,34+Math.max(D.length,4)*30,'Diff between save '+(a+1)+' and save '+(b+1)),e=(t,o,x)=>DS.el(s,t,o,x);
+e('text',{x:12,y:20,'font-size':14.5,'font-weight':700,fill:DS.C.muted},'hero.txt, from save '+(a+1)+' to save '+(b+1));
+D.forEach(([k,l],i)=>{const y=32+i*30;if(k!==' ')e('rect',{x:6,y,width:628,height:27,rx:5,fill:k==='+'?'#dfeee0':'#f5dbd2'});e('text',{x:16,y:y+19,'font-size':16,'font-weight':700,class:'mono',fill:DS.C.ink},k);e('text',{x:42,y:y+19,'font-size':16,class:'mono',fill:DS.C.ink},l);if(k!==' ')e('text',{x:624,y:y+19,'text-anchor':'end','font-size':13,fill:k==='+'?DS.C.green:DS.C.red,'font-weight':700},k==='+'?'only in the new one':'only in the old one')});
+DS.$('fs-saves-st').innerHTML=a===b?'The same save on both sides. Git would print <b>nothing</b>: no difference, no output.':`<b>${n} line${n>1?'s':''} changed.</b> Each one appears twice: once with - as it was in save ${a+1}, once with + as it is in save ${b+1}.`+(a>b?' You are comparing backwards in time, so the signs are exchanged.':'')}
+go()})()</script>

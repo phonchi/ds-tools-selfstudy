@@ -1,0 +1,19 @@
+<div id="w6-ladder-controls"></div><div id="w6-ladder-view"></div><div id="w6-ladder-result" class="status"></div>
+<script>(()=>{let meanB=12,n=2;const draw=()=>{
+ const s=DS.svg('w6-ladder-view',640,330,'Grid of group sizes and pooling errors');
+ const label=(x,y,t)=>DS.el(s,'text',{x,y,'font-size':16,fill:DS.C.ink,'text-anchor':'middle'},t);
+ label(330,20,'Group B size');label(30,48,'A');
+ for(let j=1;j<=8;j++){label(90+j*55,48,j);label(52,55+j*28,j)}
+ let errors=0,tested=0;
+ for(let a=1;a<=8;a++)for(let b=1;b<=8;b++){
+   const wrong=(6+meanB)/2, pooled=(6*a+meanB*b)/(a+b);
+   const fail=Math.abs(wrong-pooled)>1e-10, sampled=a===b&&a<=n;
+   errors+=Number(fail);tested+=Number(sampled);
+   const x=90+b*55-24,y=55+a*28-20;
+   DS.el(s,'rect',{x,y,width:48,height:25,rx:3,fill:fail?'#f5dbd2':'#dfeee0',stroke:sampled?DS.C.blue:DS.C.line,'stroke-width':sampled?3:1});
+   label(x+24,y+18,DS.fmt(wrong-pooled,1));
+   if(sampled)DS.el(s,'circle',{cx:x+5,cy:y+5,r:3,fill:DS.C.blue});
+ }
+ label(320,308,'Cell = equal-weight mean minus pooled mean');
+ DS.$('w6-ladder-result').textContent='Sampled diagonal cells: '+tested+'; failing cells across the grid: '+errors+'. Equal-weight mean '+DS.fmt((6+meanB)/2)+'.';
+};DS.slider('w6-ladder-controls',{label:'Group B mean',min:0,max:18,value:meanB,on:v=>{meanB=v;draw()}});DS.slider('w6-ladder-controls',{label:'Balanced examples tested',min:1,max:8,value:n,on:v=>{n=v;draw()}});draw()})()</script>

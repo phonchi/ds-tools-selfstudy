@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1: Reproducible work | Claim, Check, Ship</title><meta name="description" content="The shell, version control and locked environments turn “it works on my machine” into something another person can check.">
+<meta property="og:title" content="Week 1: Reproducible work"><meta property="og:description" content="The shell, version control and locked environments turn “it works on my machine” into something another person can check."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a3c78'/%3E%3Cpath d='M8 17l5 5L24 10' stroke='%23e2b55a' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script>MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','template']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Serif:wght@600;700;900&display=swap" rel="stylesheet">
+<style>/* Colours of opencode-math-workshop: warm paper, cream cards, indigo titles, a little terracotta. Each page adds a pale wash of its own two tints. */
+:root{--ink:#1b1b2b;--ink-2:#4a4a5e;--paper:#f6f2e9;--card:#fffdf8;--sand:#f1ebdd;--red:#ab4733;--blue:#2a3c78;--green:#1a6247;--amber:#8a5d0b;--gold:#e2b55a;--purple:#6b4a86;--muted:#6b675f;--line:#ded6c6;--code:#23232e;--code-fg:#d8d5cc;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--serif:'Noto Serif',Georgia,serif;--sans:'Noto Sans',system-ui,sans-serif;--measure:84ch}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{font:17px/1.75 var(--sans);background:var(--paper);color:var(--ink);text-wrap:pretty}
+a{color:var(--blue);text-underline-offset:.2em}a:hover{color:var(--red)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #7b8fc9;outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:300;background:#fff;padding:.5rem 1rem}
+.topbar{position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:.55rem 1.4rem;background:rgba(246,242,233,.92);backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid var(--line)}
+.brand{font:700 1rem var(--serif);color:var(--ink);text-decoration:none}.brand:hover{color:var(--red)}
+.menu summary{list-style:none;cursor:pointer;font:600 .82rem var(--mono);padding:.35rem .8rem;border:1px solid var(--line);background:var(--card);border-radius:20px}.menu summary:hover{border-color:var(--blue);color:var(--blue)}.menu summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;right:1rem;top:3.2rem;width:min(1060px,calc(100vw - 2rem));max-height:78vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(27,27,43,.13);padding:1.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem}
+.menu-panel p{font:700 .85rem var(--serif);color:var(--green);margin-bottom:.4rem}.menu-panel a{display:block;font-size:.88rem;line-height:1.4;padding:.28rem 0;text-decoration:none}.menu-panel a[aria-current]{font-weight:700;color:var(--red)}
+.progress{position:sticky;top:0;z-index:201;height:3px;margin-top:-3px}.progress i{display:block;height:3px;width:0;background:var(--red);opacity:.75}
+.hero{position:relative;overflow:hidden;max-width:1240px;margin:1.6rem auto 0;border:1px solid var(--line);border-radius:16px;padding:4.5rem 1.5rem;text-align:center;background:var(--card);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 5%,var(--card)),color-mix(in srgb,var(--hero-b) 4%,var(--card)))}
+.hero.home{padding:6.5rem 1.5rem 5.5rem}
+.hero-content{position:relative;max-width:900px;margin:auto}
+.kicker{font:600 .92rem var(--mono);color:var(--ink-2);margin-bottom:.9rem}
+.hero h1{font:900 clamp(2.1rem,5.2vw,3.7rem)/1.15 var(--serif);text-wrap:balance;margin-bottom:1.1rem}
+.subtitle{font-size:clamp(1rem,2vw,1.2rem);color:var(--ink-2);max-width:62ch;margin:0 auto 1.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}.facts span{font:600 .82rem var(--mono);padding:.35rem .9rem;border-radius:8px;background:rgba(255,253,248,.75);border:1px solid var(--line);color:var(--ink-2)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero.has-art{display:grid;grid-template-columns:minmax(0,560px) minmax(0,500px);justify-content:center;align-items:center;gap:3rem;padding:3.6rem 2rem;text-align:left}.hero.has-art h1{font-size:clamp(2rem,3.9vw,3.2rem)}.hero.has-art .subtitle{margin-left:0}.hero.has-art .facts{justify-content:flex-start}
+.hero-art{position:relative;display:block;width:100%;height:auto;font-family:var(--sans)}.hero-art .mono{font-family:var(--mono)}
+.hk{animation:hk .5s ease-out both}@keyframes hk{from{opacity:0}to{opacity:1}}.hero-art a{text-decoration:none}.hero-art a .ring{opacity:0;transition:opacity .15s}.hero-art a:hover .ring,.hero-art a:focus-visible .ring{opacity:1}.hero-art a:focus-visible{outline:none}
+@media(max-width:1290px){.hero{margin:1.2rem 1.2rem 0}}@media(max-width:1020px){.hero.has-art{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:1.6rem;padding:2.8rem 1.1rem 2.2rem}.hero.has-art .subtitle{margin:0 auto 1.4rem}.hero.has-art .facts{justify-content:center}.hero-art{max-width:480px}}
+.container{max-width:920px;margin:auto;padding:2.6rem 1.5rem 4rem}
+.container p,.container li{max-width:var(--measure)}
+section{position:relative;padding:2.4rem 0;border-top:1px solid var(--line)}section::before{content:"";position:absolute;top:-1px;left:0;width:56px;height:2px;background:var(--red)}.toc+section,main>section:first-child{border-top-color:transparent;margin-top:1.4rem}main>p+section{margin-top:2.2rem}
+.section-number{font:600 .82rem var(--mono);color:var(--green);margin-bottom:.35rem}
+h2{font:700 clamp(1.45rem,3vw,1.95rem)/1.3 var(--serif);margin-bottom:1.1rem;text-wrap:balance}
+h3{font:700 1.24rem/1.4 var(--serif);color:var(--blue);margin:2rem 0 .7rem}h4{font:700 1.05rem/1.45 var(--serif);margin:1.2rem 0 .5rem}
+p{margin-bottom:1rem}ul,ol{margin:0 0 1.1rem 1.4rem}li{margin-bottom:.35rem}li>p{margin-bottom:.4rem}
+blockquote{margin:1.2rem 0;padding:.2rem 1.4rem;font:600 1.12rem/1.6 var(--serif);color:var(--blue)}
+code{font:.9em var(--mono);background:rgba(222,214,198,.42);color:var(--blue);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{font:.84rem/1.65 var(--mono);overflow-x:auto;tab-size:4}pre code{all:unset;font:inherit}
+.math{overflow-x:auto;overflow-y:hidden;margin:.6rem 0 1.1rem}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.study-guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.8rem;margin-bottom:1.4rem}.study-guide>:last-child{margin-bottom:0}.study-guide h3:first-child{margin-top:0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.8rem}.toc-title{font:700 1.02rem var(--serif);color:var(--green);margin-bottom:.6rem}
+.toc ol{list-style:none;counter-reset:t;margin:0;columns:2;column-gap:2.4rem}.toc li{counter-increment:t;break-inside:avoid;font-size:.95rem;line-height:1.45;padding:.22rem 0 .22rem 2.1rem;position:relative;margin:0}.toc li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;font:600 .78rem/1.8 var(--mono);color:var(--muted)}
+.toc a{text-decoration:none}.toc em{font:600 .72rem var(--mono);margin-left:.5rem;color:var(--muted);white-space:nowrap}.toc em.tg-mon{color:var(--red)}.toc em.tg-wed{color:var(--green)}
+.rail{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:90;max-height:84vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:0 6px 22px rgba(0,0,0,.09)}
+.rail a{display:flex;align-items:center;font-size:.8rem;line-height:1.3;padding:4px 8px;border-radius:7px;text-decoration:none;color:var(--ink)}.rail b{font:600 .7rem var(--mono)}.rail span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s}.rail:hover span,.rail:focus-within span{max-width:270px;padding-left:.6rem}.rail a.on{background:rgba(171,71,51,.11);color:var(--red);font-weight:700}
+@media(max-width:1240px){.rail{display:none}}
+.code{margin:1.1rem 0;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.code figcaption{display:flex;justify-content:space-between;align-items:center;background:#2c2c39;color:#cfcabd;font:600 .78rem var(--mono);padding:.4rem .5rem .4rem 1rem}
+.copy{border:1px solid #55556b;background:none;color:#ebe8e0;font:600 .74rem var(--mono);border-radius:6px;padding:.25rem .7rem}.copy:hover{background:#3b3b52}
+.code>pre{background:var(--code);color:var(--code-fg);padding:.95rem 1.1rem}.l-prompt{white-space:pre-wrap!important;overflow-wrap:anywhere}
+.kw{color:#e0a3b4}.fn{color:#8fc7e0}.num{color:#bdb2e2}.str{color:#e3c273}.com{color:#a09dad;font-style:italic}.ins{color:#8ec392}.del{color:#e59a8a}
+.out{position:relative;padding:.75rem 1.1rem .85rem}.out pre{color:var(--ink)}.out-tag{display:block;font:700 .74rem var(--mono);color:var(--green);margin-bottom:.25rem}.out.err .out-tag{color:var(--red)}
+.term-out{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0}
+.figsvg{padding:.6rem 1rem;text-align:center}.figsvg svg{max-width:100%;height:auto}
+.x-scroll{overflow-x:auto;margin:1rem 0 1.3rem}
+.cmp-table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.5;background:var(--card);border-radius:10px;overflow:hidden}.cmp-table th{background:var(--sand);color:var(--ink);border-bottom:1px solid var(--line);text-align:left;padding:.6rem .85rem}.cmp-table td{padding:.6rem .85rem;border-bottom:1px solid var(--line);vertical-align:top}.cmp-table td:first-child{font-weight:600}
+.info-box{position:relative;margin:1.7rem 0 1.4rem;padding:1.3rem 1.4rem .6rem;border:1px solid var(--c,var(--blue));background:var(--b,#f0f1f6);border-radius:12px}.info-label{position:absolute;top:-.8rem;left:1rem;background:var(--c,var(--blue));color:#fff;font:700 .78rem/1.5rem var(--mono);padding:0 .75rem;border-radius:6px}
+.info-box.warm{--c:var(--amber);--b:#fbf4e3}.info-box.green{--c:var(--green);--b:#eff5ee}.info-box.purple{--c:var(--purple);--b:#f5f0f5}.info-box.thm{--c:#4a4568;--b:var(--card)}.info-box.proof{--c:var(--muted)}
+.box-title{font-weight:700}
+.reveal{margin:1.2rem 0;border:1.5px dashed var(--red);border-radius:12px;background:var(--card)}.reveal.qa,.reveal.deep{border:1px solid var(--line)}
+.reveal>summary{cursor:pointer;padding:.9rem 1.2rem;font-weight:600;line-height:1.55;max-width:90ch;list-style-position:outside;margin-left:1.2rem}.rv-tag{font:700 .78rem var(--mono);color:var(--red);margin-right:.7rem}.qa .rv-tag,.deep .rv-tag{color:var(--blue)}.rv-hint{display:block;font:400 .78rem var(--mono);color:var(--muted)}.reveal[open] .rv-hint{display:none}.rv-body{padding:.2rem 1.4rem .6rem;border-top:1px solid var(--line);padding-top:1rem}
+.exercise{margin:1.4rem 0;padding:1.2rem 1.4rem .7rem;background:var(--card);border:1px solid var(--line);border-radius:12px}.ex-label{font:700 .8rem var(--mono);color:var(--amber)}.exercise h4{margin-top:.2rem}.sol summary{cursor:pointer;font:600 .86rem var(--mono);color:var(--green);margin-bottom:.8rem}
+.steps ol{list-style:none;counter-reset:s;margin-left:0}.steps ol>li{counter-increment:s;position:relative;padding-left:3rem;margin-bottom:1.1rem;max-width:none}.steps ol>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--green);color:#fff;font:700 .92rem/2rem var(--mono);text-align:center}.steps ol ul{list-style:disc}
+.ct-bar{display:flex;gap:.3rem;flex-wrap:wrap}.ct-btn{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--card);font:600 .8rem var(--mono);padding:.45rem 1rem;color:var(--muted)}.ct-btn.active{background:#2c2c39;color:#fff}.ct-panel{display:none}.ct-panel.active{display:block}.ct-panel>.code:first-child{margin-top:0;border-top-left-radius:0}.code-tabs{margin:1.2rem 0}
+.quiz-box{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1.5px solid var(--blue);border-radius:12px}.quiz-label{font:700 .82rem var(--mono);color:var(--red);margin-bottom:.5rem}.quiz-q{font-weight:500}.quiz-options{display:flex;flex-direction:column;gap:.5rem}
+.quiz-opt{display:flex;gap:.7rem;text-align:left;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);line-height:1.5;font-size:.96rem}.quiz-opt:hover{border-color:var(--blue)}.opt-letter{font:700 .9rem/1.6 var(--mono);color:var(--blue)}.quiz-opt.correct{background:#e6f0e6;border-color:var(--green)}.quiz-opt.wrong{background:#f8e6df;border-color:var(--red)}
+.quiz-feedback{display:none;margin-top:.8rem;padding:.75rem 1rem;border-radius:9px;font-size:.95rem;line-height:1.6}.quiz-feedback.ok{display:block;background:#e6f0e6;color:#154f3a}.quiz-feedback.no{display:block;background:#f8e6df;color:#7a2015}
+.viz-panel{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px rgba(60,45,10,.06)}.viz-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;margin-bottom:.7rem}.viz-head h4{margin:0}.viz-tag{font:700 .78rem var(--mono);color:var(--green)}.viz-cap{font-size:.92rem;color:var(--ink-2);margin-top:.8rem}.viz-cap p:last-child{margin:0}
+.viz-panel svg{display:block;width:100%;height:auto;max-width:100%}.viz-panel svg text{font-family:var(--sans)}.viz-panel svg .mono{font-family:var(--mono)}
+.viz-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.2rem;align-items:start}.viz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.9rem}
+.btn{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .84rem var(--mono);padding:.48rem 1rem;border-radius:8px}.btn:hover{background:#eceef5}.btn.main{background:var(--green);border-color:var(--green);color:#fff}.btn.main:hover{background:#154f3a}.btn.on{background:var(--blue);color:#fff}.btn:disabled{opacity:.42;cursor:not-allowed}
+.status{margin-top:.8rem;min-height:3.1rem;padding:.7rem 1rem;border-radius:9px;background:var(--sand);color:var(--ink);font-size:.93rem;line-height:1.55}.status b{color:var(--blue)}.status code{background:rgba(255,253,248,.8)}
+.slider{display:grid;grid-template-columns:minmax(7rem,auto) 1fr minmax(3.5rem,auto);gap:.8rem;align-items:center;font-size:.92rem;margin:.55rem 0}.slider input{width:100%;accent-color:var(--green);height:1.6rem}.slider output{font:700 .9rem var(--mono);color:var(--red);text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:.7rem 0}.tile{background:var(--paper);border-radius:9px;padding:.55rem .8rem;font-size:.82rem;color:var(--muted);line-height:1.4}.tile b{display:block;font:700 1.35rem/1.4 var(--mono);color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.86rem;margin:.5rem 0}.legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.4rem;vertical-align:-.1rem}
+.mini{border-collapse:collapse;font:.8rem/1.5 var(--mono);width:100%}.mini th{background:#e9ebf2;color:var(--blue);text-align:left;padding:.3rem .55rem}.mini td{padding:.28rem .55rem;border-bottom:1px solid var(--line);transition:background .25s}.mini .hi td,.mini td.hi{background:#f8e8bf}.mini .good td,.mini td.good{background:#dfeee0}.mini .bad td,.mini td.bad{background:#f5dbd2}.mini .dim td,.mini td.dim{opacity:.35}
+.fc-controls{display:flex;gap:.6rem;margin:.4rem 0 1.1rem}.fc-controls button{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .82rem var(--mono);border-radius:8px;padding:.4rem 1rem}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem}.fc-card{border:0;background:none;perspective:900px;height:190px}.fc-inner{display:block;position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.fc-card[aria-pressed=true] .fc-inner{transform:rotateY(180deg)}.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;border-radius:12px;backface-visibility:hidden;overflow:auto}.fc-front{background:#e6e9f3;border:1px solid #c9cfe3;color:var(--blue);font:700 1.05rem/1.4 var(--serif)}.fc-front code{background:rgba(255,253,248,.7)}.fc-back{display:block;background:var(--card);border:1.5px solid var(--green);transform:rotateY(180deg);font-size:.88rem;line-height:1.5;text-align:left}.fc-hint{font:400 .74rem var(--mono);color:#59648f;margin-top:.7rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}.pager a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;text-decoration:none;font-weight:700}.pager a:hover{border-color:var(--blue)}.pager small{display:block;font:600 .8rem var(--mono);color:var(--muted)}.pager .nx{grid-column:2;text-align:right}
+footer{background:var(--sand);border-top:1px solid var(--line);color:var(--ink-2);font-size:.88rem;text-align:center;padding:2rem 1.5rem}footer a{color:var(--blue)}
+.weekmap{display:grid;margin:1.4rem 0}.weekmap .wk{display:grid;grid-template-columns:118px 1fr auto;gap:1.4rem;align-items:center;padding:1.05rem 0;border-top:1px solid var(--line)}.weekmap .wk:last-child{border-bottom:1px solid var(--line)}
+.wk-t{position:relative;display:block;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 6%,var(--card)));padding:7px 7px 5px;transition:transform .2s}.wk:hover .wk-t{transform:scale(1.04)}.wk-t .hero-art{display:block;width:100%}.wk small{display:block;font:600 .78rem var(--mono);color:var(--green)}
+.wk h4{margin:0 0 .15rem;font-size:1.22rem;line-height:1.35}.wk p{margin:0;font-size:.94rem;line-height:1.55;color:var(--ink-2)}.wk-l{display:flex;flex-direction:column;gap:.35rem}.wk-l a{font:600 .82rem var(--mono);white-space:nowrap;border:1.5px solid var(--blue);border-radius:8px;padding:.32rem .8rem;text-align:center;text-decoration:none}.wk-l a.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}.exhibits p{grid-column:1/-1;margin:0}.ex-q{font:600 1.32rem/1.45 var(--serif)}.ex-q b{color:var(--green)}.ex-d{color:var(--ink-2);font-size:.97rem}
+.exhibits a{display:grid;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}.exhibits a:hover{border-color:var(--blue);transform:translateY(-2px)}.exhibits small{font:600 .78rem var(--mono);color:var(--green)}.exhibits a>b{font:700 1.62rem/1.35 var(--mono);color:var(--green);letter-spacing:-.03em}.exhibits span{font-size:.9rem;line-height:1.45;color:var(--ink-2)}.exhibits small.bad{margin-top:.8rem;padding-top:.75rem;border-top:1.5px dashed var(--line)}.exhibits .bad{color:var(--red)!important}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.4rem}.loop div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;font-size:.91rem;line-height:1.55}.loop b{display:block;font:700 .86rem var(--mono);color:var(--red);margin-bottom:.4rem}
+.cks{margin:1.4rem 0}.ck{display:grid;grid-template-columns:8.4rem 1fr;gap:1.6rem;position:relative;padding-bottom:1.3rem}.ck-d{font:700 1.12rem/1.4 var(--serif);text-align:right;padding-top:.75rem}.ck-d small{display:block;font:600 .76rem var(--mono);color:var(--green)}.ck::before{content:"";position:absolute;left:9.2rem;top:0;bottom:0;width:2px;background:var(--line)}.ck::after{content:"";position:absolute;left:calc(9.2rem - 6px);top:1.25rem;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.ck-p{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;padding-left:.7rem}.ck-p a{border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 5%,var(--card)));color:var(--ink-2);border-radius:12px;padding:1rem 1.15rem;text-decoration:none;font-size:.9rem;line-height:1.5;transition:transform .2s}.ck-p a:hover{transform:translateY(-2px)}.ck-p b{display:block;font:700 1.06rem/1.4 var(--serif);color:var(--hero-a);margin-bottom:.15rem}
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);column-gap:2.4rem;margin:1.2rem 0}.shelf a{display:grid;grid-template-columns:12px 1fr auto;column-gap:.8rem;padding:.8rem 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);line-height:1.5}.shelf a::before{content:"";width:12px;height:12px;border-radius:3px;margin-top:.45rem;background:color-mix(in srgb,var(--hero-a) 55%,var(--card));grid-row:1/3}.shelf b{font:700 1.02rem/1.55 var(--serif);color:var(--blue)}.shelf a:hover b{color:var(--red)}.shelf small{font:600 .78rem/1.9 var(--mono);color:var(--muted)}.shelf span{grid-column:2/4;grid-row:2;font-size:.89rem;color:var(--ink-2)}
+@media(max-width:760px){body{font-size:16px}.container{padding:1.6rem 1rem 3rem}.toc ol{columns:1}.toc em{display:none}.viz-grid,.viz-two{grid-template-columns:minmax(0,1fr)}.viz-panel,.quiz-box,.exercise,.info-box,.study-guide,.toc{padding-left:1rem;padding-right:1rem}.slider{grid-template-columns:1fr auto}.slider input{grid-column:1/-1;grid-row:2}.weekmap .wk{grid-template-columns:88px 1fr;gap:.8rem 1rem}.wk-l{grid-column:1/-1;flex-direction:row}.wk-l a{flex:1;padding:.6rem}.exhibits,.shelf,.ck-p{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.ck{grid-template-columns:minmax(0,1fr);gap:.6rem;padding-left:1.6rem}.ck-d{text-align:left;padding:0}.ck-p{padding:0}.ck::before{left:6px}.ck::after{left:0;top:1.3rem}.btn{min-height:44px}.hero{margin:.8rem .8rem 0;padding:3.6rem 1.1rem 3rem}}
+@media(prefers-reduced-motion:reduce){.hk{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.hk{animation:none}.hero-art{display:none}.topbar,.rail,.progress,.controls,.fc-controls,.pager{display:none}.hero{color:#000;background:none}}
+
+mjx-container.wide:not([display]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}mjx-container[display]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container{position:relative}mjx-container>mjx-assistive-mml{max-width:100%;left:0}main{overflow-x:clip}
+</style></head><body><script>/* Shared widget library. Everything a widget needs hangs off DS; see AUTHORING.md. */
+const DS=(()=>{
+const C={ink:'#1b1b2b',blue:'#2a3c78',red:'#ab4733',green:'#1a6247',amber:'#b9791a',gold:'#e2b55a',purple:'#75518f',muted:'#6b675f',line:'#ded6c6',paper:'#f6f2e9',card:'#fffdf8'};
+const $=id=>document.getElementById(id);
+/* deterministic random numbers (mulberry32 + Box-Muller) */
+function rng(seed){let a=seed>>>0,spare=null;const u=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const n=(m=0,s=1)=>{if(spare!==null){const v=spare;spare=null;return m+s*v}const r=Math.sqrt(-2*Math.log(1-u())),t=2*Math.PI*u();spare=r*Math.sin(t);return m+s*r*Math.cos(t)};
+ const int=(lo,hi)=>lo+Math.floor(u()*(hi-lo+1));const shuffle=x=>{x=x.slice();for(let i=x.length-1;i>0;i--){const j=int(0,i);[x[i],x[j]]=[x[j],x[i]]}return x};
+ return Object.assign(()=>u(),{u,n,int,shuffle,pick:x=>x[int(0,x.length-1)],exp:(rate=1)=>-Math.log(1-u())/rate,normals:k=>Array.from({length:k},()=>n())})}
+const sum=x=>x.reduce((a,b)=>a+b,0),mean=x=>sum(x)/x.length,sd=x=>{const m=mean(x);return Math.sqrt(sum(x.map(v=>(v-m)**2))/(x.length-1))};
+const quantile=(x,q)=>{x=x.slice().sort((a,b)=>a-b);const h=(x.length-1)*q,i=Math.floor(h);return x[i]+(h-i)*((x[i+1]??x[i])-x[i])};
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0}):'n/a';
+const range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const NS='http://www.w3.org/2000/svg';
+function el(parent,tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function svg(target,w=640,h=300,label=''){const t=typeof target==='string'?$(target):target;t.innerHTML='';const s=el(null,'svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});t.appendChild(s);return s}
+function ticks(a,b,n=5){const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(k=>k*p>=s*.999)*p,r=[];for(let v=Math.ceil(a/m-1e-9)*m;v<=b+m*1e-6;v+=m)r.push(+v.toPrecision(12));return r}
+/* plot(target,{x:[a,b],y:[a,b],xlabel,ylabel,label,w,h,xlog,ylog,xticks,yticks,xfmt,yfmt}) */
+function plot(target,o){const w=o.w||640,h=o.h||300,L=o.left||58,R=16,TP=o.top||16,B=o.xlabel?46:28,s=svg(target,w,h,o.label||o.ylabel||'chart');
+ const mk=(d,log,a,b)=>{const f=log?Math.log10:v=>v,[p,q]=d.map(f);return v=>a+(f(v)-p)/(q-p)*(b-a)};const X=mk(o.x,o.xlog,L,w-R),Y=mk(o.y,o.ylog,h-B,TP);
+ const pw=(a,b)=>{const r=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)r.push(10**e);return r};
+ const g=el(s,'g');(o.yticks||(o.ylog?pw(...o.y):ticks(...o.y,4))).forEach(v=>{el(g,'line',{x1:L,x2:w-R,y1:Y(v),y2:Y(v),stroke:C.line});el(g,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:C.muted},o.yfmt?o.yfmt(v):fmt(v,4))});
+ (o.xticks||(o.xlog?pw(...o.x):ticks(...o.x,6))).forEach(v=>el(g,'text',{x:X(v),y:h-B+18,'text-anchor':'middle','font-size':12,fill:C.muted},o.xfmt?o.xfmt(v):fmt(v,4)));
+ el(g,'line',{x1:L,x2:w-R,y1:h-B,y2:h-B,stroke:C.muted});if(o.xlabel)el(g,'text',{x:(L+w-R)/2,y:h-6,'text-anchor':'middle','font-size':13,fill:C.ink},o.xlabel);if(o.ylabel)el(g,'text',{x:14,y:(TP+h-B)/2,'text-anchor':'middle','font-size':13,fill:C.ink,transform:`rotate(-90 14 ${(TP+h-B)/2})`},o.ylabel);
+ const layer=el(s,'g'),path=p=>p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');
+ return{svg:s,layer,X,Y,w,h,L,B,clear(){layer.innerHTML=''},
+  line:(p,a={})=>p.length?el(layer,'path',{d:path(p),fill:'none',stroke:a.color||C.blue,'stroke-width':a.width||2.2,'stroke-dasharray':a.dash||'none','stroke-linejoin':'round',opacity:a.opacity??1}):null,
+  area:(p,a={})=>el(layer,'path',{d:path(p)+`L${X(p.at(-1)[0])} ${Y(a.base??o.y[0])}L${X(p[0][0])} ${Y(a.base??o.y[0])}Z`,fill:a.color||C.blue,opacity:a.opacity??.2}),
+  dots:(p,a={})=>p.map(q=>el(layer,'circle',{cx:X(q[0]),cy:Y(q[1]),r:a.r||4,fill:a.color||C.blue,opacity:a.opacity??.8,stroke:a.stroke||'none'})),
+  bar:(x0,x1,y,a={})=>el(layer,'rect',{x:Math.min(X(x0),X(x1))+.5,y:Math.min(Y(y),Y(a.base??o.y[0])),width:Math.max(0,Math.abs(X(x1)-X(x0))-1),height:Math.abs(Y(y)-Y(a.base??o.y[0])),fill:a.color||C.blue,opacity:a.opacity??.85}),
+  vline:(x,a={})=>{el(layer,'line',{x1:X(x),x2:X(x),y1:TP,y2:h-B,stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:X(x)+(a.anchor==='end'?-6:6),y:a.ty||TP+12,'text-anchor':a.anchor||'start','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  hline:(y,a={})=>{el(layer,'line',{x1:L,x2:w-R,y1:Y(y),y2:Y(y),stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:w-R-4,y:Y(y)-6,'text-anchor':'end','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  text:(x,y,t,a={})=>el(layer,'text',{x:X(x)+(a.dx||0),y:Y(y)+(a.dy||0),'text-anchor':a.anchor||'start','font-size':a.size||12.5,'font-weight':a.weight||600,fill:a.color||C.ink},t)}}
+function hist(x,a,b,k){const c=Array(k).fill(0);x.forEach(v=>{const i=Math.floor((v-a)/(b-a)*k);if(i>=0&&i<k)c[i]++;else if(v===b)c[k-1]++});return c.map((n,i)=>({x0:a+(b-a)*i/k,x1:a+(b-a)*(i+1)/k,n}))}
+/* stepper(rootId,{frames,draw(frame,i),delay,labels}): builds Play / Back / Next / Reset and a status line (frame.say, HTML) */
+function stepper(root,o){const r=typeof root==='string'?$(root):root,c=document.createElement('div');c.className='controls';c.innerHTML='<button type="button" class="btn main">Play</button><button type="button" class="btn">Back</button><button type="button" class="btn">Next</button><button type="button" class="btn">Reset</button><span class="mono" style="font:600 .82rem var(--mono);color:var(--muted)"></span>';const st=document.createElement('div');st.className='status';st.setAttribute('aria-live','polite');r.append(c,st);
+ const[p,b,n,z]=c.querySelectorAll('button'),k=c.querySelector('span');let i=0,t=null,F=o.frames;const show=()=>{o.draw(F[i],i);st.innerHTML=F[i].say||'';k.textContent=`${i+1} / ${F.length}`;b.disabled=i===0;n.disabled=i===F.length-1};const stop=()=>{clearInterval(t);t=null;p.textContent='Play'};
+ p.onclick=()=>{if(t)return stop();if(i===F.length-1)i=-1;p.textContent='Pause';const go=()=>{if(i>=F.length-1)return stop();i++;show();if(i===F.length-1)stop()};t=setInterval(go,o.delay||1500);go()};
+ n.onclick=()=>{stop();if(i<F.length-1){i++;show()}};b.onclick=()=>{stop();if(i>0){i--;show()}};z.onclick=()=>{stop();i=0;show()};show();return{set(f){stop();F=f;i=0;show()},go(j){stop();i=j;show()}}}
+/* slider(container,{label,min,max,step,value,fmt,on(v)}) returns the input */
+function slider(parent,o){const p=typeof parent==='string'?$(parent):parent,l=document.createElement('label');l.className='slider';l.innerHTML='<span></span><input type="range"><output></output>';l.firstChild.textContent=o.label;const i=l.children[1],u=l.children[2];Object.assign(i,{min:o.min,max:o.max,step:o.step||1,value:o.value});const f=o.fmt||(v=>fmt(v,3));const go=()=>{u.textContent=f(+i.value);o.on&&o.on(+i.value)};i.oninput=go;u.textContent=f(o.value);p.appendChild(l);return i}
+function button(parent,text,fn,main){const b=document.createElement('button');b.type='button';b.className='btn'+(main?' main':'');b.textContent=text;b.onclick=()=>fn(b);(typeof parent==='string'?$(parent):parent).appendChild(b);return b}
+function table(target,cols,rows,cls){(typeof target==='string'?$(target):target).innerHTML='<table class="mini"><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>`<tr class="${cls?cls(r,i)||'':''}">`+r.map(v=>`<td>${v??'<i>NULL</i>'}</td>`).join('')+'</tr>').join('')+'</tbody></table>'}
+return{C,$,rng,sum,mean,sd,quantile,fmt,range,el,svg,ticks,plot,hist,stepper,slider,button,table,typeset:e=>window.MathJax?.typesetPromise?.([e])}})();
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button,.menu-panel a');if(!t){if(!e.target.closest('.menu'))document.querySelector('.menu')?.removeAttribute('open');return}
+ if(t.matches('.quiz-opt')){const q=t.closest('.quiz-box'),ok=t.dataset.correct==='true',f=q.querySelector('.quiz-feedback');q.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('correct','wrong'));t.classList.add(ok?'correct':'wrong');f.className='quiz-feedback '+(ok?'ok':'no');f.innerHTML='<strong>'+(ok?'Correct. ':'Not quite. ')+'</strong>'+t.nextElementSibling.innerHTML;DS.typeset(f)}
+ else if(t.matches('.fc-card')){flip(t,t.getAttribute('aria-pressed')!=='true')}
+ else if(t.dataset.fc){const g=t.closest('section').querySelector('.fc-grid'),c=[...g.children];if(t.dataset.fc==='shuffle')c.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(x=>g.append(x[1]));c.forEach(x=>flip(x,t.dataset.fc==='all'))}
+ else if(t.matches('.ct-btn')){const r=t.closest('.code-tabs'),b=[...r.querySelectorAll('.ct-btn')],i=b.indexOf(t);b.forEach((x,j)=>{x.classList.toggle('active',i===j);x.setAttribute('aria-selected',i===j)});r.querySelectorAll('.ct-panel').forEach((x,j)=>x.classList.toggle('active',i===j))}
+ else if(t.matches('.copy')){const x=t.closest('.code').querySelector('pre code').textContent;try{await navigator.clipboard.writeText(x);t.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(t.closest('.code').querySelector('pre code'));getSelection().removeAllRanges();getSelection().addRange(r);t.textContent='Press Ctrl+C'}setTimeout(()=>t.textContent='Copy',1800)}});
+function flip(c,on){c.setAttribute('aria-pressed',on);c.querySelector('.fc-front').setAttribute('aria-hidden',on);c.querySelector('.fc-back').setAttribute('aria-hidden',!on)}
+document.addEventListener('DOMContentLoaded',()=>{const L=[...document.querySelectorAll('.rail a')],S=L.map(a=>document.getElementById(a.hash.slice(1))),bar=document.querySelector('.progress i');const f=()=>{const y=scrollY+innerHeight*.3;let k=0;S.forEach((s,i)=>{if(s.offsetTop<=y)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k));bar.style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'};addEventListener('scroll',f,{passive:true});f()});
+/* Inline formulas wider than their column scroll inside themselves. */
+(()=>{const fit=()=>document.querySelectorAll('mjx-container:not([display])').forEach(m=>{m.classList.remove('wide');const p=m.closest('p,li,td,summary,dd,.quiz-fb,div');if(p&&m.getBoundingClientRect().width>p.clientWidth-2&&p.clientWidth)m.classList.add('wide')});
+addEventListener('load',()=>window.MathJax?.startup?.promise?.then(()=>{fit();return document.fonts.ready}).then(()=>requestAnimationFrame(fit)));addEventListener('resize',fit);document.addEventListener('click',()=>setTimeout(fit,60))})();
+</script>
+<a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html">Claim, Check, Ship</a><details class="menu"><summary>All pages</summary><div class="menu-panel"><div><p>Start here</p><a href="index.html">Home</a><a href="first_steps.html">First steps: shell, diff and Git</a><a href="setup.html">Set up your computer</a><a href="python.html">Python refresher</a><a href="numpy_pandas.html">NumPy and pandas</a><a href="plotting.html">Plots that tell the truth</a><a href="chance.html">Chance from zero</a></div><div><p>Weekly chapters</p><a href="week1.html" aria-current=page>Week 1: Reproducible work</a><a href="week2.html">Week 2: Working with an agent</a><a href="week3.html">Week 3: Tables and data contracts</a><a href="week4.html">Week 4: Simulation as evidence</a><a href="week5.html">Week 5: Honest models</a><a href="week6.html">Week 6: Counterexamples and proof</a><a href="week7.html">Week 7: Change points</a></div><div><p>Practice labs</p><a href="lab1.html">Lab 1: The stranger test</a><a href="lab2.html">Lab 2: One brief, five mistakes</a><a href="lab3.html">Lab 3: Sabotage and contracts</a><a href="lab4.html">Lab 4: The coverage wall</a><a href="lab5.html">Lab 5: The 98% model that knows nothing</a><a href="lab6.html">Lab 6: Break it, then prove it</a></div><div><p>Theory and reading</p><a href="inference.html">Probability and inference</a><a href="risk.html">Risk, regularisation and selection</a><a href="density_clustering.html">Density estimation and clustering</a><a href="highdim.html">High-dimensional probability</a><a href="xai.html">Explaining models</a><a href="neural.html">Neural networks in one sitting</a><a href="statistical_english.html">Reading and asking in statistical English</a></div><div><p>Optional toolbox</p><a href="cleaning.html">Cleaning and feature recipes</a><a href="tuning.html">Tuning and experiment tracking</a><a href="serving.html">Serving a model</a><a href="agent_extensions.html">MCP, skills and local models</a><a href="multi_agent.html">Several agents at once</a><a href="verification.html">The verification landscape</a><a href="finding_data.html">Colab, Kaggle and finding data</a></div><div><p>Look it up</p><a href="cheatsheet.html">Cheatsheet</a></div></div></details></header><div class="progress" aria-hidden="true"><i></i></div><div class="hero has-art" style="--hero-a:#15553f;--hero-b:#1c7a5a"><div class="hero-content"><div class="kicker">Week 1: shell, Git, uv</div><h1>Can a <em>stranger</em> rerun my work?</h1><p class="subtitle">The shell, version control and locked environments turn “it works on my machine” into something another person can check.</p><div class=facts><span>Review: 30 min</span><span>With optional parts: 3 to 4 h</span></div></div><svg class="hero-art" viewBox="0 0 480 350" role="img" aria-label="Line 2 of the weather file with 18.0 and with 18.1. The first 16 digits of the SHA-256 checksum of the original file are 3f75577b04d1719d; the checksum of the edited file is left as sixteen question marks to predict."><text x="22.0" y="24.0" font-size="15" fill="#55556a" text-anchor="start" font-weight="500" xml:space="preserve">weather_daily.csv, line 2</text><g class="hk" style="animation-delay:0.29s"><rect x="20.0" y="32.0" width="440.0" height="40.0" rx="8" fill="#f4eee1" stroke="#cfc5b1" stroke-width="1.5" /><text x="34.0" y="59.0" font-size="20" fill="#1b1b2b" text-anchor="start" font-weight="500" class=mono xml:space="preserve">2012-10-03,18.0,7.2,0.0,18.4</text><rect x="199.5" y="38.0" width="17.0" height="28.0" rx="4" fill="none" stroke="#7f560a" stroke-width="2.4" /><rect x="20.0" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="32.8" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">3</text><rect x="47.6" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="60.4" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">f</text><rect x="75.2" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="88.0" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">7</text><rect x="102.8" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="115.6" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">5</text><rect x="130.4" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="143.2" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">5</text><rect x="158.0" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="170.8" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">7</text><rect x="185.6" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="198.4" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">7</text><rect x="213.2" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="226.0" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">b</text><rect x="240.8" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="253.6" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">0</text><rect x="268.4" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="281.2" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">4</text><rect x="296.0" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="308.8" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">d</text><rect x="323.6" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="336.4" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">1</text><rect x="351.2" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="364.0" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">7</text><rect x="378.8" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="391.6" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">1</text><rect x="406.4" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="419.2" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">9</text><rect x="434.0" y="78.0" width="25.6" height="34.0" rx="4" fill="rgba(134,168,214,0.256)" stroke="rgba(134,168,214,0.88)" stroke-width="1.2" /><text x="446.8" y="101.5" font-size="18" fill="rgba(27,27,43,0.82)" text-anchor="middle" font-weight="500" class=mono xml:space="preserve">d</text></g><text x="22.0" y="142.0" font-size="15" fill="#55556a" text-anchor="start" font-weight="500" xml:space="preserve">the same file, one digit edited</text><g class="hk" style="animation-delay:0.38s"><rect x="20.0" y="150.0" width="440.0" height="40.0" rx="8" fill="#f4eee1" stroke="#cfc5b1" stroke-width="1.5" /><text x="34.0" y="177.0" font-size="20" fill="#1b1b2b" text-anchor="start" font-weight="500" class=mono xml:space="preserve">2012-10-03,18.1,7.2,0.0,18.4</text><rect x="199.5" y="156.0" width="17.0" height="28.0" rx="4" fill="rgba(226,181,90,0.352)" stroke="#7f560a" stroke-width="2.4" /></g><g class="hk" style="animation-delay:0.47s"><rect x="20.0" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="32.8" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="47.6" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="60.4" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="75.2" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="88.0" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="102.8" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="115.6" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="130.4" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="143.2" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="158.0" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="170.8" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="185.6" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="198.4" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="213.2" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="226.0" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="240.8" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="253.6" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="268.4" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="281.2" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="296.0" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="308.8" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="323.6" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="336.4" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="351.2" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="364.0" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="378.8" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="391.6" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="406.4" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="419.2" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text><rect x="434.0" y="196.0" width="25.6" height="34.0" rx="4" fill="rgba(226,181,90,0.256)" stroke="#7f560a" stroke-width="1.8" /><text x="446.8" y="219.5" font-size="18" fill="#7f560a" text-anchor="middle" font-weight="700" class=mono xml:space="preserve">?</text></g><g class="hk" style="animation-delay:0.56s"><text x="240.0" y="276.0" font-size="20" fill="#1b1b2b" text-anchor="middle" font-weight="700" xml:space="preserve">Predict: how many of the 16 change?</text></g><text x="240.0" y="342.0" font-size="16" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">One digit changes. What happens to the checksum?</text></svg></div><nav class="rail" aria-label="Sections"><a href="#problem"><b>01</b><span>A figure that nobody can rebuild</span></a><a href="#shell"><b>02</b><span>The shell: saying where you are</span></a><a href="#pipes"><b>03</b><span>Questions to a file, without opening it</span></a><a href="#git"><b>04</b><span>Git: three places for every file</span></a><a href="#diff"><b>05</b><span>Reading changes before you keep them</span></a><a href="#uv"><b>06</b><span>Environments: the same libraries everywhere</span></a><a href="#undo"><b>07</b><span>Undoing things without fear</span></a><a href="#branches"><b>08</b><span>Branches and conflicts</span></a><a href="#github"><b>09</b><span>GitHub: a place to meet</span></a><a href="#secrets"><b>10</b><span>What must never go in</span></a><a href="#determinism"><b>11</b><span>Same code, same data, different answer</span></a><a href="#readme"><b>12</b><span>A README and a claim that can fail</span></a><a href="#mistakes"><b>13</b><span>Common mistakes</span></a><a href="#reference"><b>14</b><span>Reference</span></a><a href="#terms"><b>15</b><span>Key terms</span></a></nav><main class="container" id="main"><div class="study-guide"><h3>What you will be able to do</h3>
+<p>Move around a project in the shell, answer small questions about a data file without opening it, record your work as Git commits you can explain, and hand over a project that another person can rebuild from an empty folder.</p>
+<p><strong>If you have thirty minutes after the lectures</strong>, reread <a href="#git">the three places of Git</a>, <a href="#diff">reading changes</a> and <a href="#readme">the README</a>. The sections marked <em>Optional</em> go beyond the lecture.</p>
+<p>Keep your own <code>bridge-lab</code> folder open and type the commands. Reading about the shell teaches about as much as reading about swimming. The Terminal examples follow one another in a single shell session, so start from the project folder and keep the window open. The Python examples share one Python session.</p>
+<p><strong>If the shell, Bash, Git or a diff is new to you</strong>, read <a href="first_steps.html">First steps</a> before or after the lecture. It explains each of them slowly, with the save file of a small game. This chapter uses the same commands on a real project.</p>
+<p>You need the course project on your computer. If you do not have it yet, start with <a href="setup.html">Set up your computer</a>.</p>
+</div><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#problem">A figure that nobody can rebuild</a><em class=tg-mon>Monday</em></li><li><a href="#shell">The shell: saying where you are</a><em class=tg-mon>Monday</em></li><li><a href="#pipes">Questions to a file, without opening it</a><em class=tg-opt>Optional</em></li><li><a href="#git">Git: three places for every file</a><em class=tg-mon>Monday</em></li><li><a href="#diff">Reading changes before you keep them</a><em class=tg-wed>Wednesday</em></li><li><a href="#uv">Environments: the same libraries everywhere</a><em class=tg-wed>Wednesday</em></li><li><a href="#undo">Undoing things without fear</a><em class=tg-wed>Wednesday</em></li><li><a href="#branches">Branches and conflicts</a><em class=tg-wed>Wednesday</em></li><li><a href="#github">GitHub: a place to meet</a><em class=tg-wed>Wednesday</em></li><li><a href="#secrets">What must never go in</a><em class=tg-opt>Optional</em></li><li><a href="#determinism">Same code, same data, different answer</a><em class=tg-opt>Optional</em></li><li><a href="#readme">A README and a claim that can fail</a><em class=tg-wed>Wednesday</em></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#reference">Reference</a><em class=tg-ref>Reference</em></li><li><a href="#terms">Key terms</a><em class=tg-ref>Reference</em></li></ol></nav><section id="problem" data-tag="mon"><div class="section-number">01 / Monday</div><h2>A figure that nobody can rebuild</h2><p>A classmate sends you a figure. It shows that the Fremont Bridge in Seattle carries far more bicycles at 08:00 on weekdays than at weekends. You like it, and you want to check one detail, so you ask for the code. You receive a file called <code>final_v3_REAL.py</code>. You run it:</p>
+<pre class="term-out" tabindex="0">FileNotFoundError: [Errno 2] No such file or directory: &#x27;C:/Users/mei/Desktop/bike/data (2).csv&#x27;</pre><p>You fix the path. Now a function is missing, because your version of a library is newer. You fix that too. The figure appears, but the bar at 08:00 is lower than in the picture you were sent. Which one is right? Your classmate no longer remembers which version of the script made the picture.</p>
+<p>Nothing here is dishonest and nothing is difficult. The claim may well be true. The trouble is that <strong>nobody can check it</strong>, not even its author.</p>
+<div class="info-box green"><div class="info-label">Key idea</div><p class="box-title">A result is reproducible when a stranger can rebuild it</p><p>A <strong>stranger</strong> is someone who has your repository and nothing else: no access to your laptop, no memory of what you did, no chance to ask you a question. In three months, the stranger will usually be you.</p>
+</div><p>Scientists use two related words, and it helps to keep them apart. A result is <strong>reproducible</strong> if the same data and the same code give the same answer. It is <strong>replicable</strong> if a new study, with new data, reaches a consistent answer. Reproducible does not mean correct: a wrong calculation can be repeated perfectly. But a result that cannot be reproduced cannot even be examined, so it is the first thing to secure.</p>
+<p>This course uses one loop every week.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Step</th>
+<th>Question</th>
+<th>This week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claim</strong></td>
+<td>What exactly am I saying? Could it be false?</td>
+<td>“Anyone can rebuild Figure 1 with one command.”</td>
+</tr>
+<tr>
+<td><strong>Check</strong></td>
+<td>What is the cheapest test that could prove me wrong?</td>
+<td>Clone it into an empty folder and follow the README.</td>
+</tr>
+<tr>
+<td><strong>Ship</strong></td>
+<td>Can the evidence be found and rerun later?</td>
+<td>A commit that contains the code, the lock file and a README.</td>
+</tr>
+</tbody>
+</table></div><p>To make the claim true you need to control four things. The rest of this chapter takes them in turn.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>What can differ</th>
+<th>Typical symptom</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where files are</td>
+<td><code>FileNotFoundError</code></td>
+<td>relative paths, the shell</td>
+</tr>
+<tr>
+<td>Which version of the code</td>
+<td>“It worked yesterday”</td>
+<td>Git</td>
+</tr>
+<tr>
+<td>Which versions of the libraries</td>
+<td>A missing function, a changed default</td>
+<td>uv and its lock file</td>
+</tr>
+<tr>
+<td>Which random numbers, which order</td>
+<td>Slightly different numbers each time</td>
+<td>seeds and explicit sorting</td>
+</tr>
+</tbody>
+</table></div><div class="viz-panel" id="w-w1-stranger"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>Can a stranger rebuild your figure?</h4></div><div class="viz-two"><div id="w1-stranger-c" style="display:grid;gap:.45rem"></div><div id="w1-stranger-o"></div></div><div class="status" id="w1-stranger-st" aria-live="polite"></div>
+<script>(()=>{const K=[['push','Commits pushed to GitHub'],['readme','README names the command'],['lock','uv.lock committed'],['data','Data (or a download script) included'],['rel','Paths relative to the project'],['seed','Random steps have a fixed seed']],on=Object.fromEntries(K.map(k=>[k[0],k[0]==='push']));
+K.forEach(([k,t])=>{const l=document.createElement('label');l.style.cssText='display:flex;gap:.6rem;align-items:center;min-height:36px;cursor:pointer';l.innerHTML='<input type="checkbox" style="width:1.15rem;height:1.15rem;accent-color:#1a6247"><span></span>';l.firstChild.checked=on[k];l.lastChild.textContent=t;l.firstChild.onchange=e=>{on[k]=e.target.checked;go()};DS.$('w1-stranger-c').append(l)});
+const S=[['git clone ...','push','The repository on GitHub is empty or old.'],['read README.md','readme','The stranger guesses which of nine scripts makes the figure.'],['uv sync','lock','It installs, but with newer versions than yours. This one does not stop: it <b>warns nobody</b>.',1],['load the data','data','FileNotFoundError: the CSV was only on your laptop.'],['run the script','rel','FileNotFoundError: C:/Users/mei/Desktop/...'],['compare the numbers','seed','The analysis uses a random sample. The figure appears, and its numbers differ a little from the report.']];
+function go(){let dead=false,first=null,soft=null;const r=S.map(([c,k,m,w])=>{if(dead)return[c,'not reached','dim'];if(on[k])return[c,'ok','good'];if(w){soft=soft||m;return[c,'risky','hi']}dead=true;first=m;return[c,'fails','bad']});DS.table('w1-stranger-o',['stranger does','result'],r.map(x=>x.slice(0,2)),(_,i)=>r[i][2]);DS.$('w1-stranger-st').innerHTML=first?`<b>Stopped.</b> ${first}`:soft?`<b>Finished, with doubt.</b> ${soft}`:'<b>Reproduced.</b> The stranger never had to write to you.'}go()})()</script>
+<div class="viz-cap"><p>Tick the ingredients one at a time and watch how far the stranger gets. Notice that a missing lock file does not stop them. It leaves a doubt that nobody sees, which can be worse than an error.</p>
+</div></div><div class="quiz-box" id="quiz1"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You rerun your own script on the same computer and get exactly the same number. What have you shown?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>The number is correct.</span></button><template>A script with a wrong formula also returns the same number every time. Repetition says nothing about correctness.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>A stranger can reproduce the number.</span></button><template>Your computer still has your files, your paths and your installed libraries. The stranger has none of them.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>On this computer, in its present state, the script gives a stable answer.</span></button><template>That is a useful first check, and it is all this check can show. The stranger test needs a different computer or at least an empty folder.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>The result is replicable.</span></button><template>Replication means new data and a consistent finding. You used the same data.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="shell" data-tag="mon"><div class="section-number">02 / Monday</div><h2>The shell: saying where you are</h2><p>A classmate sends you the command that draws the figure. You type exactly the same command and get <code>No such file or directory</code>. How can the same line work on one computer and fail on another?</p>
+<p>A <strong>shell</strong> is a program that reads a line of text, runs the command in it, and shows the result. <strong>Bash</strong> is the shell used in this course. The window it runs in is called a <strong>terminal</strong>. It is like the command console of a game: you type a line instead of using the menus, and what you can write down you can repeat and share. A <strong>script</strong> is a file with such lines, a small mod of your own. Unlike a game, the shell works on your real files.</p>
+<p>Why learn it, when you have a mouse? Because a command can be written down. “Click on the third folder” cannot go into a README; <code>cd data/raw</code> can. Coding agents, which you will meet next week, also work by writing shell commands, and you cannot supervise a language you cannot read.</p>
+<p>The first idea is the <strong>current folder</strong>. At every moment, the shell is <em>in</em> one folder, and names you type are looked up from there.</p>
+<figure class="code"><figcaption><span>Where am I, and what is here?</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">pwd</span>
+ls</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">~/bridge-lab
+AGENTS.md
+README.md
+data
+figs
+labs
+opencode.json
+pyproject.toml
+src
+tests
+uv.lock</pre></div></figure><p><code>pwd</code> means <em>print working directory</em>. The sign <code>~</code> is short for your home folder. <code>ls</code> lists what is inside. Add options, which begin with a dash, to change how a command behaves:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">ls -l data/raw</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">total 3296
+-rw-r--r-- 1 phonchi phonchi     255 Dec 22 21:15 SNAPSHOT.json
+-rw-r--r-- 1 phonchi phonchi 3217565 Dec 22 21:15 fremont_hourly.csv
+-rw-r--r-- 1 phonchi phonchi  150985 Dec 22 21:15 weather_daily.csv</pre></div></figure><p>The number before the date is the size in bytes. The CSV file with hourly counts has about 3.2 million bytes. Now move:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">cd</span> data/raw
+<span class="fn">pwd</span>
+ls
+<span class="fn">cd</span> ../..
+pwd</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">~/bridge-lab/data/raw
+SNAPSHOT.json
+fremont_hourly.csv
+weather_daily.csv
+~/bridge-lab</pre></div></figure><p><code>cd</code> changes the current folder. The name <code>..</code> means <em>the folder above</em>, so <code>../..</code> goes up twice. The name <code>.</code> means <em>this folder</em>.</p>
+<h3>Absolute and relative paths</h3>
+<p>A <strong>path</strong> is the address of a file. There are two kinds:</p>
+<ul>
+<li>An <strong>absolute path</strong> starts at the top of the disk: <code>/home/mei/bridge-lab/data/raw/fremont_hourly.csv</code>, or <code>C:\Users\mei\...</code> on Windows. It means the same thing wherever you are, but only on <em>your</em> computer.</li>
+<li>A <strong>relative path</strong> starts from the current folder: <code>data/raw/fremont_hourly.csv</code>. It works on every computer, as long as you start in the same place.</li>
+</ul>
+<p>For shared work, the rule is simple. <strong>Use paths relative to the project folder, and always run commands from the project folder.</strong></p>
+<div class="viz-panel" id="w-w1-paths"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>Walk along a path</h4></div><div class="viz-grid"><div id="w1-paths-tree"></div><div><p style="margin:0 0 .4rem;font-weight:600">You are in</p><div class="controls" id="w1-paths-cwd" style="margin-top:0"></div><p style="margin:.9rem 0 .4rem;font-weight:600"><label for="w1-paths-sel">You type</label></p><select id="w1-paths-sel" style="font:600 .9rem var(--mono);padding:.5rem;width:100%;border:1.5px solid var(--line);border-radius:8px;background:var(--card)"></select></div></div><div class="status" id="w1-paths-st" aria-live="polite"></div>
+<script>(()=>{const T=[['bridge-lab',0,1],['bridge-lab/data',1,1],['bridge-lab/data/raw',2,1],['bridge-lab/data/raw/fremont_hourly.csv',3,0],['bridge-lab/labs',1,1],['bridge-lab/labs/lab1_figure.py',2,0],['bridge-lab/figs',1,1]];
+const S=new Set(T.map(t=>t[0]));let cwd='bridge-lab';const sel=DS.$('w1-paths-sel');['data/raw/fremont_hourly.csv','../data/raw/fremont_hourly.csv','./labs/lab1_figure.py','lab1_figure.py','../../labs','..'].forEach(p=>sel.add(new Option(p,p)));
+const B=['bridge-lab','bridge-lab/labs','bridge-lab/data/raw'].map(d=>[d,DS.button('w1-paths-cwd',d,()=>{cwd=d;go()})]);
+function go(){B.forEach(([d,b])=>b.classList.toggle('on',d===cwd));let at=cwd.split('/'),steps=[cwd],ok=true;let out=false;for(const p of sel.value.split('/')){if(p==='.')continue;if(p==='..'&&at.length===1){out=true;steps.push('(outside the project)');break}if(p==='..'){at.pop();steps.push(at.join('/')||'(the folder above bridge-lab)')}else{at.push(p);steps.push(at.join('/'));if(!S.has(at.join('/'))){ok=false;break}}}
+const end=out?'':at.join('/'),s=DS.svg('w1-paths-tree',420,232,'Folder tree with current folder and resolved path');T.forEach(([p,l,d],i)=>{const y=8+i*32,hit=ok&&p===end,c=p===cwd;if(hit||c)DS.el(s,'rect',{x:l*26,y,width:412-l*26,height:27,rx:6,fill:hit?'#dfeee0':'#f8e8bf'});DS.el(s,'text',{x:l*26+8,y:y+19,'font-size':15,class:'mono','font-weight':d?600:400,fill:DS.C.ink},p.split('/').pop()+(d?'/':''));const tag=[c?'you are here':'',hit?'found':''].filter(Boolean).join(', ');if(tag)DS.el(s,'text',{x:406,y:y+19,'text-anchor':'end','font-size':13,'font-weight':700,fill:hit?DS.C.green:DS.C.amber},tag)});
+DS.$('w1-paths-st').innerHTML=steps.map(x=>`<code>${x}</code>`).join(' &rarr; ')+'<br>'+(ok?(end?'<b>Found.</b> Every step of the path exists.':'<b>Outside the project.</b> The path leaves the folder you share. What it finds there depends on the computer.'):'<b>No such file or directory.</b> The walk stops at the first name that does not exist.')}
+sel.onchange=go;go()})()</script>
+<div class="viz-cap"><p>Choose where you are and what you type. The shell follows the path one name at a time. Try the same path from two different folders.</p>
+</div></div><p>A relative path has a hidden assumption: the place you start from. Here is the course’s own figure script, run from the project folder and then from inside <code>labs/</code>.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">uv run python labs/lab1_figure.py</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">timestamp  weekday  weekend
+timestamp
+8            428.9     61.9
+17           372.8    142.1</pre></div></figure><figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">cd</span> labs
+uv run python lab1_figure.py <span class="num">2</span>&gt;&amp;<span class="num">1</span> | tail -n <span class="num">1</span>
+<span class="fn">cd</span> ..</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">FileNotFoundError: [Errno 2] No such file or directory: &#x27;figs/lab1.png&#x27;</pre></div></figure><p><code>2&gt;&amp;1 | tail -n 1</code> only shortens the output: it keeps the last line of a long error message, which is the line to read first.</p>
+<p>The same script and the same computer give a success and a failure. In the second run, the script asked to save <code>figs/lab1.png</code>, the shell was in <code>labs/</code>, and there is no folder <code>labs/figs</code>. This is why a README should say <em>where</em> to stand as well as <em>what</em> to type.</p>
+<div class="info-box warm"><div class="info-label">Watch out</div><p class="box-title">Reading a path error</p><p>Before you change the code, run <code>pwd</code> and <code>ls</code>. In most cases the file is where it should be and <em>you</em> are not.</p>
+</div><div class="quiz-box" id="quiz2"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You are in <code>bridge-lab/labs</code>. Which command shows the first lines of the hourly data?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span><code>head data/raw/fremont_hourly.csv</code></span></button><template>This looks for <code>bridge-lab/labs/data/raw/...</code>. There is no <code>data</code> folder inside <code>labs</code>.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span><code>head /data/raw/fremont_hourly.csv</code></span></button><template>A path that starts with <code>/</code> begins at the top of the disk, not at the project.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span><code>head ../data/raw/fremont_hourly.csv</code></span></button><template><code>..</code> goes up to <code>bridge-lab</code>, and from there <code>data/raw/...</code> exists.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span><code>head ../../data/raw/fremont_hourly.csv</code></span></button><template>Two steps up leaves the project. You then look for a <code>data</code> folder beside <code>bridge-lab</code>.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz3"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Which line is safest in a script that you will share?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span><code>pd.read_csv(&quot;C:/Users/mei/bridge-lab/data/raw/weather_daily.csv&quot;)</code></span></button><template>An absolute path works only for a user called mei on Windows.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span><code>pd.read_csv(&quot;weather_daily.csv&quot;)</code></span></button><template>This works only if the reader starts Python inside <code>data/raw</code>, which nobody will guess.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span><code>pd.read_csv(&quot;~/Desktop/weather_daily.csv&quot;)</code></span></button><template><code>~</code> is your home folder. The stranger’s Desktop does not contain your file.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">D</span><span><code>pd.read_csv(&quot;data/raw/weather_daily.csv&quot;)</code></span></button><template>It is relative to the project folder, and the file travels with the repository.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="pipes" data-tag="opt"><div class="section-number">03 / Optional</div><h2>Questions to a file, without opening it</h2><p>The hourly file has more than a hundred thousand rows. A spreadsheet will open it slowly, and may quietly change dates on the way. The shell can answer simple questions at once and never alters the file.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">wc -l data/raw/*.csv
+head -n <span class="num">4</span> data/raw/fremont_hourly.csv
+tail -n <span class="num">2</span> data/raw/fremont_hourly.csv</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0"> 124129 data/raw/fremont_hourly.csv
+   5173 data/raw/weather_daily.csv
+ 129302 total
+timestamp,total,nb,sb
+2012-10-03 00:00,13,4,9
+2012-10-03 01:00,10,4,6
+2012-10-03 02:00,2,1,1
+2026-11-30 22:00,28,7,21
+2026-11-30 23:00,18,3,15</pre></div></figure><p><code>wc -l</code> counts lines, including the header. <code>head</code> and <code>tail</code> show the beginning and the end. The <code>*</code> matches any text, so <code>data/raw/*.csv</code> means every CSV file in that folder.</p>
+<p><code>grep</code> keeps the lines that contain a pattern. In this file a missing count is an empty field, so a missing row ends in three commas.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">grep -c <span class="str">&#x27;,,,$&#x27;</span> data/raw/fremont_hourly.csv
+grep <span class="str">&#x27;,,,$&#x27;</span> data/raw/fremont_hourly.csv | head -n <span class="num">6</span></code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">30
+2013-03-10 02:00,,,
+2013-06-14 09:00,,,
+2013-06-14 10:00,,,
+2014-03-09 02:00,,,
+2015-03-08 02:00,,,
+2015-04-21 11:00,,,</pre></div></figure><p>The option <code>-c</code> counts matching lines, and <code>$</code> means <em>end of line</em>. There are 30 hours with no count. Look at 2013-03-10 02:00 and 2014-03-09 02:00. Both are on the second Sunday in March, when clocks in Seattle jump from 02:00 to 03:00. That hour never existed. The gaps in June 2013 are different: the hour existed, and the record is missing. Two rows that look the same can have different causes, a theme that returns in <a href="week3.html">week 3</a>.</p>
+<h3>Pipes</h3>
+<p>The vertical bar <code>|</code> is called a <strong>pipe</strong>. It sends the output of one command into the next one. Each command does one small job, and you build an answer from left to right. What is the largest number of bicycles in one hour?</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">tail -n +2 data/raw/fremont_hourly.csv | cut -d, -f2 | sort | tail -n <span class="num">1</span></code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">998</pre></div></figure><p>Read it aloud: skip the header, keep the second field, sort, take the last line. The answer looks like a sensible number of bicycles. It is wrong.</p>
+<details class="reveal"><summary><span class="rv-tag">Predict first</span>The command ran without an error and gave a plausible number. Where is the mistake?<span class="rv-hint">Commit to an answer, then open</span></summary><div class="rv-body"><p><code>sort</code> compares <strong>text</strong>, character by character. As text, <code>998</code> comes after <code>1097</code>, because the character <code>9</code> comes after <code>1</code>. The option <code>-n</code> asks for numerical order:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">tail -n +2 data/raw/fremont_hourly.csv | cut -d, -f2 | sort -n | tail -n <span class="num">1</span></code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">1097</pre></div></figure><p>Nothing warned you. The first answer was a real value from the file, in a believable range, and still not the maximum.</p>
+</div></details><div class="viz-panel" id="w-w1-pipe"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>The same pipe, with text order and with number order</h4></div><div class="controls" id="w1-pipe-m" style="margin:0 0 .8rem"></div><div id="w1-pipe-v"></div><div id="w1-pipe-r"></div>
+<script>(()=>{const D=[['07:00','312'],['08:00','1041'],['09:00','587'],['10:00','98'],['11:00','87'],['12:00','104']];let num=false,st;
+const cols=['file','cut -d, -f2','sort','tail -n 1'];
+function frames(){const c=D.map(d=>d[1]),s=c.slice().sort(num?(a,b)=>a-b:(a,b)=>a<b?-1:1),nm=num?'sort -n':'sort';return[{k:1,say:'Six rows of a small table: time and count, separated by a comma. The true maximum is <b>1041</b>.'},{k:2,say:'<code>cut -d, -f2</code> keeps the second field of every line. The times are gone.'},{k:3,say:num?'<code>sort -n</code> compares <b>numbers</b>. 1041 goes to the end.':'<code>sort</code> compares <b>text</b>, one character at a time. &ldquo;98&rdquo; comes after &ldquo;1041&rdquo; because 9 comes after 1.'},{k:4,say:num?'<code>tail -n 1</code> keeps the last line: <b>1041</b>. Correct.':'<code>tail -n 1</code> keeps the last line: <b>98</b>. No error, no warning, wrong answer.'}].map(f=>({...f,c,s,nm}))}
+function draw(f){const s=DS.svg('w1-pipe-v',640,236,'Data flowing through a pipe');const L=[D.map(d=>d.join(',')),f.c,f.s,[f.s[5]]];cols.forEach((h,i)=>{const x=8+i*160,on=i<f.k;DS.el(s,'rect',{x,y:4,width:142,height:28,rx:6,fill:i===f.k-1?DS.C.green:'#e6e9f3'});DS.el(s,'text',{x:x+71,y:23,'text-anchor':'middle','font-size':13.5,class:'mono','font-weight':600,fill:i===f.k-1?'#fff':DS.C.blue},i===2?f.nm:h);if(i<3)DS.el(s,'text',{x:x+151,y:23,'text-anchor':'middle','font-size':16,'font-weight':700,fill:DS.C.muted},'|');if(on)L[i].forEach((v,j)=>{const last=i===3,bad=last&&v!=='1041';DS.el(s,'rect',{x,y:42+j*32,width:142,height:27,rx:5,fill:last?(bad?'#f5dbd2':'#dfeee0'):v.endsWith('1041')?'#f8e8bf':DS.C.paper});DS.el(s,'text',{x:x+130,y:61+j*32,'text-anchor':'end','font-size':14.5,class:'mono',fill:DS.C.ink},v)})})}
+const b=[['sort (text)',false],['sort -n (numbers)',true]].map(([t,v])=>DS.button('w1-pipe-m',t,()=>{num=v;b.forEach((x,i)=>x.classList.toggle('on',i===+num));st.set(frames())}));b[0].classList.add('on');st=DS.stepper('w1-pipe-r',{frames:frames(),draw,delay:2000})})()</script>
+<div class="viz-cap"><p>Step through the pipe, then switch the sort mode. The yellow cell is the true maximum. Small invented numbers are used so that all rows fit.</p>
+</div></div><p>This is your first example of the pattern this course is built on: <strong>a result that looks right and is not</strong>. The defence is a second, independent way to reach the same number. For a maximum, that is cheap:</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">from</span> src.bridge <span class="kw">import</span> load_hourly
+d = load_hourly()
+<span class="fn">print</span>(d[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].max())
+<span class="fn">print</span>(d.loc[d[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].idxmax()])</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">1097.0
+timestamp    2019-06-11 17:00:00
+total                     1097.0
+nb                         850.0
+sb                         247.0
+Name: 58625, dtype: object</pre></div></figure><p>Two tools with different weaknesses now agree. That is evidence, though not proof: both read the same file, so a mistake <em>in the file</em> would fool both.</p>
+<p>You can save output to a file with <code>&gt;</code>. Be careful: <code>&gt;</code> replaces the file without asking, while <code>&gt;&gt;</code> adds to the end.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">mkdir -p data/clean
+grep <span class="str">&#x27;^2026-11-1[3-7]&#x27;</span> data/raw/fremont_hourly.csv &gt; data/clean/november_gap.csv
+wc -l data/clean/november_gap.csv
+grep -c <span class="str">&#x27;,0,0,0$&#x27;</span> data/clean/november_gap.csv</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">120 data/clean/november_gap.csv
+120</pre></div></figure><p>The pattern <code>[3-7]</code> matches one digit from 3 to 7. All 120 hours from 13 to 17 November 2026 are zero. Did nobody cycle across a busy bridge for five days? A stopped sensor is a more likely explanation, but this file does not say so. Write down the doubt and keep going.</p>
+<div class="quiz-box" id="quiz4"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>The file <code>counts.csv</code> has no header and a whole number in the second field of every one of its 500 lines. What does <code>cut -d, -f2 counts.csv | sort -n | head -n 3</code> print?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>The first three rows of the file.</span></button><template>The rows are reordered by <code>sort</code> before <code>head</code> sees them, and only field 2 is left.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>The three smallest values in the second column.</span></button><template><code>sort -n</code> puts numbers in increasing order and <code>head</code> keeps the first three. On our own hourly file, the header and the empty counts would come first, so you would have to remove them.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>The three largest values in the second column.</span></button><template>That needs <code>tail -n 3</code>, or <code>sort -nr</code>.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>The third column.</span></button><template><code>-f2</code> chooses the second field. The 3 belongs to <code>head</code>.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz5"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You type <code>sort -n results.txt &gt; results.txt</code> to sort a file in place. What happens?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>The file is sorted.</span></button><template>The shell prepares the output file first, before <code>sort</code> has read anything.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>Bash refuses, because input and output are the same.</span></button><template>Bash does not check this for you.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>The file becomes empty.</span></button><template><code>&gt;</code> empties the file before <code>sort</code> starts, so <code>sort</code> reads nothing. Write to a new name, then rename it.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>The sorted lines are added at the end.</span></button><template>That would need <code>&gt;&gt;</code>, and it would also be a poor idea.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 1</div><h4>Dry days, counted twice</h4><p>In <code>data/raw/weather_daily.csv</code>, the fourth field is precipitation in millimetres: rain plus melted snow. Without Python, find how many days had exactly <code>0.0</code> mm. Then check your answer with a second method.</p>
+<details class="sol"><summary>Show a solution</summary><figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">cut -d, -f4 data/raw/weather_daily.csv | grep -c <span class="str">&#x27;^0.0$&#x27;</span>
+awk -F, <span class="str">&#x27;$4 == 0 {n++} END {print n}&#x27;</span> data/raw/weather_daily.csv</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">2303
+2303</pre></div></figure><p><code>awk</code> splits each line into fields and compares numbers. Without the signs <code>^</code> and <code>$</code>, <code>grep</code> would also count values such as <code>10.0</code>, because they contain <code>0.0</code>. In a pattern the dot matches <em>any</em> character, so a careful version is <code>'^0\.0$'</code>. The two counts agree here.</p>
+</details></div><div class="exercise"><div class="ex-label">Exercise 2</div><h4>In which years were the busiest hours?</h4><p>Build a pipe that counts, for each year, the hours with more than 900 bicycles. You need one new command: <code>uniq -c</code> replaces each run of equal neighbouring lines by one line with a count.</p>
+<details class="sol"><summary>Show a solution</summary><figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">awk -F, <span class="str">&#x27;NR &gt; 1 &amp;&amp; $2 &gt; 900&#x27;</span> data/raw/fremont_hourly.csv | cut -c <span class="num">1</span>-4 | sort | uniq -c</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">      3 2014
+      3 2016
+      1 2017
+      4 2018
+     34 2019
+      3 2026</pre></div></figure><p><code>NR &gt; 1</code> skips the header, and <code>cut -c 1-4</code> keeps the first four characters, the year. <code>uniq</code> only compares <em>neighbours</em>, so the input must be sorted first. Here the file is already in time order, but a pipe should not depend on luck. Years with no such hour are absent from the output. They are not listed as 0, which is easy to overlook.</p>
+</details></div></section><section id="git" data-tag="mon"><div class="section-number">04 / Monday</div><h2>Git: three places for every file</h2><p>It is 11 pm, and the script that worked this afternoon does not work any more. You changed something in several places and do not remember where. You need the version from this afternoon.</p>
+<p>You have probably saved copies such as <code>report2.docx</code> and <code>report_final.docx</code>. Copies answer “what did the file look like?” but not “what changed, when, and why?”. <strong>Git</strong> records <strong>commits</strong>: snapshots of the whole project, each with an author, a time and a message.</p>
+<p>A commit is like a save point in a game: you can continue from it, and you can return to it. Two things are different. Git <strong>never saves by itself</strong>, and a new save does not replace the old ones.</p>
+<p>The part that confuses beginners is that Git keeps your files in three places.</p>
+<ol>
+<li>The <strong>working folder</strong> is what you see in your editor.</li>
+<li>The <strong>staging area</strong> is a draft of the next commit. You choose what goes in, as you pack a box before you close it. Games have no such step, so look at it twice.</li>
+<li>The <strong>repository</strong> is the permanent history, stored in a hidden folder called <code>.git</code>.</li>
+</ol>
+<div class="viz-panel" id="w-w1-areas"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>One file, three places</h4></div><div id="w1-areas-v"></div><div id="w1-areas-r"></div>
+<script>(()=>{const F=[{c:'(edit)',w:['README v1','lab1.py v1'],s:[],r:[],say:'You created two files. Git sees them as <b>untracked</b>: they exist only in your folder.'},
+{c:'git add README.md lab1.py',w:['README v1','lab1.py v1'],s:['README v1','lab1.py v1'],r:[],hi:'s',say:'<code>git add</code> copies the current content into the <b>staging area</b>, the draft of the next commit.'},
+{c:'git commit -m "Start"',w:['README v1','lab1.py v1'],s:['README v1','lab1.py v1'],r:['A: README v1, lab1 v1'],hi:'r',say:'<code>git commit</code> stores the draft as a permanent <b>snapshot</b> named A. All three places now agree, so <code>git status</code> says clean.'},
+{c:'(edit lab1.py)',w:['README v1','lab1.py v2'],s:['README v1','lab1.py v1'],r:['A: README v1, lab1 v1'],hi:'w',say:'You edit lab1.py. Only the working folder changes. <code>git diff</code> compares <b>working folder with staging area</b>.'},
+{c:'git add lab1.py',w:['README v1','lab1.py v2'],s:['README v1','lab1.py v2'],r:['A: README v1, lab1 v1'],hi:'s',say:'Version 2 is staged. Now <code>git diff</code> shows <b>nothing</b>; <code>git diff --staged</code> shows the change.'},
+{c:'(edit lab1.py again)',w:['README v1','lab1.py v3'],s:['README v1','lab1.py v2'],r:['A: README v1, lab1 v1'],hi:'w',say:'You edit again after staging. Three different versions of one file now exist at the same time.'},
+{c:'git commit -m "Fix axis"',w:['README v1','lab1.py v3'],s:['README v1','lab1.py v2'],r:['A: README v1, lab1 v1','B: README v1, lab1 v2'],hi:'r',say:'The commit contains <b>version 2</b>, what was staged, not version 3, what you see in your editor. This surprises everyone once.'}];
+function draw(f){const s=DS.svg('w1-areas-v',640,226,'Working folder, staging area and repository');DS.el(s,'text',{x:320,y:20,'text-anchor':'middle','font-size':16,'font-weight':700,class:'mono',fill:DS.C.green},f.c);[['Working folder',f.w,'w',6,186],['Staging area',f.s,'s',208,186],['Repository',f.r,'r',410,224]].forEach(([t,L,k,x,w])=>{DS.el(s,'rect',{x,y:36,width:w,height:182,rx:10,fill:f.hi===k?'#fbf4e3':DS.C.paper,stroke:f.hi===k?DS.C.amber:DS.C.line,'stroke-width':2});DS.el(s,'text',{x:x+w/2,y:60,'text-anchor':'middle','font-size':14.5,'font-weight':700,fill:DS.C.blue},t);if(!L.length)DS.el(s,'text',{x:x+w/2,y:120,'text-anchor':'middle','font-size':13.5,fill:DS.C.muted},'empty');L.forEach((v,i)=>{const y=76+i*44,n=+(v.match(/lab1\S* v(\d)/)||[0,1])[1];DS.el(s,'rect',{x:x+10,y,width:w-20,height:34,rx:6,fill:['','#fff','#dfeee0','#f5dbd2'][n],stroke:DS.C.line});DS.el(s,'text',{x:x+20,y:y+22,'font-size':14,class:'mono',fill:DS.C.ink},v)})})}
+DS.stepper('w1-areas-r',{frames:F,draw,delay:2600})})()</script>
+<div class="viz-cap"><p>Press Next and watch where each version lives. The last two steps show why a commit can contain something other than what is on your screen.</p>
+</div></div><p>Now for real, in a <strong>practice folder</strong>. Your own <code>bridge-lab</code> already has a history and a GitHub remote from the setup page, and these experiments should not end up there. Copy the project files, without the hidden <code>.git</code> folder, into a new folder beside it. <code>mkdir</code> makes a folder, <code>cp -r</code> copies files and whole folders, a <code>\</code> at the end of a line means that the command continues on the next line, and <code>&gt;</code> writes the output of a command into a file:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">mkdir ../git-practice
+cp -r AGENTS.md README.md opencode.json pyproject.toml uv.lock .gitignore .gitattributes <span class="str">\</span>
+      data figs labs src tests ../git-practice
+<span class="fn">cd</span> ../git-practice
+mkdir -p data/clean
+head -n <span class="num">5</span> data/raw/weather_daily.csv &gt; data/clean/sample.csv</code></pre></figure><p>All Git examples on this page from here on run in <code>git-practice</code>. A new repository starts with <code>git init</code>:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git init -b main
+git status --short</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">Initialized empty Git repository in ~/git-practice/.git/
+?? .gitattributes
+?? .gitignore
+?? AGENTS.md
+?? README.md
+?? data/
+?? figs/
+?? labs/
+?? opencode.json
+?? pyproject.toml
+?? src/
+?? tests/
+?? uv.lock</pre></div></figure><p>Two question marks mean <em>untracked</em>: Git sees the file and is not recording it. Put everything into the draft, look, then commit.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git add .
+git status --short | head -n <span class="num">5</span>
+git commit -q -m <span class="str">&quot;Start from the course project&quot;</span>
+git log --oneline</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">A  .gitattributes
+A  .gitignore
+A  AGENTS.md
+A  README.md
+A  data/raw/SNAPSHOT.json
+6594972 Start from the course project</pre></div></figure><p><code>A</code> means <em>added to the draft</em>. The code in front of the message is the start of the commit’s <strong>hash</strong>, a long identifier computed from its content and history. Two commits with the same hash have the same content, which is why a hash is a precise way to say “this version”.</p>
+<p>Where is <code>data/clean/sample.csv</code>, which we created a moment ago? It is not listed, because the file <code>.gitignore</code> tells Git to leave that folder alone. Derived files can be rebuilt by code, so the code is what we keep.</p>
+<div class="info-box "><div class="info-label">Note</div><p class="box-title">Your name in the history</p><p>Git asks who you are the first time. Run <code>git config --global user.name &quot;Your Name&quot;</code> and <code>git config --global user.email &quot;you@example.com&quot;</code> once per computer. The name and address become a permanent part of every commit and are public in a public repository. GitHub can give you a private <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address" target="_blank" rel="noopener">no-reply address</a> for this.</p>
+</div><div class="quiz-box" id="quiz6"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You edited <code>lab1.py</code>, ran <code>git add lab1.py</code>, then edited it again and ran <code>git commit</code>. What does the commit contain?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Both edits.</span></button><template>The second edit was never staged. It is still only in your working folder.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>Only the first edit.</span></button><template>A commit stores the staging area, which received a copy when you ran <code>git add</code>.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>Only the second edit.</span></button><template>Git does not look at the working folder when it commits.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>Nothing, because the file changed after staging.</span></button><template>Git does not object. <code>git status</code> lists the file twice, once as staged and once as modified. In <code>git status --short</code> it is one line, <code>MM lab1.py</code>.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz7"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Why does Git have a staging area at all?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>It is a backup in case the commit fails.</span></button><template>It is a draft that you prepare on purpose, not a safety copy.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>It makes commits faster.</span></button><template>Speed is not the reason.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>It uploads files to GitHub.</span></button><template>Nothing leaves your computer until you run <code>git push</code>.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">D</span><span>It lets you commit some changes and leave others for later.</span></button><template>You can fix a bug and try an idea in the same hour, then record them as two separate commits that each make sense.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="diff" data-tag="wed"><div class="section-number">05 / Wednesday</div><h2>Reading changes before you keep them</h2><p>You asked somebody to improve the title of a figure. The new title looks good. In the same change, Saturday has become a weekday, and nobody told you. You will find it only if you can read what changed.</p>
+<p>A <strong>diff</strong> shows the difference between two versions, line by line. It is the most important thing in this chapter, because from next week on most changes to your files may come from an agent. If you can read a diff, you can stay responsible for the result.</p>
+<p>Suppose we want the figure for 2019 rather than 2025.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">perl -pi -e <span class="str">&#x27;s/YEAR = 2025/YEAR = 2019/&#x27;</span> labs/lab1_figure.py
+git diff</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">diff --git a/labs/lab1_figure.py b/labs/lab1_figure.py
+index a06c464..a47491a 100644
+--- a/labs/lab1_figure.py
++++ b/labs/lab1_figure.py
+@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
+ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ from src.bridge import load_hourly
+
+-YEAR = 2025  # TODO: choose a complete calendar year.
++YEAR = 2019  # TODO: choose a complete calendar year.
+
+ def make_summary():
+     d = load_hourly()</pre></div></figure><p><code>perl -pi -e</code> replaced one piece of text in the file. You can make the same change in your editor. In the diff:</p>
+<ul>
+<li>the lines with <code>---</code> and <code>+++</code> name the old and the new file;</li>
+<li>the line with <code>@@</code> gives the position in the file;</li>
+<li>a line starting with <code>-</code> was removed, and a line starting with <code>+</code> was added;</li>
+<li>all other lines are unchanged and shown for context.</li>
+</ul>
+<p>A <em>changed</em> line always appears as one removal and one addition. Read every line that starts with <code>+</code> or <code>-</code>, and ask one question of each: <strong>did I mean to do this?</strong></p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git add labs/lab1_figure.py
+git diff
+git diff --staged --stat</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0"> labs/lab1_figure.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></figure><p>After staging, plain <code>git diff</code> prints nothing, because the working folder and the draft agree. <code>git diff --staged</code> compares the draft with the last commit. Check it before each commit.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git commit -q -m <span class="str">&quot;Show 2019, the last full year before the pandemic&quot;</span>
+git log --oneline</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">676b553 Show 2019, the last full year before the pandemic
+6594972 Start from the course project</pre></div></figure><p>A good message says <strong>why</strong>. The diff already says what. “Update file” helps nobody, while “Show 2019, the last full year before the pandemic” can be questioned, and that is useful.</p>
+<div class="exercise"><div class="ex-label">Exercise 3</div><h4>Read a diff that does more than it says</h4><p>A partner sends a change with the message “Tidy the axis label”. Read it. Would you accept it?</p>
+<figure class="code"><figcaption><span>Diff</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-diff"><span class="com">@@ -15,3 +15,3 @@ d = d[d[&quot;timestamp&quot;].dt.year == YEAR]</span>
+<span class="del">-weekend = d[&quot;timestamp&quot;].dt.day_of_week &gt;= 5</span>
+<span class="ins">+weekend = d[&quot;timestamp&quot;].dt.day_of_week &gt; 5</span>
+<span class=""> profile = d.groupby([weekend, d[&quot;timestamp&quot;].dt.hour])[&quot;total&quot;].mean().unstack(0)</span>
+<span class=""> profile.columns = [&quot;weekday&quot;, &quot;weekend&quot;]</span>
+<span class="com">@@ -20 +20 @@</span>
+<span class="del">-ax.set(xlabel=&quot;hour of day&quot;, ylabel=&quot;mean bicycles per hour&quot;)</span>
+<span class="ins">+ax.set(xlabel=&quot;Hour of day&quot;, ylabel=&quot;Mean bicycles per hour&quot;)</span></code></pre></figure><details class="sol"><summary>Show a solution</summary><p>No. The label change is fine, but the first change is not about labels. In pandas, Monday is 0 and Sunday is 6. <code>&gt;= 5</code> means Saturday and Sunday. <code>&gt; 5</code> means Sunday only, so Saturday moves into the weekday group. The figure still looks reasonable, but every weekday value moves. By how much at 08:00?</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">from</span> src.bridge <span class="kw">import</span> load_hourly
+d = load_hourly()
+y = d[d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.year == <span class="num">2019</span>]
+w, h = y[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.day_of_week, y[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.hour
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">weekday 08:00, correct :</span><span class="str">&quot;</span>, <span class="fn">round</span>(y[(w &lt; <span class="num">5</span>) &amp; (h == <span class="num">8</span>)][<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].mean(), <span class="num">1</span>))
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">weekday 08:00, changed :</span><span class="str">&quot;</span>, <span class="fn">round</span>(y[(w &lt;= <span class="num">5</span>) &amp; (h == <span class="num">8</span>)][<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].mean(), <span class="num">1</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">weekday 08:00, correct : 539.3
+weekday 08:00, changed : 461.8</pre></div></figure><p>One character moved the weekday value at 08:00 by about 78 counts per hour. The message did not mention it, and only the diff shows it.</p>
+</details></div><div class="quiz-box" id="quiz8"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A diff contains these two lines: <code>-    d = d.dropna()</code> and <code>+    d = d.fillna(0)</code>. What changed?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>A line was added and nothing was removed.</span></button><template>The line with <code>-</code> was removed. Together they replace one line with another.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>Only the speed of the program.</span></button><template>The two functions do different things to the data.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>Rows with a missing value used to be removed, and missing values are now treated as zero.</span></button><template>Hours with no record now count as hours with no bicycles, so averages can change. Such a change needs a reason in the commit message.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>Nothing important, since both lines handle missing values.</span></button><template>They handle them in opposite ways. One leaves the hour out, and the other claims that nobody came.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="uv" data-tag="wed"><div class="section-number">06 / Wednesday</div><h2>Environments: the same libraries everywhere</h2><p>You send your project to a friend. The code is the same, the data are the same, and the program stops with <code>AttributeError</code>, or worse, prints a slightly different number. Your friend installed the same library a year later than you did.</p>
+<p>Your code stands on other people’s code. <code>pandas</code>, <code>numpy</code> and the rest are released many times a year, and a new version can rename a function or change a default. “I used pandas” is therefore not a complete description of your work.</p>
+<p>An old save of a game may not load after an update, or with other add-ons installed. A project has the same problem, so we write down the exact versions.</p>
+<p><strong>uv</strong> is a program that manages Python versions and libraries for one project. It uses two files and one folder:</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Item</th>
+<th>Who writes it</th>
+<th>What it says</th>
+<th>Commit it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td>you</td>
+<td>“This project needs pandas and scikit-learn.”</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>uv.lock</code></td>
+<td>uv</td>
+<td>The chosen version and checksum of every package, including packages needed by your packages, for each supported Python version</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>.venv/</code></td>
+<td>uv</td>
+<td>The installed files, for this computer</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div><p>Look at both levels for one library. We only wrote the name:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">grep -n <span class="str">&#x27;dependencies&#x27;</span> pyproject.toml
+grep -A <span class="num">2</span> <span class="str">&#x27;^name = &quot;pandas&quot;$&#x27;</span> uv.lock
+grep -c <span class="str">&#x27;^name = &#x27;</span> uv.lock</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">6:dependencies = [&quot;numpy&quot;, &quot;pandas&quot;, &quot;matplotlib&quot;, &quot;scipy&quot;, &quot;scikit-learn&quot;, &quot;duckdb&quot;, &quot;pandera[pandas]&quot;, &quot;pyarrow&quot;, &quot;pytest&quot;, &quot;hypothesis&quot;, &quot;z3-solver&quot;, &quot;ruptures&quot;, &quot;jupyterlab&quot;]
+name = &quot;pandas&quot;
+version = &quot;3.1.2&quot;
+source = { registry = &quot;https://pypi.org/simple&quot; }
+154</pre></div></figure><p>We asked for thirteen packages by name. The lock file fixes the version of every package that was needed to satisfy them, many more than we asked for. A package you have never heard of can change your result, and the lock file covers it too.</p>
+<p>One detail matters when two people compare numbers. A lock file may hold <em>different</em> versions for different versions of Python:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">grep -A <span class="num">5</span> <span class="str">&#x27;^name = &quot;numpy&quot;$&#x27;</span> uv.lock | grep -E <span class="str">&#x27;version|python&#x27;</span></code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">version = &quot;2.4.6&quot;
+    &quot;python_full_version &gt;= &#x27;3.11.5&#x27; and python_full_version &lt; &#x27;3.12&#x27; and sys_platform == &#x27;win32&#x27;&quot;,
+    &quot;python_full_version &lt; &#x27;3.11.5&#x27; and sys_platform == &#x27;win32&#x27;&quot;,
+version = &quot;2.5.5&quot;
+    &quot;python_full_version &gt;= &#x27;3.12&#x27; and sys_platform == &#x27;win32&#x27;&quot;,
+    &quot;python_full_version &gt;= &#x27;3.12&#x27; and sys_platform == &#x27;emscripten&#x27;&quot;,</pre></div></figure><p>So write down your Python version as well. <code>uv run python --version</code> prints it.</p>
+<div class="viz-panel" id="w-w1-lock"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>What does a stranger get, months later?</h4></div><div id="w1-lock-s"></div><div id="w1-lock-t"></div><div class="status" id="w1-lock-st" aria-live="polite"></div>
+<script>(()=>{const R={tablelib:[[0,'2.4'],[5,'2.5'],[11,'3.0'],[20,'3.1']],plotlib:[[0,'1.8'],[8,'1.9'],[15,'2.0']],mathcore:[[0,'0.9.1'],[3,'0.9.2'],[14,'1.0']]};const at=(p,m,ok=()=>true)=>R[p].filter(r=>r[0]<=m&&ok(r[1])).pop()[1];
+function go(m){const a={tablelib:'2.4',plotlib:'1.8',mathcore:'0.9.1'},rows=Object.keys(R).map(p=>[p,a[p],at(p,m),at(p,m,v=>v[0]===a[p][0]),a[p]]);DS.table('w1-lock-t',['package','you, month 0','names only','ranges','lock file'],rows);[...DS.$('w1-lock-t').querySelectorAll('tbody tr')].forEach((tr,i)=>[2,3,4].forEach(j=>tr.children[j].className=rows[i][j]===rows[i][1]?'good':'bad'));const n=j=>rows.filter(r=>r[j]!==r[1]).length;DS.$('w1-lock-st').innerHTML=`A stranger installs in <b>month ${m}</b>. Packages that differ from yours: names only <b>${n(2)}</b>, ranges <b>${n(3)}</b>, lock file <b>0</b>.`+(n(2)&&!n(3)?' The ranges still protect you here.':n(3)?' The ranges keep the same first digit, so they exclude big jumps such as 2.x to 3.0. They still allow smaller updates.':'')}
+DS.slider('w1-lock-s',{label:'Months later',min:0,max:24,value:12,on:go});go(12)})()</script>
+<div class="viz-cap"><p>Move the slider. The packages and versions are invented. Compare three ways of describing an environment: only names, ranges such as “same first digit”, and a lock file.</p>
+</div></div><p>You need three commands:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">uv sync --locked   <span class="com"># build .venv from uv.lock; stop if the lock file is out of date</span>
+uv add seaborn     <span class="com"># add a library, update both files, install it</span>
+uv run python labs/lab1_figure.py   # run inside the project&#x27;s environment</code></pre></figure><p><code>uv run</code> first makes sure that the packages in the lock file are present, then runs the command there. You never need to “activate” anything. Without <code>--locked</code>, <code>uv sync</code> may <em>update</em> an outdated lock file, which is convenient while you work and wrong when you test someone’s published project. <code>uv run</code> also leaves extra packages in place, so a library you forgot to declare can go unnoticed until someone starts from an empty folder. The <a href="https://docs.astral.sh/uv/concepts/projects/" target="_blank" rel="noopener">uv documentation</a> describes the details.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">uv run python -c <span class="str">&quot;import sys, pandas; print(sys.version.split()[0]); print(&#x27;pandas&#x27;, pandas.__version__)&quot;</span></code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">3.12.3
+pandas 3.1.2</pre></div></figure><div class="info-box warm"><div class="info-label">Watch out</div><p class="box-title">Why not <code>pip install</code>?</p><p><code>pip install seaborn</code> changes the libraries on your computer and records nothing in the project. Your script works, you commit it, and the stranger gets <code>ModuleNotFoundError</code>. This is the most common way for a project to fail the stranger test. Use <code>uv add</code>, which writes down what it did.</p>
+</div><div class="quiz-box" id="quiz9"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Your project works. You have <code>pyproject.toml</code> with <code>&quot;pandas&quot;</code> and no lock file. A friend installs it next year. What is the most accurate prediction?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>It will fail, because old packages disappear.</span></button><template>Old releases normally stay available. The problem is that your friend will not ask for them.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>It will behave exactly the same, because the name is the same.</span></button><template>The name says nothing about the version.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>It will probably select newer versions than yours.</span></button><template>The installation may work or fail, and the result may be identical, slightly different or broken. Your friend has no record to compare with.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>uv will search for the version you used.</span></button><template>Nothing in the project records which version that was.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="quiz-box" id="quiz10"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Which of these belongs in the repository?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span><code>.venv/</code>, so that nobody has to install anything</span></button><template>It is large and built for your operating system. On another computer it does not work.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span><code>uv.lock</code></span></button><template>It is a text file, and it lets anyone with the same Python version and a supported system rebuild <code>.venv/</code> with the versions you used.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>A screenshot of the output of <code>pip list</code></span></button><template>A person can read it, but no program can install from it.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>Nothing. The README can say “needs a recent pandas”</span></button><template>“Recent” has a different meaning every month.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="undo" data-tag="wed"><div class="section-number">07 / Wednesday</div><h2>Undoing things without fear</h2><p>People avoid Git because they are afraid of losing work. In fact, once something is committed it is hard to lose. What you need to know is which command touches which place.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Situation</th>
+<th>Command</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I broke a file and want the staged version back (the last commit, if nothing is staged)</td>
+<td><code>git restore file</code></td>
+<td>working folder; <strong>unstaged edits are gone, even if you saved them</strong></td>
+</tr>
+<tr>
+<td>I staged something by mistake</td>
+<td><code>git restore --staged file</code></td>
+<td>staging area only</td>
+</tr>
+<tr>
+<td>I want to see how a file looked before</td>
+<td><code>git show HEAD~1:labs/lab1_figure.py</code></td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>A commit was wrong and others may have it</td>
+<td><code>git revert &lt;hash&gt;</code></td>
+<td>adds a new commit that does the opposite</td>
+</tr>
+<tr>
+<td>Only the message of my last, unshared commit is wrong</td>
+<td><code>git commit --amend --only</code></td>
+<td>replaces the last commit</td>
+</tr>
+</tbody>
+</table></div><p><code>HEAD</code> means <em>the commit you are on</em>, and <code>HEAD~1</code> means <em>one before it</em>. Let us break the figure script and rescue it.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">echo</span> <span class="str">&#x27;this is not Python&#x27;</span> &gt;&gt; labs/lab1_figure.py
+git status --short
+git restore labs/lab1_figure.py
+git status --short
+tail -n <span class="num">1</span> labs/lab1_figure.py</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0"> M labs/lab1_figure.py
+    main()</pre></div></figure><p>Now undo the change of year, but keep the history honest:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git revert --no-edit HEAD
+git log --oneline
+grep <span class="str">&#x27;^YEAR&#x27;</span> labs/lab1_figure.py</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">[main 5bbbbf5] Revert &quot;Show 2019, the last full year before the pandemic&quot;
+ Date: Wed Feb 24 10:00:00 2027 +0800
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+5bbbbf5 Revert &quot;Show 2019, the last full year before the pandemic&quot;
+676b553 Show 2019, the last full year before the pandemic
+6594972 Start from the course project
+YEAR = 2025  # TODO: choose a complete calendar year.</pre></div></figure><p>The log has three commits. The mistake and its correction are both visible. For research that is better than pretending the mistake never happened, because someone may already have used the earlier version.</p>
+<div class="info-box warm"><div class="info-label">Watch out</div><p class="box-title">Two commands that can destroy work</p><p><code>git restore file</code> and <code>git reset --hard</code> discard edits that were never committed, and Git cannot bring them back. Before either of them, run <code>git status</code>. When in doubt, commit first: an ugly commit is easier to repair than a lost afternoon.</p>
+</div><div class="quiz-box" id="quiz11"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You pushed a commit with a wrong calculation yesterday, and a partner has already pulled it. How should you correct it?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span><code>git reset --hard HEAD~1</code>, then force the push</span></button><template>This rewrites history that your partner already has. Their next pull becomes confusing, and the wrong version returns easily.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span><code>git commit --amend</code></span></button><template>Amending also replaces a commit that has been shared.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>Delete the repository and upload it again</span></button><template>You lose the history, and your partner’s copy no longer matches anything.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">D</span><span><code>git revert</code> with the hash of that commit</span></button><template>It adds a new commit that cancels the change. Everyone receives it with a normal pull, and the record stays complete.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="branches" data-tag="wed"><div class="section-number">08 / Wednesday</div><h2>Branches and conflicts</h2><p>You must show the figure tomorrow, and tonight you have an idea that could make it better or break it. If you try the idea in the same files, a half-finished experiment sits in the middle of the version that works.</p>
+<p>A <strong>branch</strong> is a movable name for a line of commits. It is a second route that starts from the same save point: you can play on in one without touching the other.</p>
+<div class="viz-panel" id="w-w1-graph"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>Branch, diverge, merge</h4></div><div id="w1-graph-v"></div><div id="w1-graph-r"></div>
+<script>(()=>{const N={A:[60,70],B:[160,70],C:[280,150],D:[380,150],E:[330,70],M:[500,70]},P={B:['A'],C:['B'],D:['C'],E:['B'],M:['E','D']};
+const F=[{n:'AB',b:{main:'B'},h:'main',say:'Two commits. B points back to its parent, A. A is the first commit and has no parent. <b>main</b> is only a label on the newest commit, and HEAD says which branch you are on.'},
+{c:'git switch -c rain',n:'AB',b:{main:'B',rain:'B'},h:'rain',say:'A new branch is a second label. Nothing is copied, so creating it costs almost nothing.'},
+{c:'git commit (twice)',n:'ABCD',b:{main:'B',rain:'D'},h:'rain',say:'New commits move the label you are standing on. <b>main</b> did not move, so your experiment cannot break it.'},
+{c:'git switch main; git commit',n:'ABCDE',b:{main:'E',rain:'D'},h:'main',say:'Meanwhile main receives commit E, perhaps from your partner. The history has <b>diverged</b> at B.'},
+{c:'git merge rain',n:'ABCDEM',b:{main:'M',rain:'D'},h:'main',say:'The merge commit M has <b>two parents</b>. Git compares both sides with their common ancestor B and combines the changes. If the two sides made different edits to the same lines, it stops and asks you.'}];
+function draw(f){const s=DS.svg('w1-graph-v',640,212,'Commit graph');DS.el(s,'text',{x:320,y:18,'text-anchor':'middle','font-size':15,'font-weight':700,class:'mono',fill:DS.C.green},f.c||'start');[...f.n].forEach(k=>(P[k]||[]).forEach(p=>DS.el(s,'line',{x1:N[k][0],y1:N[k][1],x2:N[p][0],y2:N[p][1],stroke:DS.C.muted,'stroke-width':3})));[...f.n].forEach(k=>{const[x,y]=N[k];DS.el(s,'circle',{cx:x,cy:y,r:19,fill:y>100?DS.C.green:DS.C.blue});DS.el(s,'text',{x,y:y+6,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#fff'},k)});const seen={};Object.entries(f.b).forEach(([b,k])=>{const[x,y]=N[k],d=(seen[k]=(seen[k]||0)+1)-1,on=f.h===b,yy=y+30+d*27;DS.el(s,'rect',{x:x-54,y:yy,width:108,height:23,rx:5,fill:on?DS.C.gold:'#e6e9f3'});DS.el(s,'text',{x,y:yy+16,'text-anchor':'middle','font-size':13,class:'mono','font-weight':600,fill:DS.C.ink},(on?'HEAD > ':'')+b)})}
+DS.stepper('w1-graph-r',{frames:F,draw,delay:2600})})()</script>
+<div class="viz-cap"><p>Circles are commits, boxes are branch names. Watch which label moves when a commit is made.</p>
+</div></div><p>Here is the same story in the project. We create a branch <code>rain</code>, change the title there, then change the same line on <code>main</code>.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git switch -q -c rain
+perl -pi -e <span class="str">&#x27;s/title=f&quot;Fremont Bridge, /title=f&quot;Dry days only, /&#x27;</span> labs/lab1_figure.py
+git commit -q -am <span class="str">&quot;Title for the dry-day version&quot;</span>
+git switch -q main
+perl -pi -e <span class="str">&#x27;s/title=f&quot;Fremont Bridge, /title=f&quot;Fremont Bridge, Seattle, /&#x27;</span> labs/lab1_figure.py
+git commit -q -am <span class="str">&quot;Name the city in the title&quot;</span>
+git log --oneline --graph --all</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">* 936a2af Name the city in the title
+| * 485cf3e Title for the dry-day version
+|/
+* 5bbbbf5 Revert &quot;Show 2019, the last full year before the pandemic&quot;
+* 676b553 Show 2019, the last full year before the pandemic
+* 6594972 Start from the course project</pre></div></figure><p>The option <code>-am</code> stages all changes to files that Git already tracks and commits them. The graph shows two lines that separate. Now merge:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git merge rain</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">Auto-merging labs/lab1_figure.py
+CONFLICT (content): Merge conflict in labs/lab1_figure.py
+Automatic merge failed; fix conflicts and then commit the result.</pre></div></figure><p>This is a <strong>merge conflict</strong>. It is a question, not a failure. Both sides changed the same line, and Git does not guess which one you want.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">grep -n -A <span class="num">5</span> <span class="str">&#x27;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&#x27;</span> labs/lab1_figure.py</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">34:&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+35-    ax.set(title=f&quot;Fremont Bridge, Seattle, {YEAR}&quot;, xlabel=&quot;hour of day&quot;,
+36-=======
+37-    ax.set(title=f&quot;Dry days only, {YEAR}&quot;, xlabel=&quot;hour of day&quot;,
+38-&gt;&gt;&gt;&gt;&gt;&gt;&gt; rain
+39-           ylabel=&quot;mean recorded count per hour&quot;, ylim=(0, None))</pre></div></figure><p>Between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> and <code>=======</code> is the version of the branch you are on. Between <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> is the version of the branch you are merging. To solve it:</p>
+<div class="steps"><ol>
+<li>Edit the file so that it contains what you actually want. That may be one side, the other, or a mixture.</li>
+<li>Delete all three marker lines.</li>
+<li><strong>Run the code.</strong> A file without markers can still be wrong.</li>
+<li><code>git add</code> the file and <code>git commit</code>.</li>
+</ol>
+</div><figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">uv run python - <span class="str">&lt;&lt;&#x27;EOF&#x27;</span>
+<span class="str">import re, pathlib</span>
+<span class="str">p = pathlib.Path(&quot;labs/lab1_figure.py&quot;)</span>
+<span class="str">text = re.sub(r&quot;&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD\n(.*?)=======\n.*?&gt;&gt;&gt;&gt;&gt;&gt;&gt; rain\n&quot;, r&quot;\1&quot;, p.read_text(), flags=re.S)</span>
+<span class="str">p.write_text(text)</span>
+<span class="str">EOF</span>
+uv run python labs/lab1_figure.py | tail -n <span class="num">1</span>
+git commit -q -am <span class="str">&quot;Merge rain, keep the general title&quot;</span>
+git log --oneline --graph | head -n <span class="num">6</span></code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">17           372.8    142.1
+*   5c4d525 Merge rain, keep the general title
+|\
+| * 485cf3e Title for the dry-day version
+* | 936a2af Name the city in the title
+|/
+* 5bbbbf5 Revert &quot;Show 2019, the last full year before the pandemic&quot;</pre></div></figure><p>(The small Python program keeps the first side. In practice you would do this in your editor.)</p>
+<details class="reveal deep"><summary><span class="rv-tag">Go deeper</span>When Git merges without a conflict, is the result right?</summary><div class="rv-body"><p>Not necessarily. Git compares lines of text and does not understand your program. Suppose one branch renames the function <code>daily_totals</code> to <code>totals_by_day</code> and changes every use of it. On another branch, your partner adds a new call to <code>daily_totals</code> in a different file. No line was changed by both, so Git merges in silence, and the program fails when the new line runs. A clean merge means that Git could combine the text. It does not mean that the program is correct. This is why tests are run after a merge, not only before it.</p>
+</div></details><div class="quiz-box" id="quiz12"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Git reports a conflict in <code>lab1_figure.py</code> and shows two different versions of the title line between its markers. What does that tell you?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>One of the branches contains an error.</span></button><template>Both versions can be perfectly good. They are only different.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>The repository is damaged.</span></button><template>The merge is paused. <code>git merge --abort</code> takes you back to the state before it.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>Both branches changed the same place, and a person must decide what the result should be.</span></button><template>Git has the text of both sides. It does not have your intention.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>You must delete one of the branches.</span></button><template>You only need to edit the file, test it, and commit.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 4</div><h4>A conflict without damage</h4><p>Create a branch <code>short-readme</code>, change the first line of <code>README.md</code> there and commit. Go back to <code>main</code>, change the same line differently, commit, and merge. Before you solve the conflict, leave the merge with one command and show that nothing was lost.</p>
+<details class="sol"><summary>Show a solution</summary><figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git switch -q -c short-readme
+perl -pi -e <span class="str">&#x27;s/.*/# Bridge lab/ if $. == 1&#x27;</span> README.md &amp;&amp; git commit -q -am <span class="str">&quot;Shorter title&quot;</span>
+git switch -q main
+perl -pi -e <span class="str">&#x27;s/.*/# bridge-lab, spring 2027/ if $. == 1&#x27;</span> README.md &amp;&amp; git commit -q -am <span class="str">&quot;Add the term&quot;</span>
+git merge short-readme | tail -n <span class="num">1</span>
+git merge --abort
+git status --short
+head -n <span class="num">1</span> README.md</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">Automatic merge failed; fix conflicts and then commit the result.
+# bridge-lab, spring 2027</pre></div></figure><p><code>git merge --abort</code> restores the state before the merge. <code>git status --short</code> prints nothing, so the working folder is clean, and both branches still have their own commit.</p>
+</details></div></section><section id="github" data-tag="wed"><div class="section-number">09 / Wednesday</div><h2>GitHub: a place to meet</h2><p>Your laptop falls into the river the night before the deadline. Or your partner repaired the analysis yesterday, and your computer still gives yesterday’s wrong answer. Both problems have the same cause: the saves exist on one computer only.</p>
+<p>Git works entirely on your computer. <strong>GitHub</strong> is a website that stores a copy of a repository so that other people, and other computers, can reach it. That copy is called a <strong>remote</strong>, and by convention its name is <code>origin</code>. It is cloud storage for your save points, but nothing is sent until you type <code>git push</code>.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git clone https://github.com/&lt;user&gt;/&lt;repo&gt;.git   <span class="com"># copy a remote repository to this computer</span>
+git push                                          <span class="com"># send my new commits to the remote</span>
+git pull                                          # fetch new commits and merge them</code></pre></figure><p>We can show the mechanism without the internet, because a remote can also be a folder. Below, still in <code>git-practice</code>, the folder <code>hub.git</code> plays the part of GitHub and <code>partner</code> plays the part of another computer. We name this remote <code>demo-hub</code>.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git init -q --bare ../hub.git
+git remote add demo-hub ../hub.git
+git push -q -u demo-hub main
+git clone -q ../hub.git ../partner
+ls ../partner</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">AGENTS.md
+README.md
+data
+figs
+labs
+opencode.json
+pyproject.toml
+src
+tests
+uv.lock</pre></div></figure><p>The partner received every commit. What is missing? There is no <code>.venv</code> and no <code>data/clean</code>, because we never committed them. A clone shows you exactly what a stranger will see. That makes it the best rehearsal you can do alone. On your computer, <code>uv run</code> builds the missing environment first:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">cd</span> ../partner
+uv run python labs/lab1_figure.py | tail -n <span class="num">1</span>
+git log --oneline | wc -l
+<span class="fn">cd</span> ../git-practice</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">17           372.8    142.1
+7</pre></div></figure><div class="info-box green"><div class="info-label">Key idea</div><p class="box-title">The empty-folder test</p><p>Before you say “it works”, clone your own repository into a new, empty folder and run <code>uv sync --locked</code> and then the command from your README. It takes a few minutes and finds most problems: a file you forgot to add, an absolute path, a missing library.</p>
+</div><p>One exception. A clone on your own computer still shares your operating system, your fonts and your installed programs. It is a good rehearsal, and a real second computer is better. <a href="lab1.html">Lab 1</a> walks you through the rehearsal.</p>
+<h3>Pull requests</h3>
+<p>When several people share a repository, they rarely push straight to <code>main</code>. They push a branch and open a <strong>pull request</strong>, a page on GitHub that shows the diff and asks others to comment before it is merged. The word is odd: you <em>request</em> that someone <em>pulls</em> your changes. A project team can use pull requests to check each other’s work.</p>
+<p>A useful review comment names the line, the consequence and a way to check. Compare these:</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Weak</th>
+<th>Useful</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Looks good.”</td>
+<td>“I cloned it and ran the README command. Weekday 08:00 is 428.9, same as in your README.”</td>
+</tr>
+<tr>
+<td>“This is confusing.”</td>
+<td>“Line 15 uses <code>&gt; 5</code>, so Saturday counts as a weekday. Is that intended? <code>print(weekend.mean())</code> should be close to 2/7.”</td>
+</tr>
+</tbody>
+</table></div><div class="quiz-box" id="quiz13"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You committed your work, but your partner’s clone does not contain it. What is the most likely reason?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>The commit message was empty.</span></button><template>Git normally refuses an empty message, so there would be no commit.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>You have not run <code>git push</code>.</span></button><template>A commit is stored on your computer. Only a push sends it to the remote.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>Your partner needs the same version of Python.</span></button><template>That may matter for running the code, not for receiving files.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>The files are too small for GitHub.</span></button><template>There is no minimum size.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="secrets" data-tag="opt"><div class="section-number">10 / Optional</div><h2>What must never go in</h2><p>A repository remembers everything, and a public one shows it to everyone. Three kinds of files should stay out.</p>
+<p><strong>Secrets.</strong> Passwords, access tokens and API keys. Deleting the file in a later commit does <em>not</em> remove it, because the earlier commit still contains it. Watch:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">cd</span> ../partner
+<span class="fn">echo</span> <span class="str">&#x27;API_KEY=not-a-real-key-123&#x27;</span> &gt; .env
+git add .env &amp;&amp; git commit -q -m <span class="str">&quot;Add settings&quot;</span>
+git rm -q .env &amp;&amp; git commit -q -m <span class="str">&quot;Remove settings&quot;</span>
+ls -a | grep <span class="str">&#x27;^.env$&#x27;</span> || <span class="fn">echo</span> <span class="str">&quot;the file is gone from the folder&quot;</span>
+git log --all --oneline -S <span class="str">&#x27;not-a-real-key&#x27;</span>
+git show HEAD~1:.env
+<span class="fn">cd</span> ../git-practice</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">the file is gone from the folder
+b3fa6c3 Remove settings
+d36bba7 Add settings
+API_KEY=not-a-real-key-123</pre></div></figure><p>The option <code>-S</code> searches the whole history for a piece of text, and it takes a second. If a real key was ever pushed, assume that someone has it: <strong>cancel the key</strong> at the service that issued it. Cleaning the history comes afterwards. GitHub’s guide to <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener">removing sensitive data</a> says the same.</p>
+<p><strong>Personal data.</strong> Names, student numbers, health records, exact locations. If you may not publish it, it may not enter the repository. Making the repository private later does not recall the copies that exist.</p>
+<p><strong>Large or derived files.</strong> GitHub <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">blocks files above 100 MiB</a>. Even below that, a large file that changes often makes every clone slow. Commit the script that creates the file, and the source of the original data.</p>
+<p>A <code>.gitignore</code> file lists patterns that Git should not offer to track:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">cat .gitignore
+git status --short --ignored</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+.ipynb_checkpoints/
+data/clean/
+!! data/clean/
+!! src/__pycache__/</pre></div></figure><p><code>!!</code> marks ignored files. Note that <code>.gitignore</code> only affects files that are <em>not yet tracked</em>. If a file was committed before, adding its name to <code>.gitignore</code> changes nothing.</p>
+<div class="quiz-box" id="quiz14"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>You pushed a real access token to a public repository five minutes ago. What comes first?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Delete the file and push again.</span></button><template>The token remains in the earlier commit, and programs search public repositories for keys all the time.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>Make the repository private.</span></button><template>This helps from now on, but anyone may already have a copy.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>Cancel the token at the service that issued it.</span></button><template>Once it is cancelled, the copies are worthless. Clean the repository after that.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>Add the file to <code>.gitignore</code>.</span></button><template><code>.gitignore</code> does not affect files that are already tracked, and it never changes history.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="determinism" data-tag="opt"><div class="section-number">11 / Optional</div><h2>Same code, same data, different answer</h2><p>Suppose the paths are relative, the code is committed and the libraries are locked. Results can still differ. There are four common reasons, and each has a small cure.</p>
+<h3>Random numbers</h3>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
+x = np.random.default_rng().normal(size=<span class="num">1000</span>)      <span class="com"># no seed</span>
+y = np.random.default_rng().normal(size=<span class="num">1000</span>)
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">unseeded runs agree:</span><span class="str">&quot;</span>, x.mean() == y.mean())
+
+a = np.random.default_rng(<span class="num">2027</span>).normal(size=<span class="num">1000</span>)  <span class="com"># seeded</span>
+b = np.random.default_rng(<span class="num">2027</span>).normal(size=<span class="num">1000</span>)
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">seeded runs agree:  </span><span class="str">&quot;</span>, a.mean() == b.mean(), <span class="fn">round</span>(a.mean(), <span class="num">4</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">unseeded runs agree: False
+seeded runs agree:   True 0.0092</pre></div></figure><p>A <strong>pseudo-random generator</strong> is a deterministic recipe. The <strong>seed</strong> chooses its starting point, so the same seed followed by the same calls gives the same sequence, provided the library version and the platform are compatible. A script without random steps, such as this week’s figure, needs no seed. A seed makes a result repeatable. It does not make it <em>typical</em>:</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">means = np.array([np.random.default_rng(s).normal(size=<span class="num">20</span>).mean() <span class="kw">for</span> s <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1000</span>)])
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">true mean: 0</span><span class="str">&quot;</span>)
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">largest sample mean over 1000 seeds:</span><span class="str">&quot;</span>, <span class="fn">round</span>(means.max(), <span class="num">3</span>), <span class="str">&quot;</span><span class="str">at seed</span><span class="str">&quot;</span>, means.argmax())</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">true mean: 0
+largest sample mean over 1000 seeds: 0.665 at seed 620</pre></div></figure><p>Every one of these experiments is reproducible. The one with the largest mean would be a badly misleading thing to report. If you try many seeds and publish the best, the stranger can repeat your number and will still learn nothing true. <a href="week4.html">Week 4</a> shows how to use many seeds honestly.</p>
+<h3>Order</h3>
+<p>Python’s <code>set</code> has no promised order, and for text the order can change from one run to the next.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="kw">for</span> s <span class="kw">in</span> <span class="num">1</span> <span class="num">2</span> <span class="num">3</span>; <span class="kw">do</span>
+  PYTHONHASHSEED=$s uv run python -c <span class="str">&quot;print(list({&#x27;rain&#x27;, &#x27;sun&#x27;, &#x27;snow&#x27;, &#x27;wind&#x27;}))&quot;</span>
+<span class="kw">done</span></code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">[&#x27;rain&#x27;, &#x27;wind&#x27;, &#x27;sun&#x27;, &#x27;snow&#x27;]
+[&#x27;sun&#x27;, &#x27;wind&#x27;, &#x27;rain&#x27;, &#x27;snow&#x27;]
+[&#x27;rain&#x27;, &#x27;sun&#x27;, &#x27;snow&#x27;, &#x27;wind&#x27;]</pre></div></figure><p>Here <code>PYTHONHASHSEED</code> fixes what Python normally chooses at random at each start. If you number the categories in the order of a set, the numbering changes from run to run. The cure is <code>sorted(...)</code>. The same is true for SQL: without <code>ORDER BY</code>, the order of rows is not promised.</p>
+<h3>Floating-point arithmetic</h3>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="fn">print</span>(<span class="num">0.1</span> + <span class="num">0.2</span> == <span class="num">0.3</span>)
+<span class="fn">print</span>((<span class="num">1e16</span> + <span class="num">1.0</span>) - <span class="num">1e16</span>)
+<span class="fn">print</span>((<span class="num">1e16</span> - <span class="num">1e16</span>) + <span class="num">1.0</span>)</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">False
+0.0
+1.0</pre></div></figure><p>An ordinary Python <code>float</code> keeps about 16 significant digits, and most operations round their result. The last two lines add the same three numbers in a different order, and one of them loses the 1 completely. Library functions sum large arrays in blocks, and different processors may use different blocks. So compare floats with a tolerance, for example <code>math.isclose(a, b, rel_tol=1e-9)</code>, add <code>abs_tol</code> when the true value may be zero, and do not report twelve digits.</p>
+<h3>The outside world</h3>
+<p>Data on a website changes, and “today” changes every day. A script that downloads the latest counts gives a new answer each month. The cure is a <strong>snapshot</strong>: a frozen copy with a date and a <strong>checksum</strong>, a short code computed from every byte of the file. Our project has one, and a test that compares it. (On macOS, type <code>shasum -a 256</code> if <code>sha256sum</code> is missing.)</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">sha256sum data/raw/weather_daily.csv | cut -c <span class="num">1</span>-16
+grep weather data/raw/SNAPSHOT.json | cut -c <span class="num">1</span>-45
+uv run pytest -q <span class="num">2</span>&gt;&amp;<span class="num">1</span> | tail -n <span class="num">1</span> | cut -d<span class="str">&#x27; &#x27;</span> -f1-2</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">3f75577b04d1719d
+    &quot;weather_daily.csv&quot;: &quot;3f75577b04d1719dc15
+2 passed</pre></div></figure><details class="reveal"><summary><span class="rv-tag">Predict first</span>What happens to the checksum if a spreadsheet program opens the file and saves it with one date format changed?<span class="rv-hint">Commit to an answer, then open</span></summary><div class="rv-body"><p>It becomes a completely different code. A checksum does not say how much changed, only that something did. Let us change a single character in a copy:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">sed <span class="str">&#x27;2s/18.0/18.1/&#x27;</span> data/raw/weather_daily.csv &gt; data/clean/weather_touched.csv
+sha256sum data/raw/weather_daily.csv data/clean/weather_touched.csv | cut -c <span class="num">1</span>-16</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">3f75577b04d1719d
+8898fdb00a55f45b</pre></div></figure><p>This is also why the project has a <code>.gitattributes</code> file. On Windows, Git may change line endings when it checks out a text file. That would change the checksum although no number changed, so we ask Git to leave the raw data alone.</p>
+</div></details><div class="quiz-box" id="quiz15"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>A script splits the data at random, fits a model and reports a score. It gives 0.7312 on your laptop and 0.7298 on your partner’s, with the same commit and the same <code>uv.lock</code>. What should you check first?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>Whether the laptops have the same amount of memory</span></button><template>Too little memory causes a crash, not a small change in the third digit.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>Whether every random step receives a fixed seed</span></button><template>The script has a random split, so this is the cheapest explanation to test. Differences from rounding are usually many digits smaller.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>Whether Git changed the numbers</span></button><template>Git compares and stores exact content. The hash would be different.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>Nothing, because the values are close enough</span></button><template>They may be, but you cannot know that until you can explain the difference.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 5</div><h4>Find the hidden randomness</h4><p>This function is meant to be reproducible. It is not. Find the reason and repair it.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> random
+<span class="kw">def</span> <span class="fn">sample_days</span>(days, k):
+    random.seed(<span class="num">2027</span>)
+    <span class="kw">return</span> random.sample(<span class="fn">list</span>(<span class="fn">set</span>(days)), k)</code></pre></figure><details class="sol"><summary>Show a solution</summary><p>The seed is fixed, but the list it samples from comes from a <code>set</code> of texts, whose order can change between runs. The same random positions then select different days.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> random
+<span class="kw">def</span> <span class="fn">sample_days</span>(days, k, seed=<span class="num">2027</span>):
+    rng = random.Random(seed)            <span class="com"># a private generator, no global state</span>
+    <span class="kw">return</span> rng.sample(<span class="fn">sorted</span>(<span class="fn">set</span>(days)), k)   <span class="com"># a fixed order before sampling</span>
+
+<span class="fn">print</span>(sample_days([<span class="str">&quot;</span><span class="str">Tue</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">Mon</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">Fri</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">Mon</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">Wed</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">Thu</span><span class="str">&quot;</span>], <span class="num">3</span>))
+<span class="fn">print</span>(sample_days([<span class="str">&quot;</span><span class="str">Wed</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">Thu</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">Mon</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">Tue</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">Fri</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">Fri</span><span class="str">&quot;</span>], <span class="num">3</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">[&#x27;Fri&#x27;, &#x27;Tue&#x27;, &#x27;Wed&#x27;]
+[&#x27;Fri&#x27;, &#x27;Tue&#x27;, &#x27;Wed&#x27;]</pre></div></figure><p>The two inputs contain the same days in a different order, and the function now returns the same sample. Using <code>random.Random(seed)</code> also avoids changing the generator that the rest of the program uses.</p>
+</details></div></section><section id="readme" data-tag="wed"><div class="section-number">12 / Wednesday</div><h2>A README and a claim that can fail</h2><p>Your partner has all your files and runs your program. It prints 428.9. Is that right or wrong? Only you know, unless you have written it down.</p>
+<p>A stranger opens <code>README.md</code> first. Six lines are enough if they are the right ones:</p>
+<figure class="code"><figcaption><span>README.md</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-markdown"># Weekday and weekend cycling on the Fremont Bridge
+
+Figure 1 shows the mean recorded count by hour of day in 2025.
+The counter may include scooters.
+
+    uv sync
+    uv run python labs/lab1_figure.py     # writes figs/lab1.png in a few seconds
+
+Expected: weekday 08:00 = 428.9, weekend 08:00 = 61.9
+Data: City of Seattle (public domain), snapshot of 2026-11-30, in data/raw/</code></pre></figure><p>The line that people forget is <em>Expected</em>. Without it, the stranger can see that the script ran, but not that it gave the right answer.</p>
+<p>A result is easier to trust when four things stand next to it: the claim, the way to reproduce it, the evidence, and what could still be wrong. Here they are for this week’s figure.</p>
+<div class="info-box "><div class="info-label">Note</div><p class="box-title">A claim with its evidence</p><p><strong>Claim.</strong> In 2025, the mean recorded count at 08:00 on weekdays was more than six times the weekend mean.</p>
+<p><strong>Reproduce.</strong> <code>uv run python labs/lab1_figure.py</code>, from a clean clone.</p>
+<p><strong>Evidence.</strong> 428.9 against 61.9, a ratio of 6.9. A fresh clone in an empty folder printed the same numbers.</p>
+<p><strong>What could still be wrong.</strong> Public holidays from Monday to Friday are counted as weekdays, and they may look more like weekends. We have not measured how much that matters. The counter records bicycles on this bridge, not in Seattle. The city’s documents call it a “bicycle and scooter” counter, so some of the counts may be scooters.</p>
+</div><p>The last part is the hardest and the most valuable. “Nothing” is never the answer. If you cannot think of a weakness, look at each word of the claim and ask how the data could mislead you about it.</p>
+<details class="reveal"><summary><span class="rv-tag">Predict first</span>The example says “more than six times the weekend mean”. What could have proved it wrong, and is one strange week enough to create it?<span class="rv-hint">Commit to an answer, then open</span></summary><div class="rv-body"><p>A ratio of 6 or less would refute the claim, so first recompute the ratio in a second way. Then ask how fragile it is: leave out each period of seven days in turn, and see how far the ratio moves.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> numpy <span class="kw">as</span> np
+e = d[(d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.year == <span class="num">2025</span>) &amp; (d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.hour == <span class="num">8</span>)].dropna()
+x, we = e[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].to_numpy(), (e[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.day_of_week &gt;= <span class="num">5</span>).to_numpy()
+ratio = <span class="kw">lambda</span> keep: x[keep &amp; ~we].mean() / x[keep &amp; we].mean()
+n = <span class="fn">len</span>(x)
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">days:</span><span class="str">&quot;</span>, n, <span class="str">&quot;</span><span class="str"> ratio:</span><span class="str">&quot;</span>, <span class="fn">round</span>(ratio(np.ones(n, <span class="fn">bool</span>)), <span class="num">2</span>))
+out = []
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n - <span class="num">6</span>):
+    keep = np.ones(n, <span class="fn">bool</span>); keep[i:i + <span class="num">7</span>] = <span class="kw">False</span>
+    out.append(ratio(keep))
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">leaving out any 7 days:</span><span class="str">&quot;</span>, <span class="fn">round</span>(<span class="fn">min</span>(out), <span class="num">2</span>), <span class="str">&quot;</span><span class="str">to</span><span class="str">&quot;</span>, <span class="fn">round</span>(<span class="fn">max</span>(out), <span class="num">2</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">days: 365  ratio: 6.93
+leaving out any 7 days: 6.82 to 7.1</pre></div></figure><p>No single week is responsible. A different question is whether 2025 was typical:</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">g = d.assign(year=d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.year, we=d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.day_of_week &gt;= <span class="num">5</span>)
+g = g[(g[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.hour == <span class="num">8</span>) &amp; g[<span class="str">&quot;</span><span class="str">year</span><span class="str">&quot;</span>].between(<span class="num">2013</span>, <span class="num">2025</span>)]
+r = g.pivot_table(index=<span class="str">&quot;</span><span class="str">year</span><span class="str">&quot;</span>, columns=<span class="str">&quot;</span><span class="str">we</span><span class="str">&quot;</span>, values=<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>, aggfunc=<span class="str">&quot;</span><span class="str">mean</span><span class="str">&quot;</span>)
+<span class="fn">print</span>((r[<span class="kw">False</span>] / r[<span class="kw">True</span>]).round(<span class="num">1</span>).to_string())</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">year
+2013    6.6
+2014    6.6
+2015    6.9
+2016    8.1
+2017    7.3
+2018    7.9
+2019    7.3
+2020    3.3
+2021    2.9
+2022    4.1
+2023    5.2
+2024    5.3
+2025    6.9</pre></div></figure><p>These other years cannot refute a claim about 2025, but they teach something new. The ratio fell by more than half from 2019 to 2020. By 2025 it was back inside the range of 2013 to 2019, though still below the value of 2019. When did the change start, and when did it end? That is a question for <a href="week7.html">week 7</a>.</p>
+</div></details><div class="exercise"><div class="ex-label">Exercise 6</div><h4>Write a claim that can fail</h4><p>Improve these three claims so that each could be shown false by a calculation on our data. (a) “Cycling is popular in Seattle.” (b) “Rain matters.” (c) “The counter is reliable.”</p>
+<details class="sol"><summary>Show a solution</summary><p>There are many good answers. For example:</p>
+<p>(a) “The mean daily total in 2025 was above 2,500.” One number decides it.</p>
+<p>(b) “In 2025, the median daily total on days with more than 5 mm of precipitation was at least 20% lower than on days with none.” It names the measure, the groups and the size.</p>
+<p>(c) “Between 2013 and 2025 there is no period of 24 consecutive hours with a count of zero.” This can fail, and it says which kind of unreliability you looked for.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">from</span> src.bridge <span class="kw">import</span> load_weather, daily_totals
+day = daily_totals(d).merge(load_weather(), on=<span class="str">&quot;</span><span class="str">date</span><span class="str">&quot;</span>)
+y = day[day[<span class="str">&quot;</span><span class="str">date</span><span class="str">&quot;</span>].dt.year == <span class="num">2025</span>]
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">(a) mean 2025:</span><span class="str">&quot;</span>, <span class="fn">round</span>(y[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].mean()))
+wet, dry = y[y[<span class="str">&quot;</span><span class="str">precip_mm</span><span class="str">&quot;</span>] &gt; <span class="num">5</span>][<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].median(), y[y[<span class="str">&quot;</span><span class="str">precip_mm</span><span class="str">&quot;</span>] == <span class="num">0</span>][<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].median()
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">(b) wet / dry median:</span><span class="str">&quot;</span>, <span class="fn">round</span>(wet / dry, <span class="num">2</span>))
+zero = day[day[<span class="str">&quot;</span><span class="str">date</span><span class="str">&quot;</span>].dt.year.between(<span class="num">2013</span>, <span class="num">2025</span>) &amp; (day[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>] == <span class="num">0</span>)]
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">(c) days with total 0, 2013 to 2025:</span><span class="str">&quot;</span>, <span class="fn">len</span>(zero))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">(a) mean 2025: 2821
+(b) wet / dry median: 0.46
+(c) days with total 0, 2013 to 2025: 0</pre></div></figure><p>For (c) we looked at calendar days. A gap of 24 hours that starts at noon would not appear here, so this check is weaker than the claim. Measure the runs themselves:</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">x = d[d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.year.between(<span class="num">2013</span>, <span class="num">2025</span>)].sort_values(<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>)
+z = x[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].eq(<span class="num">0</span>)
+run = z.groupby((~z).cumsum()).sum()
+<span class="fn">print</span>(<span class="str">&quot;</span><span class="str">longest run of zero hours, 2013 to 2025:</span><span class="str">&quot;</span>, <span class="fn">int</span>(run.max()))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">longest run of zero hours, 2013 to 2025: 12</pre></div></figure><p>A new group starts at every hour that is not zero, so the sum of each group is the length of one run. The longest run is far below 24 hours, and claim (c) survives.</p>
+</details></div></section><section id="mistakes" data-tag=""><div class="section-number">13</div><h2>Common mistakes</h2><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>What you see</th>
+<th>What usually happened</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>No such file or directory</code></td>
+<td>You are in a different folder from the one you think</td>
+<td><code>pwd</code>, <code>ls</code>, then fix the path</td>
+</tr>
+<tr>
+<td><code>not a git repository</code></td>
+<td>You are outside the project, or never ran <code>git init</code></td>
+<td><code>cd</code> into the project</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError</code></td>
+<td>You ran <code>python</code> instead of <code>uv run python</code>, or never added the library</td>
+<td><code>uv run ...</code>, <code>uv add ...</code></td>
+</tr>
+<tr>
+<td><code>nothing to commit</code></td>
+<td>You forgot to save the file, or to stage it</td>
+<td>save, <code>git status</code>, <code>git add</code></td>
+</tr>
+<tr>
+<td>The push is rejected</td>
+<td>The remote has commits that you do not have</td>
+<td><code>git pull</code>, solve conflicts, test, push</td>
+</tr>
+<tr>
+<td>A screen full of text and no prompt</td>
+<td>A pager such as <code>less</code> is waiting</td>
+<td>press <code>q</code></td>
+</tr>
+<tr>
+<td>An editor opens when you commit</td>
+<td>You left out <code>-m</code></td>
+<td>write a message, save, close it</td>
+</tr>
+</tbody>
+</table></div><details class="reveal qa"><summary><span class="rv-tag">Q&amp;A</span>What if I committed to <code>main</code> but wanted a branch?</summary><div class="rv-body"><p>If you have not pushed yet: <code>git switch -c my-branch</code> creates a branch at the current commit, so your work is safe there. Make sure <code>git status</code> is clean, run <code>git fetch</code>, and check with <code>git log --oneline --all --graph</code> that the new branch holds your commits. Then <code>git switch main</code> and <code>git reset --hard origin/main</code> puts <code>main</code> back to the state of the remote.</p>
+</div></details><details class="reveal qa"><summary><span class="rv-tag">Q&amp;A</span>How often should I commit?</summary><div class="rv-body"><p>When something works, or before you try something risky. A good commit can be described in one sentence without the word “and”. Three to ten commits for a small analysis is normal.</p>
+</div></details><details class="reveal qa"><summary><span class="rv-tag">Q&amp;A</span>Do I need the command line if my editor has Git buttons?</summary><div class="rv-body"><p>Use the buttons if you like them. They run the same commands. Learn the commands anyway, because error messages, documentation and agents speak in commands.</p>
+</div></details><details class="reveal qa"><summary><span class="rv-tag">Q&amp;A</span>Is Docker better than a lock file?</summary><div class="rv-body"><p>A container also fixes the operating system and system libraries, so it controls more. It also costs more to learn and maintain. For projects written only in Python, a lock file removes most of the differences. Reach for a container when the project depends on software outside Python.</p>
+</div></details><div class="quiz-box" id="quiz16"><div class="quiz-label">Final check</div><div class="quiz-q"><p>A repository has a clear README, relative paths and fixed seeds, but no lock file. Your partner runs it and gets your exact numbers. Which conclusion is justified?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>The lock file was unnecessary.</span></button><template>Today the current versions happened to match. The missing file matters on the day they do not.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>The analysis is correct.</span></button><template>The partner repeated your calculation. If it contains a mistake, both of you now have the mistake.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>The result can be reproduced today, and it could stop being reproducible after a library update.</span></button><template>The claim is exactly as wide as the evidence: one partner, one day, the versions available then.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>The result will hold for other bridges.</span></button><template>That would be a claim about new data. Nothing in this check touches it.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="reference" data-tag="ref"><div class="section-number">14 / Reference</div><h2>Reference</h2><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where am I? What is here?</td>
+<td><code>pwd</code>, <code>ls -l</code>, <code>ls -a</code></td>
+</tr>
+<tr>
+<td>Move</td>
+<td><code>cd folder</code>, <code>cd ..</code>, <code>cd ~</code></td>
+</tr>
+<tr>
+<td>Look at a file</td>
+<td><code>head -n 5 f</code>, <code>tail -n 5 f</code>, <code>less f</code> (quit with <code>q</code>)</td>
+</tr>
+<tr>
+<td>Count lines, find lines</td>
+<td><code>wc -l f</code>, <code>grep 'text' f</code>, <code>grep -c 'text' f</code></td>
+</tr>
+<tr>
+<td>One column, sorted as numbers</td>
+<td><code>cut -d, -f2 f | sort -n</code></td>
+</tr>
+<tr>
+<td>Save output, add output</td>
+<td><code>cmd &gt; f</code>, <code>cmd &gt;&gt; f</code></td>
+</tr>
+<tr>
+<td>State, change, draft</td>
+<td><code>git status</code>, <code>git diff</code>, <code>git diff --staged</code></td>
+</tr>
+<tr>
+<td>Record</td>
+<td><code>git add f</code>, <code>git commit -m &quot;why&quot;</code></td>
+</tr>
+<tr>
+<td>History</td>
+<td><code>git log --oneline --graph --all</code></td>
+</tr>
+<tr>
+<td>Undo edits, undo staging</td>
+<td><code>git restore f</code>, <code>git restore --staged f</code></td>
+</tr>
+<tr>
+<td>Undo a shared commit</td>
+<td><code>git revert &lt;hash&gt;</code></td>
+</tr>
+<tr>
+<td>Branch and merge</td>
+<td><code>git switch -c b</code>, <code>git switch main</code>, <code>git merge b</code>, <code>git merge --abort</code></td>
+</tr>
+<tr>
+<td>Exchange with GitHub</td>
+<td><code>git clone &lt;url&gt;</code>, <code>git push</code>, <code>git pull</code></td>
+</tr>
+<tr>
+<td>Build the environment</td>
+<td><code>uv sync</code></td>
+</tr>
+<tr>
+<td>Add a library, run a script</td>
+<td><code>uv add name</code>, <code>uv run python f.py</code></td>
+</tr>
+</tbody>
+</table></div><p><strong>Before you ship</strong></p>
+<ul>
+<li><a href="#git"><code>git status</code></a> is clean, and everything is pushed.</li>
+<li>The README names one command and the expected number.</li>
+<li><code>uv.lock</code> is committed, and nothing was installed with <code>pip</code>.</li>
+<li>No absolute paths, no secrets, no personal data.</li>
+<li>You cloned the repository into an empty folder and ran the command there.</li>
+</ul>
+<p><strong>Read more</strong>: <a href="https://missing.csail.mit.edu/" target="_blank" rel="noopener">The Missing Semester</a> (MIT, shell and Git), <a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git</a> (free book, chapters 1 to 3), <a href="https://docs.astral.sh/uv/guides/projects/" target="_blank" rel="noopener">uv projects</a>.</p>
+</section><section id="terms" data-tag="ref"><div class="section-number">15 / Reference</div><h2>Key terms</h2><div class="fc-controls"><button type="button" data-fc="shuffle">Shuffle</button><button type="button" data-fc="all">Flip all</button><button type="button" data-fc="none">Reset</button></div><div class="fc-grid"><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Reproducible<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">The same data and the same code give the same answer, for someone other than the author.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Replicable<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A new study with new data reaches a consistent answer.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Shell<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A program that reads a line of text, runs the command and shows the result. Bash is one.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Current folder<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">The folder from which the shell looks up relative paths. Print it with <code>pwd</code>.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Absolute path<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">An address from the top of the disk. It is valid on one computer only.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Relative path<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">An address from the current folder. It is portable if everyone starts in the same place.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Pipe <code>|</code><span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Sends the output of one command into the next.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Commit<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A permanent snapshot of the project with an author, a time and a message.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Staging area<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">The draft of the next commit. <code>git add</code> copies content into it.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Hash<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">An identifier computed from content. A different content gives a different hash.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Diff<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">The line-by-line difference between two versions: <code>-</code> removed, <code>+</code> added.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><code>HEAD</code><span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">The commit you are currently on. <code>HEAD~1</code> is the one before it.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Branch<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A movable name for a line of commits.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Merge conflict<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Both sides changed the same place, and a person must choose the result.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Remote<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A copy of the repository somewhere else, usually on GitHub, usually called <code>origin</code>.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Pull request<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A page that shows a diff and asks others to review it before merging.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front"><code>.gitignore</code><span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">Patterns for files that Git should not start tracking. No effect on files already tracked.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Lock file<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">The chosen version and checksum of every package, for each supported Python version. In this course, <code>uv.lock</code>.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Virtual environment<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A private folder of libraries for one project. In this course, <code>.venv/</code>.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Seed<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">The starting point of a pseudo-random generator. It makes a run repeatable, not typical.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Checksum<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A short code computed from every byte of a file. Any change gives a new code.</span></span></button><button type="button" class="fc-card" aria-pressed="false"><span class="fc-inner"><span class="fc-face fc-front">Snapshot<span class="fc-hint">click to flip</span></span><span class="fc-face fc-back" aria-hidden="true">A frozen, dated copy of data that would otherwise keep changing.</span></span></button></div></section><nav class="pager" aria-label="Page order"><a href="chance.html" class="pv"><small>Previous</small>Chance from zero</a><a href="week2.html" class="nx"><small>Next</small>Week 2: Working with an agent</a></nav></main>
+<footer>Claim, Check, Ship: Tools for Trustworthy Data Science. NSYSU MATH457 / MATH608, Spring 2027. Bicycle counts: City of Seattle (public domain). Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</footer></body></html>

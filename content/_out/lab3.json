@@ -1,0 +1,50 @@
+{
+ "b21b6452d1fa56b6": {
+  "out": "          timestamp  total  nb  sb\n2012-10-03 00:00:00   13.0 4.0 9.0\n2012-10-03 01:00:00   10.0 4.0 6.0\n2012-10-03 02:00:00    2.0 1.0 1.0\n2012-10-03 03:00:00    5.0 2.0 3.0\n2012-10-03 04:00:00    7.0 6.0 1.0\nrows: 124128\nunique timestamps: 124128\n",
+  "err": null
+ },
+ "df1cbc5b25b57637": {
+  "out": "     rows  unique_keys  missing_total\n0  124128       124128             30\n",
+  "err": null
+ },
+ "5dd45eb046f1447d": {
+  "out": "            timestamp  total    nb    sb\n0 2026-11-18 10:00:00    0.0   0.0   0.0\n1 2026-11-18 11:00:00    0.0   0.0   0.0\n2 2026-11-18 12:00:00    0.0   0.0   0.0\n3 2026-11-18 13:00:00   28.0  12.0  16.0\n4 2026-11-18 14:00:00  131.0  40.0  91.0\n",
+  "err": null
+ },
+ "d20b6397a346aee2": {
+  "out": "            timestamp  copies\n0 2012-10-04 06:00:00       2\n",
+  "err": null
+ },
+ "f57ce2fa66c88767": {
+  "out": "            timestamp\n0 2012-10-03 20:00:00\n            timestamp  total    nb    sb\n0 2012-10-03 10:00:00  119.0  72.0  46.0\n",
+  "err": null
+ },
+ "a3d64c1b43556a0f": {
+  "out": "Empty DataFrame\nColumns: [timestamp, total, nb, sb]\nIndex: []\n",
+  "err": null
+ },
+ "83dd7dc2998cf2c5": {
+  "out": "       first                last  hours\n0 2026-11-13 2026-11-18 12:00:00    133\n",
+  "err": null
+ },
+ "c9942caeed76298a": {
+  "out": "original accepted\nsuspect rejected by ['absent']\n",
+  "err": null
+ },
+ "891a51679a106d60": {
+  "out": "          timestamp  total             gap  boundary  run\n2025-01-01 00:00:00      0             NaT      True    1\n2025-01-01 01:00:00      0 0 days 01:00:00     False    1\n2025-01-01 03:00:00      0 0 days 02:00:00      True    2\n2025-01-01 04:00:00      0 0 days 01:00:00     False    2\n2025-01-01 05:00:00      7 0 days 01:00:00      True    3\n2025-01-01 06:00:00      0 0 days 01:00:00     False    3\n                    min                 max  size\nrun                                              \n1   2025-01-01 00:00:00 2025-01-01 01:00:00     2\n2   2025-01-01 03:00:00 2025-01-01 04:00:00     2\n3   2025-01-01 06:00:00 2025-01-01 06:00:00     1\n",
+  "err": null
+ },
+ "0865e636a3fc6e49": {
+  "out": "all rows: False\ncomplete rows: True\nrows left out: 30\n",
+  "err": null
+ },
+ "d33e2e7f00917ece": {
+  "out": "counts add up: True\nno negative count: False\n",
+  "err": null
+ },
+ "3a379abed7ff2e00": {
+  "out": "2 hours: 266 of 5154 days, fraction 0.05161\n4 hours: 23 of 5154 days, fraction 0.00446\n8 hours: 1 of 5154 days, fraction 0.00019\n24 hours: 0 of 5154 days, fraction 0.0\n",
+  "err": null
+ }
+}

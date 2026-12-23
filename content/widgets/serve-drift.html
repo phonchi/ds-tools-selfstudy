@@ -1,0 +1,23 @@
+<div id="serve-drift-controls"></div><div id="serve-drift-plot"></div><p id="serve-drift-info" aria-live="polite"></p>
+<script>(()=> {
+const rng=DS.rng(2027);
+const normal=()=>Math.sqrt(-2*Math.log(Math.max(rng(),1e-12)))*Math.cos(2*Math.PI*rng());
+const train=Array.from({length:400},()=>100+20*normal());
+const recent=Array.from({length:400},()=>100+20*normal());
+function draw(shift){
+ const now=recent.map(x=>x+shift);
+ const c=DS.plot("serve-drift-plot",{x:[0,240],y:[0,120],xlabel:"Simulated lag count",ylabel:"Frequency"});
+ DS.hist(train,0,240,24).forEach(b=>c.bar(b.x0,b.x1,b.n,{color:DS.C.blue,opacity:.45}));
+ DS.hist(now,0,240,24).forEach(b=>{
+  const mid=(b.x0+b.x1)/2;
+  c.line([[b.x0,0],[b.x0,b.n],[b.x1,b.n],[b.x1,0]],{color:DS.C.red,width:2});
+ });
+ const a=DS.mean(train),b=DS.mean(now);
+ c.vline(a,{color:DS.C.blue,dash:"4 4",text:"Training mean",anchor:"end"});
+ c.vline(b,{color:DS.C.red,text:"Recent mean",ty:40});
+ const delta=Math.abs(a-b);
+ document.getElementById("serve-drift-info").textContent="Filled bars: training window. Outlines: recent window. Mean difference "+delta.toFixed(1)+". Illustrative alarm threshold: 20. "+(delta>20?"Alarm raised. Investigate before drawing conclusions.":"No mean alarm. Other changes may still occur.");
+}
+DS.slider("serve-drift-controls",{label:"Recent mean shift",min:-30,max:70,value:0,on:draw});
+draw(0);
+})()</script>

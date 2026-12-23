@@ -1,0 +1,26 @@
+<div id="plot-scale-slider"></div><div class="controls" id="plot-scale-mode"></div><div id="plot-scale-chart"></div><div id="plot-scale-status" class="status" aria-live="polite"></div>
+<script>(() => {
+ const values=[2800,3200];
+ let base=0,dots=false;
+ function draw(){
+  const p=DS.plot('plot-scale-chart',{x:[0,3],y:[base,3500],
+    xticks:[1,2],xfmt:v=>v===1?'Period A':'Period B',
+    ylabel:'Mean daily count',xlabel:'Simulated periods'});
+  values.forEach((v,i)=>{
+   if(dots) p.dots([[i+1,v]],{r:7,color:DS.C.blue});
+   else p.bar(i+.65,i+1.35,v,{base,color:DS.C.blue});
+   p.text(i+1,v,String(v),{dy:-12,anchor:'middle',color:DS.C.ink});
+  });
+  DS.el(p.layer,'line',{x1:p.X(2.55),x2:p.X(2.55),y1:p.Y(values[0]),y2:p.Y(values[1]),stroke:DS.C.red,'stroke-width':2});
+  values.forEach(v=>DS.el(p.layer,'line',{x1:p.X(2.48),x2:p.X(2.62),y1:p.Y(v),y2:p.Y(v),stroke:DS.C.red,'stroke-width':2}));
+  p.text(2.67,(values[0]+values[1])/2,String(values[1]-values[0]),{color:DS.C.red,anchor:'start'});
+  DS.$('plot-scale-status').textContent='Baseline: '+base+'. Actual difference: '+(values[1]-values[0])+
+   '. Actual value ratio B/A: '+DS.fmt(values[1]/values[0],3)+
+   (dots?'. The points encode positions.':'. Visible bar-length ratio B/A: '+DS.fmt((values[1]-base)/(values[0]-base),3)+'.');
+  bars.classList.toggle('on',!dots); points.classList.toggle('on',dots);
+ }
+ const bars=DS.button('plot-scale-mode','Bars',()=>{dots=false;draw()});
+ const points=DS.button('plot-scale-mode','Dots',()=>{dots=true;draw()});
+ DS.slider('plot-scale-slider',{label:'Vertical minimum',min:0,max:2700,step:100,value:0,on:v=>{base=v;draw()}});
+ draw();
+})()</script>

@@ -1,0 +1,32 @@
+--- a/labs/lab2_rain.py
++++ b/labs/lab2_rain.py
+@@ -19,8 +19,10 @@
+ 
+ def construct(hourly, weather):
+     """One row per calendar date: total, hours_missing and the weather of that date."""
+-    daily = daily_totals(hourly)
++    daily = daily_totals(hourly.fillna(0))
++    weather = weather.assign(precip_mm=weather["precip_mm"].shift(-1))
+     result = daily.merge(weather, on="date", how="left", validate="one_to_one")
++    result = result[result["total"] > 0]
+     return result
+ 
+ 
+@@ -33,7 +35,7 @@
+ 
+ def plot(result):
+     fig, ax = plt.subplots(figsize=(7, 4))
+-    ax.scatter(result["precip_mm"], result["total"], s=6, alpha=0.25)
++    ax.scatter(result["precip_mm"], result["total"] / 24, s=6, alpha=0.25)
+     ax.set(xlabel="Precipitation on the same date (mm)", ylabel="Recorded daily count")
+     fig.savefig("figs/lab2_rain.png", dpi=120)
+     plt.close(fig)
+@@ -41,7 +43,7 @@
+ 
+ def main():
+     result = construct(load_hourly(), load_weather())
+-    print("dates:", len(result))
++    print("dates:", 5172)
+     print("hours missing:", int(result["hours_missing"].sum()))
+     print("wet minus dry:", round(gap(result), 1))
+     plot(result)

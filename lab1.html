@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1: The stranger test | Claim, Check, Ship</title><meta name="description" content="Build a small analysis, publish it, and rebuild your figure from a clean clone as if you were a stranger.">
+<meta property="og:title" content="Lab 1: The stranger test"><meta property="og:description" content="Build a small analysis, publish it, and rebuild your figure from a clean clone as if you were a stranger."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a3c78'/%3E%3Cpath d='M8 17l5 5L24 10' stroke='%23e2b55a' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script>MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','template']}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Serif:wght@600;700;900&display=swap" rel="stylesheet">
+<style>/* Colours of opencode-math-workshop: warm paper, cream cards, indigo titles, a little terracotta. Each page adds a pale wash of its own two tints. */
+:root{--ink:#1b1b2b;--ink-2:#4a4a5e;--paper:#f6f2e9;--card:#fffdf8;--sand:#f1ebdd;--red:#ab4733;--blue:#2a3c78;--green:#1a6247;--amber:#8a5d0b;--gold:#e2b55a;--purple:#6b4a86;--muted:#6b675f;--line:#ded6c6;--code:#23232e;--code-fg:#d8d5cc;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--serif:'Noto Serif',Georgia,serif;--sans:'Noto Sans',system-ui,sans-serif;--measure:84ch}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{font:17px/1.75 var(--sans);background:var(--paper);color:var(--ink);text-wrap:pretty}
+a{color:var(--blue);text-underline-offset:.2em}a:hover{color:var(--red)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #7b8fc9;outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:300;background:#fff;padding:.5rem 1rem}
+.topbar{position:sticky;top:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:.55rem 1.4rem;background:rgba(246,242,233,.92);backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid var(--line)}
+.brand{font:700 1rem var(--serif);color:var(--ink);text-decoration:none}.brand:hover{color:var(--red)}
+.menu summary{list-style:none;cursor:pointer;font:600 .82rem var(--mono);padding:.35rem .8rem;border:1px solid var(--line);background:var(--card);border-radius:20px}.menu summary:hover{border-color:var(--blue);color:var(--blue)}.menu summary::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;right:1rem;top:3.2rem;width:min(1060px,calc(100vw - 2rem));max-height:78vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(27,27,43,.13);padding:1.4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.2rem}
+.menu-panel p{font:700 .85rem var(--serif);color:var(--green);margin-bottom:.4rem}.menu-panel a{display:block;font-size:.88rem;line-height:1.4;padding:.28rem 0;text-decoration:none}.menu-panel a[aria-current]{font-weight:700;color:var(--red)}
+.progress{position:sticky;top:0;z-index:201;height:3px;margin-top:-3px}.progress i{display:block;height:3px;width:0;background:var(--red);opacity:.75}
+.hero{position:relative;overflow:hidden;max-width:1240px;margin:1.6rem auto 0;border:1px solid var(--line);border-radius:16px;padding:4.5rem 1.5rem;text-align:center;background:var(--card);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 5%,var(--card)),color-mix(in srgb,var(--hero-b) 4%,var(--card)))}
+.hero.home{padding:6.5rem 1.5rem 5.5rem}
+.hero-content{position:relative;max-width:900px;margin:auto}
+.kicker{font:600 .92rem var(--mono);color:var(--ink-2);margin-bottom:.9rem}
+.hero h1{font:900 clamp(2.1rem,5.2vw,3.7rem)/1.15 var(--serif);text-wrap:balance;margin-bottom:1.1rem}
+.subtitle{font-size:clamp(1rem,2vw,1.2rem);color:var(--ink-2);max-width:62ch;margin:0 auto 1.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}.facts span{font:600 .82rem var(--mono);padding:.35rem .9rem;border-radius:8px;background:rgba(255,253,248,.75);border:1px solid var(--line);color:var(--ink-2)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero.has-art{display:grid;grid-template-columns:minmax(0,560px) minmax(0,500px);justify-content:center;align-items:center;gap:3rem;padding:3.6rem 2rem;text-align:left}.hero.has-art h1{font-size:clamp(2rem,3.9vw,3.2rem)}.hero.has-art .subtitle{margin-left:0}.hero.has-art .facts{justify-content:flex-start}
+.hero-art{position:relative;display:block;width:100%;height:auto;font-family:var(--sans)}.hero-art .mono{font-family:var(--mono)}
+.hk{animation:hk .5s ease-out both}@keyframes hk{from{opacity:0}to{opacity:1}}.hero-art a{text-decoration:none}.hero-art a .ring{opacity:0;transition:opacity .15s}.hero-art a:hover .ring,.hero-art a:focus-visible .ring{opacity:1}.hero-art a:focus-visible{outline:none}
+@media(max-width:1290px){.hero{margin:1.2rem 1.2rem 0}}@media(max-width:1020px){.hero.has-art{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:1.6rem;padding:2.8rem 1.1rem 2.2rem}.hero.has-art .subtitle{margin:0 auto 1.4rem}.hero.has-art .facts{justify-content:center}.hero-art{max-width:480px}}
+.container{max-width:920px;margin:auto;padding:2.6rem 1.5rem 4rem}
+.container p,.container li{max-width:var(--measure)}
+section{position:relative;padding:2.4rem 0;border-top:1px solid var(--line)}section::before{content:"";position:absolute;top:-1px;left:0;width:56px;height:2px;background:var(--red)}.toc+section,main>section:first-child{border-top-color:transparent;margin-top:1.4rem}main>p+section{margin-top:2.2rem}
+.section-number{font:600 .82rem var(--mono);color:var(--green);margin-bottom:.35rem}
+h2{font:700 clamp(1.45rem,3vw,1.95rem)/1.3 var(--serif);margin-bottom:1.1rem;text-wrap:balance}
+h3{font:700 1.24rem/1.4 var(--serif);color:var(--blue);margin:2rem 0 .7rem}h4{font:700 1.05rem/1.45 var(--serif);margin:1.2rem 0 .5rem}
+p{margin-bottom:1rem}ul,ol{margin:0 0 1.1rem 1.4rem}li{margin-bottom:.35rem}li>p{margin-bottom:.4rem}
+blockquote{margin:1.2rem 0;padding:.2rem 1.4rem;font:600 1.12rem/1.6 var(--serif);color:var(--blue)}
+code{font:.9em var(--mono);background:rgba(222,214,198,.42);color:var(--blue);padding:.08em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{font:.84rem/1.65 var(--mono);overflow-x:auto;tab-size:4}pre code{all:unset;font:inherit}
+.math{overflow-x:auto;overflow-y:hidden;margin:.6rem 0 1.1rem}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+.study-guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.8rem;margin-bottom:1.4rem}.study-guide>:last-child{margin-bottom:0}.study-guide h3:first-child{margin-top:0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.8rem}.toc-title{font:700 1.02rem var(--serif);color:var(--green);margin-bottom:.6rem}
+.toc ol{list-style:none;counter-reset:t;margin:0;columns:2;column-gap:2.4rem}.toc li{counter-increment:t;break-inside:avoid;font-size:.95rem;line-height:1.45;padding:.22rem 0 .22rem 2.1rem;position:relative;margin:0}.toc li::before{content:counter(t,decimal-leading-zero);position:absolute;left:0;font:600 .78rem/1.8 var(--mono);color:var(--muted)}
+.toc a{text-decoration:none}.toc em{font:600 .72rem var(--mono);margin-left:.5rem;color:var(--muted);white-space:nowrap}.toc em.tg-mon{color:var(--red)}.toc em.tg-wed{color:var(--green)}
+.rail{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:90;max-height:84vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;box-shadow:0 6px 22px rgba(0,0,0,.09)}
+.rail a{display:flex;align-items:center;font-size:.8rem;line-height:1.3;padding:4px 8px;border-radius:7px;text-decoration:none;color:var(--ink)}.rail b{font:600 .7rem var(--mono)}.rail span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s}.rail:hover span,.rail:focus-within span{max-width:270px;padding-left:.6rem}.rail a.on{background:rgba(171,71,51,.11);color:var(--red);font-weight:700}
+@media(max-width:1240px){.rail{display:none}}
+.code{margin:1.1rem 0;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.code figcaption{display:flex;justify-content:space-between;align-items:center;background:#2c2c39;color:#cfcabd;font:600 .78rem var(--mono);padding:.4rem .5rem .4rem 1rem}
+.copy{border:1px solid #55556b;background:none;color:#ebe8e0;font:600 .74rem var(--mono);border-radius:6px;padding:.25rem .7rem}.copy:hover{background:#3b3b52}
+.code>pre{background:var(--code);color:var(--code-fg);padding:.95rem 1.1rem}.l-prompt{white-space:pre-wrap!important;overflow-wrap:anywhere}
+.kw{color:#e0a3b4}.fn{color:#8fc7e0}.num{color:#bdb2e2}.str{color:#e3c273}.com{color:#a09dad;font-style:italic}.ins{color:#8ec392}.del{color:#e59a8a}
+.out{position:relative;padding:.75rem 1.1rem .85rem}.out pre{color:var(--ink)}.out-tag{display:block;font:700 .74rem var(--mono);color:var(--green);margin-bottom:.25rem}.out.err .out-tag{color:var(--red)}
+.term-out{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0}
+.figsvg{padding:.6rem 1rem;text-align:center}.figsvg svg{max-width:100%;height:auto}
+.x-scroll{overflow-x:auto;margin:1rem 0 1.3rem}
+.cmp-table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.5;background:var(--card);border-radius:10px;overflow:hidden}.cmp-table th{background:var(--sand);color:var(--ink);border-bottom:1px solid var(--line);text-align:left;padding:.6rem .85rem}.cmp-table td{padding:.6rem .85rem;border-bottom:1px solid var(--line);vertical-align:top}.cmp-table td:first-child{font-weight:600}
+.info-box{position:relative;margin:1.7rem 0 1.4rem;padding:1.3rem 1.4rem .6rem;border:1px solid var(--c,var(--blue));background:var(--b,#f0f1f6);border-radius:12px}.info-label{position:absolute;top:-.8rem;left:1rem;background:var(--c,var(--blue));color:#fff;font:700 .78rem/1.5rem var(--mono);padding:0 .75rem;border-radius:6px}
+.info-box.warm{--c:var(--amber);--b:#fbf4e3}.info-box.green{--c:var(--green);--b:#eff5ee}.info-box.purple{--c:var(--purple);--b:#f5f0f5}.info-box.thm{--c:#4a4568;--b:var(--card)}.info-box.proof{--c:var(--muted)}
+.box-title{font-weight:700}
+.reveal{margin:1.2rem 0;border:1.5px dashed var(--red);border-radius:12px;background:var(--card)}.reveal.qa,.reveal.deep{border:1px solid var(--line)}
+.reveal>summary{cursor:pointer;padding:.9rem 1.2rem;font-weight:600;line-height:1.55;max-width:90ch;list-style-position:outside;margin-left:1.2rem}.rv-tag{font:700 .78rem var(--mono);color:var(--red);margin-right:.7rem}.qa .rv-tag,.deep .rv-tag{color:var(--blue)}.rv-hint{display:block;font:400 .78rem var(--mono);color:var(--muted)}.reveal[open] .rv-hint{display:none}.rv-body{padding:.2rem 1.4rem .6rem;border-top:1px solid var(--line);padding-top:1rem}
+.exercise{margin:1.4rem 0;padding:1.2rem 1.4rem .7rem;background:var(--card);border:1px solid var(--line);border-radius:12px}.ex-label{font:700 .8rem var(--mono);color:var(--amber)}.exercise h4{margin-top:.2rem}.sol summary{cursor:pointer;font:600 .86rem var(--mono);color:var(--green);margin-bottom:.8rem}
+.steps ol{list-style:none;counter-reset:s;margin-left:0}.steps ol>li{counter-increment:s;position:relative;padding-left:3rem;margin-bottom:1.1rem;max-width:none}.steps ol>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:2rem;height:2rem;border-radius:50%;background:var(--green);color:#fff;font:700 .92rem/2rem var(--mono);text-align:center}.steps ol ul{list-style:disc}
+.ct-bar{display:flex;gap:.3rem;flex-wrap:wrap}.ct-btn{border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--card);font:600 .8rem var(--mono);padding:.45rem 1rem;color:var(--muted)}.ct-btn.active{background:#2c2c39;color:#fff}.ct-panel{display:none}.ct-panel.active{display:block}.ct-panel>.code:first-child{margin-top:0;border-top-left-radius:0}.code-tabs{margin:1.2rem 0}
+.quiz-box{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1.5px solid var(--blue);border-radius:12px}.quiz-label{font:700 .82rem var(--mono);color:var(--red);margin-bottom:.5rem}.quiz-q{font-weight:500}.quiz-options{display:flex;flex-direction:column;gap:.5rem}
+.quiz-opt{display:flex;gap:.7rem;text-align:left;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);line-height:1.5;font-size:.96rem}.quiz-opt:hover{border-color:var(--blue)}.opt-letter{font:700 .9rem/1.6 var(--mono);color:var(--blue)}.quiz-opt.correct{background:#e6f0e6;border-color:var(--green)}.quiz-opt.wrong{background:#f8e6df;border-color:var(--red)}
+.quiz-feedback{display:none;margin-top:.8rem;padding:.75rem 1rem;border-radius:9px;font-size:.95rem;line-height:1.6}.quiz-feedback.ok{display:block;background:#e6f0e6;color:#154f3a}.quiz-feedback.no{display:block;background:#f8e6df;color:#7a2015}
+.viz-panel{margin:1.7rem 0;padding:1.2rem 1.4rem;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 20px rgba(60,45,10,.06)}.viz-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;margin-bottom:.7rem}.viz-head h4{margin:0}.viz-tag{font:700 .78rem var(--mono);color:var(--green)}.viz-cap{font-size:.92rem;color:var(--ink-2);margin-top:.8rem}.viz-cap p:last-child{margin:0}
+.viz-panel svg{display:block;width:100%;height:auto;max-width:100%}.viz-panel svg text{font-family:var(--sans)}.viz-panel svg .mono{font-family:var(--mono)}
+.viz-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.2rem;align-items:start}.viz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.9rem}
+.btn{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .84rem var(--mono);padding:.48rem 1rem;border-radius:8px}.btn:hover{background:#eceef5}.btn.main{background:var(--green);border-color:var(--green);color:#fff}.btn.main:hover{background:#154f3a}.btn.on{background:var(--blue);color:#fff}.btn:disabled{opacity:.42;cursor:not-allowed}
+.status{margin-top:.8rem;min-height:3.1rem;padding:.7rem 1rem;border-radius:9px;background:var(--sand);color:var(--ink);font-size:.93rem;line-height:1.55}.status b{color:var(--blue)}.status code{background:rgba(255,253,248,.8)}
+.slider{display:grid;grid-template-columns:minmax(7rem,auto) 1fr minmax(3.5rem,auto);gap:.8rem;align-items:center;font-size:.92rem;margin:.55rem 0}.slider input{width:100%;accent-color:var(--green);height:1.6rem}.slider output{font:700 .9rem var(--mono);color:var(--red);text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:.7rem 0}.tile{background:var(--paper);border-radius:9px;padding:.55rem .8rem;font-size:.82rem;color:var(--muted);line-height:1.4}.tile b{display:block;font:700 1.35rem/1.4 var(--mono);color:var(--blue)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.86rem;margin:.5rem 0}.legend i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.4rem;vertical-align:-.1rem}
+.mini{border-collapse:collapse;font:.8rem/1.5 var(--mono);width:100%}.mini th{background:#e9ebf2;color:var(--blue);text-align:left;padding:.3rem .55rem}.mini td{padding:.28rem .55rem;border-bottom:1px solid var(--line);transition:background .25s}.mini .hi td,.mini td.hi{background:#f8e8bf}.mini .good td,.mini td.good{background:#dfeee0}.mini .bad td,.mini td.bad{background:#f5dbd2}.mini .dim td,.mini td.dim{opacity:.35}
+.fc-controls{display:flex;gap:.6rem;margin:.4rem 0 1.1rem}.fc-controls button{border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font:600 .82rem var(--mono);border-radius:8px;padding:.4rem 1rem}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem}.fc-card{border:0;background:none;perspective:900px;height:190px}.fc-inner{display:block;position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.fc-card[aria-pressed=true] .fc-inner{transform:rotateY(180deg)}.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;border-radius:12px;backface-visibility:hidden;overflow:auto}.fc-front{background:#e6e9f3;border:1px solid #c9cfe3;color:var(--blue);font:700 1.05rem/1.4 var(--serif)}.fc-front code{background:rgba(255,253,248,.7)}.fc-back{display:block;background:var(--card);border:1.5px solid var(--green);transform:rotateY(180deg);font-size:.88rem;line-height:1.5;text-align:left}.fc-hint{font:400 .74rem var(--mono);color:#59648f;margin-top:.7rem}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}.pager a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;text-decoration:none;font-weight:700}.pager a:hover{border-color:var(--blue)}.pager small{display:block;font:600 .8rem var(--mono);color:var(--muted)}.pager .nx{grid-column:2;text-align:right}
+footer{background:var(--sand);border-top:1px solid var(--line);color:var(--ink-2);font-size:.88rem;text-align:center;padding:2rem 1.5rem}footer a{color:var(--blue)}
+.weekmap{display:grid;margin:1.4rem 0}.weekmap .wk{display:grid;grid-template-columns:118px 1fr auto;gap:1.4rem;align-items:center;padding:1.05rem 0;border-top:1px solid var(--line)}.weekmap .wk:last-child{border-bottom:1px solid var(--line)}
+.wk-t{position:relative;display:block;border-radius:11px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 6%,var(--card)));padding:7px 7px 5px;transition:transform .2s}.wk:hover .wk-t{transform:scale(1.04)}.wk-t .hero-art{display:block;width:100%}.wk small{display:block;font:600 .78rem var(--mono);color:var(--green)}
+.wk h4{margin:0 0 .15rem;font-size:1.22rem;line-height:1.35}.wk p{margin:0;font-size:.94rem;line-height:1.55;color:var(--ink-2)}.wk-l{display:flex;flex-direction:column;gap:.35rem}.wk-l a{font:600 .82rem var(--mono);white-space:nowrap;border:1.5px solid var(--blue);border-radius:8px;padding:.32rem .8rem;text-align:center;text-decoration:none}.wk-l a.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.exhibits{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}.exhibits p{grid-column:1/-1;margin:0}.ex-q{font:600 1.32rem/1.45 var(--serif)}.ex-q b{color:var(--green)}.ex-d{color:var(--ink-2);font-size:.97rem}
+.exhibits a{display:grid;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}.exhibits a:hover{border-color:var(--blue);transform:translateY(-2px)}.exhibits small{font:600 .78rem var(--mono);color:var(--green)}.exhibits a>b{font:700 1.62rem/1.35 var(--mono);color:var(--green);letter-spacing:-.03em}.exhibits span{font-size:.9rem;line-height:1.45;color:var(--ink-2)}.exhibits small.bad{margin-top:.8rem;padding-top:.75rem;border-top:1.5px dashed var(--line)}.exhibits .bad{color:var(--red)!important}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.4rem}.loop div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;font-size:.91rem;line-height:1.55}.loop b{display:block;font:700 .86rem var(--mono);color:var(--red);margin-bottom:.4rem}
+.cks{margin:1.4rem 0}.ck{display:grid;grid-template-columns:8.4rem 1fr;gap:1.6rem;position:relative;padding-bottom:1.3rem}.ck-d{font:700 1.12rem/1.4 var(--serif);text-align:right;padding-top:.75rem}.ck-d small{display:block;font:600 .76rem var(--mono);color:var(--green)}.ck::before{content:"";position:absolute;left:9.2rem;top:0;bottom:0;width:2px;background:var(--line)}.ck::after{content:"";position:absolute;left:calc(9.2rem - 6px);top:1.25rem;width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.ck-p{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;padding-left:.7rem}.ck-p a{border:1px solid var(--line);background:linear-gradient(125deg,color-mix(in srgb,var(--hero-a) 8%,var(--card)),color-mix(in srgb,var(--hero-b) 5%,var(--card)));color:var(--ink-2);border-radius:12px;padding:1rem 1.15rem;text-decoration:none;font-size:.9rem;line-height:1.5;transition:transform .2s}.ck-p a:hover{transform:translateY(-2px)}.ck-p b{display:block;font:700 1.06rem/1.4 var(--serif);color:var(--hero-a);margin-bottom:.15rem}
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);column-gap:2.4rem;margin:1.2rem 0}.shelf a{display:grid;grid-template-columns:12px 1fr auto;column-gap:.8rem;padding:.8rem 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);line-height:1.5}.shelf a::before{content:"";width:12px;height:12px;border-radius:3px;margin-top:.45rem;background:color-mix(in srgb,var(--hero-a) 55%,var(--card));grid-row:1/3}.shelf b{font:700 1.02rem/1.55 var(--serif);color:var(--blue)}.shelf a:hover b{color:var(--red)}.shelf small{font:600 .78rem/1.9 var(--mono);color:var(--muted)}.shelf span{grid-column:2/4;grid-row:2;font-size:.89rem;color:var(--ink-2)}
+@media(max-width:760px){body{font-size:16px}.container{padding:1.6rem 1rem 3rem}.toc ol{columns:1}.toc em{display:none}.viz-grid,.viz-two{grid-template-columns:minmax(0,1fr)}.viz-panel,.quiz-box,.exercise,.info-box,.study-guide,.toc{padding-left:1rem;padding-right:1rem}.slider{grid-template-columns:1fr auto}.slider input{grid-column:1/-1;grid-row:2}.weekmap .wk{grid-template-columns:88px 1fr;gap:.8rem 1rem}.wk-l{grid-column:1/-1;flex-direction:row}.wk-l a{flex:1;padding:.6rem}.exhibits,.shelf,.ck-p{grid-template-columns:minmax(0,1fr)}.loop{grid-template-columns:minmax(0,1fr)}.ck{grid-template-columns:minmax(0,1fr);gap:.6rem;padding-left:1.6rem}.ck-d{text-align:left;padding:0}.ck-p{padding:0}.ck::before{left:6px}.ck::after{left:0;top:1.3rem}.btn{min-height:44px}.hero{margin:.8rem .8rem 0;padding:3.6rem 1.1rem 3rem}}
+@media(prefers-reduced-motion:reduce){.hk{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.hk{animation:none}.hero-art{display:none}.topbar,.rail,.progress,.controls,.fc-controls,.pager{display:none}.hero{color:#000;background:none}}
+
+mjx-container.wide:not([display]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}mjx-container[display]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container{position:relative}mjx-container>mjx-assistive-mml{max-width:100%;left:0}main{overflow-x:clip}
+</style></head><body><script>/* Shared widget library. Everything a widget needs hangs off DS; see AUTHORING.md. */
+const DS=(()=>{
+const C={ink:'#1b1b2b',blue:'#2a3c78',red:'#ab4733',green:'#1a6247',amber:'#b9791a',gold:'#e2b55a',purple:'#75518f',muted:'#6b675f',line:'#ded6c6',paper:'#f6f2e9',card:'#fffdf8'};
+const $=id=>document.getElementById(id);
+/* deterministic random numbers (mulberry32 + Box-Muller) */
+function rng(seed){let a=seed>>>0,spare=null;const u=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const n=(m=0,s=1)=>{if(spare!==null){const v=spare;spare=null;return m+s*v}const r=Math.sqrt(-2*Math.log(1-u())),t=2*Math.PI*u();spare=r*Math.sin(t);return m+s*r*Math.cos(t)};
+ const int=(lo,hi)=>lo+Math.floor(u()*(hi-lo+1));const shuffle=x=>{x=x.slice();for(let i=x.length-1;i>0;i--){const j=int(0,i);[x[i],x[j]]=[x[j],x[i]]}return x};
+ return Object.assign(()=>u(),{u,n,int,shuffle,pick:x=>x[int(0,x.length-1)],exp:(rate=1)=>-Math.log(1-u())/rate,normals:k=>Array.from({length:k},()=>n())})}
+const sum=x=>x.reduce((a,b)=>a+b,0),mean=x=>sum(x)/x.length,sd=x=>{const m=mean(x);return Math.sqrt(sum(x.map(v=>(v-m)**2))/(x.length-1))};
+const quantile=(x,q)=>{x=x.slice().sort((a,b)=>a-b);const h=(x.length-1)*q,i=Math.floor(h);return x[i]+(h-i)*((x[i+1]??x[i])-x[i])};
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0}):'n/a';
+const range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const NS='http://www.w3.org/2000/svg';
+function el(parent,tag,attrs={},text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function svg(target,w=640,h=300,label=''){const t=typeof target==='string'?$(target):target;t.innerHTML='';const s=el(null,'svg',{viewBox:`0 0 ${w} ${h}`,role:'img','aria-label':label});t.appendChild(s);return s}
+function ticks(a,b,n=5){const s=(b-a)/n,p=10**Math.floor(Math.log10(s)),m=[1,2,2.5,5,10].find(k=>k*p>=s*.999)*p,r=[];for(let v=Math.ceil(a/m-1e-9)*m;v<=b+m*1e-6;v+=m)r.push(+v.toPrecision(12));return r}
+/* plot(target,{x:[a,b],y:[a,b],xlabel,ylabel,label,w,h,xlog,ylog,xticks,yticks,xfmt,yfmt}) */
+function plot(target,o){const w=o.w||640,h=o.h||300,L=o.left||58,R=16,TP=o.top||16,B=o.xlabel?46:28,s=svg(target,w,h,o.label||o.ylabel||'chart');
+ const mk=(d,log,a,b)=>{const f=log?Math.log10:v=>v,[p,q]=d.map(f);return v=>a+(f(v)-p)/(q-p)*(b-a)};const X=mk(o.x,o.xlog,L,w-R),Y=mk(o.y,o.ylog,h-B,TP);
+ const pw=(a,b)=>{const r=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)r.push(10**e);return r};
+ const g=el(s,'g');(o.yticks||(o.ylog?pw(...o.y):ticks(...o.y,4))).forEach(v=>{el(g,'line',{x1:L,x2:w-R,y1:Y(v),y2:Y(v),stroke:C.line});el(g,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:C.muted},o.yfmt?o.yfmt(v):fmt(v,4))});
+ (o.xticks||(o.xlog?pw(...o.x):ticks(...o.x,6))).forEach(v=>el(g,'text',{x:X(v),y:h-B+18,'text-anchor':'middle','font-size':12,fill:C.muted},o.xfmt?o.xfmt(v):fmt(v,4)));
+ el(g,'line',{x1:L,x2:w-R,y1:h-B,y2:h-B,stroke:C.muted});if(o.xlabel)el(g,'text',{x:(L+w-R)/2,y:h-6,'text-anchor':'middle','font-size':13,fill:C.ink},o.xlabel);if(o.ylabel)el(g,'text',{x:14,y:(TP+h-B)/2,'text-anchor':'middle','font-size':13,fill:C.ink,transform:`rotate(-90 14 ${(TP+h-B)/2})`},o.ylabel);
+ const layer=el(s,'g'),path=p=>p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('');
+ return{svg:s,layer,X,Y,w,h,L,B,clear(){layer.innerHTML=''},
+  line:(p,a={})=>p.length?el(layer,'path',{d:path(p),fill:'none',stroke:a.color||C.blue,'stroke-width':a.width||2.2,'stroke-dasharray':a.dash||'none','stroke-linejoin':'round',opacity:a.opacity??1}):null,
+  area:(p,a={})=>el(layer,'path',{d:path(p)+`L${X(p.at(-1)[0])} ${Y(a.base??o.y[0])}L${X(p[0][0])} ${Y(a.base??o.y[0])}Z`,fill:a.color||C.blue,opacity:a.opacity??.2}),
+  dots:(p,a={})=>p.map(q=>el(layer,'circle',{cx:X(q[0]),cy:Y(q[1]),r:a.r||4,fill:a.color||C.blue,opacity:a.opacity??.8,stroke:a.stroke||'none'})),
+  bar:(x0,x1,y,a={})=>el(layer,'rect',{x:Math.min(X(x0),X(x1))+.5,y:Math.min(Y(y),Y(a.base??o.y[0])),width:Math.max(0,Math.abs(X(x1)-X(x0))-1),height:Math.abs(Y(y)-Y(a.base??o.y[0])),fill:a.color||C.blue,opacity:a.opacity??.85}),
+  vline:(x,a={})=>{el(layer,'line',{x1:X(x),x2:X(x),y1:TP,y2:h-B,stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:X(x)+(a.anchor==='end'?-6:6),y:a.ty||TP+12,'text-anchor':a.anchor||'start','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  hline:(y,a={})=>{el(layer,'line',{x1:L,x2:w-R,y1:Y(y),y2:Y(y),stroke:a.color||C.red,'stroke-width':a.width||2,'stroke-dasharray':a.dash||'none'});if(a.text)el(layer,'text',{x:w-R-4,y:Y(y)-6,'text-anchor':'end','font-size':12.5,'font-weight':600,fill:a.color||C.red},a.text)},
+  text:(x,y,t,a={})=>el(layer,'text',{x:X(x)+(a.dx||0),y:Y(y)+(a.dy||0),'text-anchor':a.anchor||'start','font-size':a.size||12.5,'font-weight':a.weight||600,fill:a.color||C.ink},t)}}
+function hist(x,a,b,k){const c=Array(k).fill(0);x.forEach(v=>{const i=Math.floor((v-a)/(b-a)*k);if(i>=0&&i<k)c[i]++;else if(v===b)c[k-1]++});return c.map((n,i)=>({x0:a+(b-a)*i/k,x1:a+(b-a)*(i+1)/k,n}))}
+/* stepper(rootId,{frames,draw(frame,i),delay,labels}): builds Play / Back / Next / Reset and a status line (frame.say, HTML) */
+function stepper(root,o){const r=typeof root==='string'?$(root):root,c=document.createElement('div');c.className='controls';c.innerHTML='<button type="button" class="btn main">Play</button><button type="button" class="btn">Back</button><button type="button" class="btn">Next</button><button type="button" class="btn">Reset</button><span class="mono" style="font:600 .82rem var(--mono);color:var(--muted)"></span>';const st=document.createElement('div');st.className='status';st.setAttribute('aria-live','polite');r.append(c,st);
+ const[p,b,n,z]=c.querySelectorAll('button'),k=c.querySelector('span');let i=0,t=null,F=o.frames;const show=()=>{o.draw(F[i],i);st.innerHTML=F[i].say||'';k.textContent=`${i+1} / ${F.length}`;b.disabled=i===0;n.disabled=i===F.length-1};const stop=()=>{clearInterval(t);t=null;p.textContent='Play'};
+ p.onclick=()=>{if(t)return stop();if(i===F.length-1)i=-1;p.textContent='Pause';const go=()=>{if(i>=F.length-1)return stop();i++;show();if(i===F.length-1)stop()};t=setInterval(go,o.delay||1500);go()};
+ n.onclick=()=>{stop();if(i<F.length-1){i++;show()}};b.onclick=()=>{stop();if(i>0){i--;show()}};z.onclick=()=>{stop();i=0;show()};show();return{set(f){stop();F=f;i=0;show()},go(j){stop();i=j;show()}}}
+/* slider(container,{label,min,max,step,value,fmt,on(v)}) returns the input */
+function slider(parent,o){const p=typeof parent==='string'?$(parent):parent,l=document.createElement('label');l.className='slider';l.innerHTML='<span></span><input type="range"><output></output>';l.firstChild.textContent=o.label;const i=l.children[1],u=l.children[2];Object.assign(i,{min:o.min,max:o.max,step:o.step||1,value:o.value});const f=o.fmt||(v=>fmt(v,3));const go=()=>{u.textContent=f(+i.value);o.on&&o.on(+i.value)};i.oninput=go;u.textContent=f(o.value);p.appendChild(l);return i}
+function button(parent,text,fn,main){const b=document.createElement('button');b.type='button';b.className='btn'+(main?' main':'');b.textContent=text;b.onclick=()=>fn(b);(typeof parent==='string'?$(parent):parent).appendChild(b);return b}
+function table(target,cols,rows,cls){(typeof target==='string'?$(target):target).innerHTML='<table class="mini"><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>`<tr class="${cls?cls(r,i)||'':''}">`+r.map(v=>`<td>${v??'<i>NULL</i>'}</td>`).join('')+'</tr>').join('')+'</tbody></table>'}
+return{C,$,rng,sum,mean,sd,quantile,fmt,range,el,svg,ticks,plot,hist,stepper,slider,button,table,typeset:e=>window.MathJax?.typesetPromise?.([e])}})();
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button,.menu-panel a');if(!t){if(!e.target.closest('.menu'))document.querySelector('.menu')?.removeAttribute('open');return}
+ if(t.matches('.quiz-opt')){const q=t.closest('.quiz-box'),ok=t.dataset.correct==='true',f=q.querySelector('.quiz-feedback');q.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('correct','wrong'));t.classList.add(ok?'correct':'wrong');f.className='quiz-feedback '+(ok?'ok':'no');f.innerHTML='<strong>'+(ok?'Correct. ':'Not quite. ')+'</strong>'+t.nextElementSibling.innerHTML;DS.typeset(f)}
+ else if(t.matches('.fc-card')){flip(t,t.getAttribute('aria-pressed')!=='true')}
+ else if(t.dataset.fc){const g=t.closest('section').querySelector('.fc-grid'),c=[...g.children];if(t.dataset.fc==='shuffle')c.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).forEach(x=>g.append(x[1]));c.forEach(x=>flip(x,t.dataset.fc==='all'))}
+ else if(t.matches('.ct-btn')){const r=t.closest('.code-tabs'),b=[...r.querySelectorAll('.ct-btn')],i=b.indexOf(t);b.forEach((x,j)=>{x.classList.toggle('active',i===j);x.setAttribute('aria-selected',i===j)});r.querySelectorAll('.ct-panel').forEach((x,j)=>x.classList.toggle('active',i===j))}
+ else if(t.matches('.copy')){const x=t.closest('.code').querySelector('pre code').textContent;try{await navigator.clipboard.writeText(x);t.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(t.closest('.code').querySelector('pre code'));getSelection().removeAllRanges();getSelection().addRange(r);t.textContent='Press Ctrl+C'}setTimeout(()=>t.textContent='Copy',1800)}});
+function flip(c,on){c.setAttribute('aria-pressed',on);c.querySelector('.fc-front').setAttribute('aria-hidden',on);c.querySelector('.fc-back').setAttribute('aria-hidden',!on)}
+document.addEventListener('DOMContentLoaded',()=>{const L=[...document.querySelectorAll('.rail a')],S=L.map(a=>document.getElementById(a.hash.slice(1))),bar=document.querySelector('.progress i');const f=()=>{const y=scrollY+innerHeight*.3;let k=0;S.forEach((s,i)=>{if(s.offsetTop<=y)k=i});L.forEach((a,i)=>a.classList.toggle('on',i===k));bar.style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'};addEventListener('scroll',f,{passive:true});f()});
+/* Inline formulas wider than their column scroll inside themselves. */
+(()=>{const fit=()=>document.querySelectorAll('mjx-container:not([display])').forEach(m=>{m.classList.remove('wide');const p=m.closest('p,li,td,summary,dd,.quiz-fb,div');if(p&&m.getBoundingClientRect().width>p.clientWidth-2&&p.clientWidth)m.classList.add('wide')});
+addEventListener('load',()=>window.MathJax?.startup?.promise?.then(()=>{fit();return document.fonts.ready}).then(()=>requestAnimationFrame(fit)));addEventListener('resize',fit);document.addEventListener('click',()=>setTimeout(fit,60))})();
+</script>
+<a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="index.html">Claim, Check, Ship</a><details class="menu"><summary>All pages</summary><div class="menu-panel"><div><p>Start here</p><a href="index.html">Home</a><a href="first_steps.html">First steps: shell, diff and Git</a><a href="setup.html">Set up your computer</a><a href="python.html">Python refresher</a><a href="numpy_pandas.html">NumPy and pandas</a><a href="plotting.html">Plots that tell the truth</a><a href="chance.html">Chance from zero</a></div><div><p>Weekly chapters</p><a href="week1.html">Week 1: Reproducible work</a><a href="week2.html">Week 2: Working with an agent</a><a href="week3.html">Week 3: Tables and data contracts</a><a href="week4.html">Week 4: Simulation as evidence</a><a href="week5.html">Week 5: Honest models</a><a href="week6.html">Week 6: Counterexamples and proof</a><a href="week7.html">Week 7: Change points</a></div><div><p>Practice labs</p><a href="lab1.html" aria-current=page>Lab 1: The stranger test</a><a href="lab2.html">Lab 2: One brief, five mistakes</a><a href="lab3.html">Lab 3: Sabotage and contracts</a><a href="lab4.html">Lab 4: The coverage wall</a><a href="lab5.html">Lab 5: The 98% model that knows nothing</a><a href="lab6.html">Lab 6: Break it, then prove it</a></div><div><p>Theory and reading</p><a href="inference.html">Probability and inference</a><a href="risk.html">Risk, regularisation and selection</a><a href="density_clustering.html">Density estimation and clustering</a><a href="highdim.html">High-dimensional probability</a><a href="xai.html">Explaining models</a><a href="neural.html">Neural networks in one sitting</a><a href="statistical_english.html">Reading and asking in statistical English</a></div><div><p>Optional toolbox</p><a href="cleaning.html">Cleaning and feature recipes</a><a href="tuning.html">Tuning and experiment tracking</a><a href="serving.html">Serving a model</a><a href="agent_extensions.html">MCP, skills and local models</a><a href="multi_agent.html">Several agents at once</a><a href="verification.html">The verification landscape</a><a href="finding_data.html">Colab, Kaggle and finding data</a></div><div><p>Look it up</p><a href="cheatsheet.html">Cheatsheet</a></div></div></details></header><div class="progress" aria-hidden="true"><i></i></div><div class="hero has-art" style="--hero-a:#1f5a3c;--hero-b:#5d741f"><div class="hero-content"><div class="kicker">Optional practice, week 1</div><h1>Lab 1: The <em>stranger</em> test</h1><p class="subtitle">Build a small analysis, publish it, and rebuild your figure from a clean clone as if you were a stranger.</p><div class=facts><span>60 to 90 min</span><span>Work alone</span></div></div><svg class="hero-art" viewBox="0 0 480 350" role="img" aria-label="Bars of the mean 08:00 bicycle count for each day of the week in 2019 give a weekday mean of 539.3 when the weekend is day_of_week &gt;= 5, and a question mark asks what the mean becomes when the weekend is &gt; 5."><text x="22.0" y="30.0" font-size="15" fill="#55556a" text-anchor="start" font-weight="500" xml:space="preserve">Mean crossings at 08:00, 2019</text><line x1="16.0" y1="276.0" x2="464.0" y2="276.0" stroke="rgba(138,116,64,0.3)" stroke-width="1.5"/><rect x="22.0" y="81.2" width="46.0" height="194.8" rx="5" fill="#86a8d6" stroke="#3f659f" stroke-width="1.5" /><text x="45.0" y="296.0" font-size="15" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">Mon</text><rect x="80.0" y="79.9" width="46.0" height="196.1" rx="5" fill="#86a8d6" stroke="#3f659f" stroke-width="1.5" /><text x="103.0" y="296.0" font-size="15" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">Tue</text><rect x="138.0" y="83.4" width="46.0" height="192.6" rx="5" fill="#86a8d6" stroke="#3f659f" stroke-width="1.5" /><text x="161.0" y="296.0" font-size="15" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">Wed</text><rect x="196.0" y="92.2" width="46.0" height="183.8" rx="5" fill="#86a8d6" stroke="#3f659f" stroke-width="1.5" /><text x="219.0" y="296.0" font-size="15" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">Thu</text><rect x="254.0" y="117.7" width="46.0" height="158.3" rx="5" fill="#86a8d6" stroke="#3f659f" stroke-width="1.5" /><text x="277.0" y="296.0" font-size="15" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">Fri</text><rect x="312.0" y="251.2" width="46.0" height="24.8" rx="5" fill="rgba(134,168,214,0.48)" stroke="#3f659f" stroke-width="1.5" /><text x="335.0" y="296.0" font-size="15" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">Sat</text><rect x="370.0" y="250.4" width="46.0" height="25.6" rx="5" fill="rgba(134,168,214,0.48)" stroke="#3f659f" stroke-width="1.5" /><text x="393.0" y="296.0" font-size="15" fill="#55556a" text-anchor="middle" font-weight="500" xml:space="preserve">Sun</text><g class="hk" style="animation-delay:0.29s"><line x1="18.0" y1="90.8" x2="304.0" y2="90.8" stroke="#24704f" stroke-width="3.5"/><line x1="304.0" y1="90.8" x2="464.0" y2="90.8" stroke="#24704f" stroke-width="1.5" stroke-dasharray="3 5"/><text x="464.0" y="80.8" font-size="32" fill="#24704f" text-anchor="end" font-weight="700" xml:space="preserve">539.3</text><text x="464.0" y="111.8" font-size="15" fill="#24704f" text-anchor="end" font-weight="600" xml:space="preserve">weekday mean</text><rect x="327.1" y="21.1" width="136.9" height="24.9" rx="7" fill="#f4eee1" stroke="none" stroke-width="1.6" /><text x="395.5" y="39.1" font-size="15" text-anchor="middle" font-weight="600" class="mono" style="font-variant-ligatures:none" xml:space="preserve"><tspan fill="#24704f">weekend: &gt;= 5</tspan></text></g><g class="hk" style="animation-delay:0.38s"><rect x="336.2" y="157.1" width="127.8" height="24.9" rx="7" fill="#f4eee1" stroke="#7f560a" stroke-width="1.6" /><text x="400.1" y="175.1" font-size="15" text-anchor="middle" font-weight="600" class="mono" style="font-variant-ligatures:none" xml:space="preserve"><tspan fill="#7f560a">weekend: &gt; 5</tspan></text></g><g class="hk" style="animation-delay:0.47s"><text x="400.1" y="224.0" font-size="34" fill="#7f560a" text-anchor="middle" font-weight="700" xml:space="preserve">?</text></g><text x="240.0" y="342.0" font-size="16" fill="#1b1b2b" text-anchor="middle" font-weight="600" xml:space="preserve">Change one symbol. Is it still 539.3?</text></svg></div><nav class="rail" aria-label="Sections"><a href="#predict"><b>01</b><span>Look before you change anything</span></a><a href="#build"><b>02</b><span>Build your own small analysis</span></a><a href="#publish"><b>03</b><span>Write a README that is true, and publish it</span></a><a href="#swap"><b>04</b><span>The stranger test</span></a><a href="#sabotage"><b>05</b><span>Plant one fault and catch it</span></a><a href="#done"><b>06</b><span>What you should be able to do now</span></a><a href="#extension"><b>07</b><span>Optional challenges</span></a></nav><main class="container" id="main"><div class="study-guide"><p>You will make one small claim about the Fremont Bridge data, publish it, and then find out whether your repository can prove it to a person who has nothing else. That person is you: you will clone your own repository into an empty folder and follow your own README word by word. At the end you plant one fault on purpose and see which check notices it.</p>
+<p>This is optional practice for one person, after the lecture. Nothing is handed in. You need the project folder <code>bridge-lab</code> from <a href="setup.html">Set up your computer</a>, already pushed to your own GitHub repository. The core takes about 85 minutes, and every section can be done on another day. The optional challenges at the end are extra.</p>
+</div><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#predict">Look before you change anything</a></li><li><a href="#build">Build your own small analysis</a></li><li><a href="#publish">Write a README that is true, and publish it</a></li><li><a href="#swap">The stranger test</a></li><li><a href="#sabotage">Plant one fault and catch it</a></li><li><a href="#done">What you should be able to do now</a></li><li><a href="#extension">Optional challenges</a><em class=tg-opt>Optional</em></li></ol></nav><section id="predict" data-tag=""><div class="section-number">01</div><h2>Look before you change anything</h2><p>Suppose you send the address of your repository to a classmate tonight, and they open it while you are asleep. If something is missing, they cannot ask you. So first find out what they would receive. This section takes about 15 minutes.</p>
+<details class="reveal"><summary><span class="rv-tag">Predict first</span>You can see a figure in your project folder, and your GitHub page shows a README. Is that enough for another person to rebuild the figure?<span class="rv-hint">Commit to an answer, then open</span></summary><div class="rv-body"><p>No. The figure may have been made by code that was never committed. The README may rely on a file on your Desktop. Another person needs the committed code, the data, a description of the environment and the command that rebuilds the figure. The existence of an image is compatible with all of these failures.</p>
+</div></details><div class="viz-panel" id="w-lab1-stranger"><div class="viz-head"><span class="viz-tag">Interactive</span><h4>A simulated handover</h4></div><div id="lab1-stranger-controls" class="controls"></div><div id="lab1-stranger-view"></div><div id="lab1-stranger-steps"></div>
+<script>(()=>{let fault='none',player;
+const faults=[['none','No fault'],['commit','Edit not committed'],['path','Personal path'],['group','Saturday mislabelled']];
+function frames(){const failure={none:4,commit:2,path:3,group:4}[fault];
+return [{stage:0,say:'Author runs the corrected 2019 analysis: weekday 08:00 = 539.3.'},{stage:1,say:'Publish the commit and README to GitHub.'},{stage:2,say:fault==='commit'?'The clone receives the old 2025 script, while the README promises 2019.':'The clean clone receives the published files.'},{stage:3,say:fault==='path'?'The personal path does not exist on another computer.':'The script runs in the clean clone.'},{stage:4,say:fault==='none'?'The printed value agrees with 539.3. Reproduction succeeds.':fault==='path'?'No new figure or numerical result.':fault==='commit'?'428.9 differs from the promised 539.3.':'461.8 differs from the promised 539.3. Saturday went into the weekday group.'}].map(f=>({...f,failure}))}
+function draw(f){const s=DS.svg('lab1-stranger-view',640,325,'Author, remote repository and clean clone');
+const text=(x,y,t,size=17)=>DS.el(s,'text',{x,y,'text-anchor':'middle','font-size':size,fill:DS.C.ink},t);
+function node(x,y,w,h,title,sub,active){DS.el(s,'rect',{x,y,width:w,height:h,rx:8,fill:active?'#dfeee0':DS.C.paper,stroke:DS.C.line,'stroke-width':2});text(x+w/2,y+28,title);text(x+w/2,y+53,sub,15)}
+function link(x,y,tx,ty,active,broken){DS.el(s,'line',{x1:x,y1:y,x2:tx,y2:ty,stroke:broken?DS.C.red:active?DS.C.green:DS.C.line,'stroke-width':3,'stroke-dasharray':broken?'6 5':'none'});if(broken)text((x+tx)/2,(y+ty)/2-8,'FAIL',14)}
+node(10,16,190,72,'Author','539.3 promised',true);
+node(225,16,190,72,'GitHub',fault==='commit'?'2025 code':'2019 code',f.stage>=1);
+node(440,16,190,72,'Clean clone',f.stage>=2?'Files received':'Waiting',f.stage>=2);
+link(200,52,225,52,f.stage>=1,false);link(415,52,440,52,f.stage>=2,f.stage>=2&&fault==='commit');
+node(440,128,190,72,'Execute',f.stage<3?'Waiting':fault==='path'?'File missing':'Figure created',f.stage>=3&&fault!=='path');
+link(535,88,535,128,f.stage>=3,f.stage>=3&&fault==='path');
+node(225,240,190,72,'Compare README',f.stage<4?'Waiting':fault==='none'?'539.3 = 539.3':fault==='path'?'No output':fault==='commit'?'428.9 vs 539.3':'461.8 vs 539.3',f.stage===4&&fault==='none');
+link(535,200,415,260,f.stage>=4,f.stage>=4&&fault!=='none');
+text(110,155,'No random steps',16);text(110,177,'Seed not needed',16)}
+const buttons=faults.map(([v,label])=>DS.button('lab1-stranger-controls',label,()=>{fault=v;buttons.forEach((b,i)=>b.classList.toggle('on',faults[i][0]===v));player.set(frames())}));
+buttons[0].classList.add('on');player=DS.stepper('lab1-stranger-steps',{frames:frames(),draw})})()</script>
+<div class="viz-cap"><p>Follow the links from the author to GitHub to a clean clone. Select the Saturday fault and step through to compare the computed 461.8 with the promised 539.3; then try the personal path fault.</p>
+</div></div><h3>Your project today</h3>
+<p>Open a terminal in <code>bridge-lab</code>, the folder where you can see <code>uv.lock</code>, and run four commands.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">pwd</span>
+git status --short
+uv run pytest -q
+uv run python labs/lab1_figure.py</code></pre></figure><p><code>uv run pytest -q</code> runs the project’s tests, small programs that check one fact each and report pass or fail. The tests establish that the data files match their recorded checksums and shapes. The last command saves <code>figs/lab1.png</code> and prints means for two hours of the day. Open <code>labs/lab1_figure.py</code> and find four places: where the year is chosen, where a day is called a weekend, where the counts are averaged, and where the figure is saved.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">from</span> src.bridge <span class="kw">import</span> load_hourly
+d = load_hourly()
+<span class="fn">print</span>(d.head())</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">            timestamp  total   nb   sb
+0 2012-10-03 00:00:00   13.0  4.0  9.0
+1 2012-10-03 01:00:00   10.0  4.0  6.0
+2 2012-10-03 02:00:00    2.0  1.0  1.0
+3 2012-10-03 03:00:00    5.0  2.0  3.0
+4 2012-10-03 04:00:00    7.0  6.0  1.0</pre></div></figure><p>One row is one hour, and <code>total</code> is the recorded count for that hour. The city counter may include scooters. A missing count stays missing and is left out of a mean. A zero is a number and does enter the mean. If tables in Python are new to you, <a href="numpy_pandas.html#tables-zero">Tables from zero</a> explains how to choose rows and columns.</p>
+<h3>What would a clone receive?</h3>
+<p>A <strong>commit</strong> is a recorded snapshot of your files, identified by a hash, a code of letters and digits that Git computes from the content. A <strong>push</strong> sends commits to GitHub. A <strong>clone</strong> copies the repository from GitHub into a new folder. Your working folder can differ from all of these. The chapter explains <a href="week1.html#git">the three places for every file</a>.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git status
+git diff
+git log -1 --oneline</code></pre></figure><div class="quiz-box" id="quiz1"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Your plot ran successfully after an edit, but you have never committed the edit. What does a clone of your GitHub repository contain?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>The edited script, because the plot ran.</span></button><template>Running Python never stages or commits a changed file, so the remote continues to hold the old calculation.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>All the files in your folder.</span></button><template>A clone copies published repository content; untracked data and uncommitted edits stay on your computer only.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">C</span><span>The last version you committed and pushed.</span></button><template>Your working folder can differ from the remote commit, so the clone may print a different number from the one on your screen.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>Your Python environment.</span></button><template>The environment is rebuilt by uv from the committed requirements and lock file. The interpreter and libraries are not copied.</template></div><div class="quiz-feedback" aria-live="polite"></div></div><div class="exercise"><div class="ex-label">Exercise 1</div><h4>Is this repository clean?</h4><p>You created a new file <code>labs/helper.py</code> and your figure script imports it. <code>git diff</code> prints nothing. Does the last commit contain everything the script needs? Which command answers the question?</p>
+<details class="sol"><summary>Show a solution</summary><p>No. <code>git diff</code> compares only files that Git already tracks, so a new file does not appear in it. Run these instead:</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git status --short
+git diff --staged</code></pre></figure><p>The first command prints <code>?? labs/helper.py</code>. The two question marks mean untracked: the file exists on your computer and in no commit. The second shows what is staged for the next commit, which here is nothing. In a clone, the script would stop with <code>ModuleNotFoundError</code>, although it runs without a problem in your own folder. The repair is to add the file, read the staged diff, commit and push.</p>
+</details></div></section><section id="build" data-tag=""><div class="section-number">02</div><h2>Build your own small analysis</h2><p>A script prints 539.3, and a figure appears. If this script is the only thing that has ever computed the number, a wrong rule for the groups would give another number that looks just as reasonable, and nothing would warn you. This section takes about 25 minutes. You choose a year, change the script, and check its number by a second route.</p>
+<h3>Choose a precise question</h3>
+<p>Use this pattern: in the year Y, how do the mean recorded counts at hour H compare between weekdays and weekends? Choose a complete calendar year from 2013 to 2025, and one hour. The example below uses 2019 and hour 8. Predict the direction of the difference before you compute it.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">from</span> src.bridge <span class="kw">import</span> load_hourly
+d = load_hourly()
+year = <span class="num">2019</span>
+sample = d[d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.year == year]
+weekend = sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.day_of_week &gt;= <span class="num">5</span>
+<span class="fn">print</span>(sample.groupby(weekend)[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].agg([<span class="str">&quot;</span><span class="str">size</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">count</span><span class="str">&quot;</span>]))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">           size  count
+timestamp
+False      6264   6264
+True       2496   2495</pre></div></figure><p><code>groupby(weekend)</code> splits the rows into two groups, one where <code>weekend</code> is <code>False</code> and one where it is <code>True</code>, and computes the summary for each group (<a href="numpy_pandas.html#groups">Groups and time</a>). <code>day_of_week</code> runs from 0 for Monday to 6 for Sunday, so <code>&gt;= 5</code> selects Saturday and Sunday. <code>size</code> counts all rows. <code>count</code> leaves out rows whose total is missing.</p>
+<details class="reveal"><summary><span class="rv-tag">Predict first</span>What happens if you change the weekend rule from &gt;= 5 to &gt; 5?<span class="rv-hint">Commit to an answer, then open</span></summary><div class="rv-body"><p>The plot still has two lines, but Saturday is now part of the group called weekday. The new answer can look perfectly reasonable. Compare it directly with the correct rule in the next output.</p>
+</div></details><figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">for</span> rule <span class="kw">in</span> [sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.day_of_week &gt;= <span class="num">5</span>,
+             sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.day_of_week &gt; <span class="num">5</span>]:
+    <span class="fn">print</span>(sample[sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.hour == <span class="num">8</span>]
+          .groupby(rule)[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].mean().round(<span class="num">1</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">timestamp
+False    539.3
+True      73.5
+Name: total, dtype: float64
+timestamp
+False    461.8
+True      74.7
+Name: total, dtype: float64</pre></div></figure><p>The weekday mean falls from 539.3 to 461.8, with no error message. A test that only checks whether the figure exists would miss this. A direct test looks at the group of some days that you know are Saturdays.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">sat = sample.loc[sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.day_of_week == <span class="num">5</span>,
+                 [<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>]].head()
+<span class="fn">print</span>(sat.assign(correct_weekend=weekend.loc[sat.index],
+                 changed_weekend=sat[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.day_of_week &gt; <span class="num">5</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">                timestamp  total  correct_weekend  changed_weekend
+54840 2019-01-05 00:00:00   15.0             True            False
+54841 2019-01-05 01:00:00    3.0             True            False
+54842 2019-01-05 02:00:00    3.0             True            False
+54843 2019-01-05 03:00:00    2.0             True            False
+54844 2019-01-05 04:00:00    6.0             True            False</pre></div></figure><h3>Edit the script and check its number</h3>
+<p>Open <code>labs/lab1_figure.py</code>. Change <code>YEAR</code>, and change the last <code>print</code> so that it shows the hour you chose. Run the script again and open the figure. The title should show your year.</p>
+<p>Then compute the same number without <code>groupby</code>. Select the rows, add them up and divide.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">morning = sample[(sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.hour == <span class="num">8</span>) &amp;
+                 (sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.day_of_week &lt; <span class="num">5</span>)][<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>]
+<span class="fn">print</span>(morning.sum(), morning.count())
+<span class="fn">print</span>(<span class="fn">round</span>(morning.sum() / morning.count(), <span class="num">1</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">140765.0 261
+539.3</pre></div></figure><p>The first line holds the numerator and the denominator. If your script and this selection agree, the aggregation in the script is probably right. Both routes still depend on the same data file and on the same reading of its timestamps.</p>
+<div class="exercise"><div class="ex-label">Exercise 2</div><h4>Check the weekend mean</h4><p>Do the same for the weekend at hour 8 in 2019. Before you run it, say roughly how many hours the denominator should contain.</p>
+<details class="sol"><summary>Show a solution</summary><p>A year has 52 weekends and therefore about 104 weekend days, each with one hour that starts at 08:00.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python">weekend_morning = sample[(sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.hour == <span class="num">8</span>) &amp;
+                         (sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.day_of_week &gt;= <span class="num">5</span>)][<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>]
+<span class="fn">print</span>(weekend_morning.sum(), weekend_morning.count())
+<span class="fn">print</span>(<span class="fn">round</span>(weekend_morning.sum() / weekend_morning.count(), <span class="num">1</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">7645.0 104
+73.5</pre></div></figure><p>The denominator is 104, as expected. With the wrong rule <code>&gt; 5</code> it would be 52, because only Sundays remain. A wrong group shows itself in the denominator before anybody looks at the mean. The mean of 73.5 is far below the weekday value of 539.3. This describes 2019 at this bridge. It does not show that commuting causes the difference: holidays, weather and other travel patterns are not controlled.</p>
+</details></div></section><section id="publish" data-tag=""><div class="section-number">03</div><h2>Write a README that is true, and publish it</h2><p>A classmate runs your script and it prints 428.9. Is that right or wrong? Without a written expected number they cannot tell, and in a month you cannot tell either. This section takes about 15 minutes. A README is a promise that can be executed. Add a short section to <code>README.md</code> with the question, the input, the exact commands, the output file and the expected number. Here is a model for the example question.</p>
+<figure class="code"><figcaption><span>Markdown</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-markdown">Question: In 2019, how do weekday and weekend mean recorded
+counts at hour 08 compare?
+Input: data/raw/fremont_hourly.csv; missing totals excluded.
+From the project root:
+    uv sync --locked
+    uv run pytest -q
+    uv run python labs/lab1_figure.py
+Expected: figs/lab1.png; at hour 8, weekday 539.3 and weekend
+73.5, rounded to one decimal place.</code></pre></figure><p>Do not write “run the Python file”: a stranger cannot know which file or which Python you mean. Do not write a path that exists only on your computer. Then publish, and read the staged change before you commit. Staged means chosen with <code>git add</code> for the next commit, like packing the box before you close it; <a href="first_steps.html#save">Your first save</a> shows each step.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git add labs/lab1_figure.py README.md
+git diff --staged
+git commit -m <span class="str">&quot;Compare bridge counts at the selected hours&quot;</span>
+git push
+git log -1 --oneline</code></pre></figure><p>Open your repository in the browser and check that the README there shows the new section.</p>
+<div class="quiz-box" id="quiz2"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Your README says the mean is 539.3. The script runs, but it prints 428.9. What do you do?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">A</span><span>Compare the year and the group rule in the committed script with the claim.</span></button><template>428.9 is the weekday value of 2025, the year in the original script. The edit to 2019 was probably never saved or committed.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>Round both numbers until they agree.</span></button><template>Rounding hides a difference that comes from another year or another group, so the claim remains unchecked.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>Put the expected image into the repository.</span></button><template>An image can be opened without running the script, so it cannot show that the figure was rebuilt.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>Change the data so that the claim is true.</span></button><template>Changing raw data invalidates the snapshot and changes the question. Diagnose the analysis against the same input.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="swap" data-tag=""><div class="section-number">04</div><h2>The stranger test</h2><p>You wrote the README with your own folder open. So you cannot tell which steps are written down and which steps you only remember, and a stranger has only the written ones. This section takes about 15 minutes. Close your editor, so that you cannot look at your own folder. Go to the parent folder of <code>bridge-lab</code> and clone from GitHub into a folder that does not exist yet. Replace the address with your own.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">cd</span> ..
+git clone https://github.com/YOUR-NAME/bridge-lab.git stranger-test
+<span class="fn">cd</span> stranger-test
+git log -1 --oneline</code></pre></figure><p>The hash should be the one you just pushed. Now open the README on GitHub and follow it literally:</p>
+<ul>
+<li>Type only what the README says. If you need a command that is not written there, stop and write it down. That is a defect in the README, even if you know the command.</li>
+<li>Do not copy anything from <code>bridge-lab</code>.</li>
+<li>If <code>figs/lab1.png</code> is already there before you run anything, delete it, so that only a new run can produce it.</li>
+<li>Allow yourself ten minutes. The test is passed when a new figure exists and the printed number equals the promised number.</li>
+</ul>
+<p>If something fails, note three things: the command, the first relevant line of the error, and one possible cause. Then find a check that could rule this cause out. A <code>FileNotFoundError</code>, for example, can mean a wrong path or a file that was never committed. <code>git ls-files</code> lists what the commit really contains and separates the two.</p>
+<p>Repair the problem in <code>bridge-lab</code> and never in the clone. Commit, push, and clone again into another new folder. The second clone is the evidence that the repair reached GitHub.</p>
+<p>If you have no network, clone from the local folder: <code>git clone bridge-lab stranger-test</code>. This tests what you committed. It does not test what you pushed.</p>
+<div class="info-box warm"><div class="info-label">Watch out</div><p class="box-title">What this test cannot see</p><p>The clone lies on your own computer. It shares your operating system, your fonts, your installed programs and all your other files. A path such as <code>/home/mei/bridge-lab/data/raw</code> works in the clone and fails everywhere else. A second computer or a GitHub Codespace is a stronger test.</p>
+</div><div class="quiz-box" id="quiz3"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Which record best supports the sentence “My result can be reproduced”?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>A screenshot of the figure in your editor.</span></button><template>It does not say which version of the code made the figure, and nobody can repeat a screenshot.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">B</span><span>The commit hash, the exact command, and the matching number printed in a clean clone.</span></button><template>The hash and the command identify the inputs and the procedure. The number is the observed outcome of running them somewhere else.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>The sentence “it runs on my computer”.</span></button><template>Your own folder may hold uncommitted edits and untracked files, which are exactly what the claim is about.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">D</span><span>A public repository that contains the script.</span></button><template>Publishing makes a test possible. It does not say that the script runs, or which number to expect.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="sabotage" data-tag=""><div class="section-number">05</div><h2>Plant one fault and catch it</h2><p>This section takes about 15 minutes. You know now that your checks pass. You do not yet know what they can detect. Plant one fault on a separate <a href="week1.html#branches">branch</a>, a second route that starts from the same save point, so that <code>main</code> stays correct.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">cd</span> ../bridge-lab
+git switch -c planted-fault</code></pre></figure><p>Choose <strong>one</strong> fault from the table and make the edit.</p>
+<div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Fault</th>
+<th>Edit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>In <code>src/bridge.py</code>, set <code>RAW</code> to the full path of your own data folder, for example <code>RAW = Path(&quot;/home/mei/bridge-lab/data/raw&quot;)</code></td>
+</tr>
+<tr>
+<td>B</td>
+<td>In <code>labs/lab1_figure.py</code>, save to <code>figures/lab1.png</code>, a folder that does not exist</td>
+</tr>
+<tr>
+<td>C</td>
+<td>In <code>labs/lab1_figure.py</code>, change the weekend rule from <code>&gt;= 5</code> to <code>&gt; 5</code></td>
+</tr>
+<tr>
+<td>D</td>
+<td>In <code>labs/lab1_figure.py</code>, change <code>YEAR</code> and leave the README as it is</td>
+</tr>
+</tbody>
+</table></div><p>Commit the fault on the branch and clone that branch from your local folder. Nothing goes to GitHub.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash">git commit -am <span class="str">&quot;Plant one fault&quot;</span>
+<span class="fn">cd</span> ..
+git clone --branch planted-fault bridge-lab fault-test
+<span class="fn">cd</span> fault-test
+uv run pytest -q
+uv run python labs/lab1_figure.py</code></pre></figure><p>Before you read the output, predict which of three checks will notice the fault: the two tests, the script itself by stopping with an error, or the comparison of the printed number with the README.</p>
+<div class="exercise"><div class="ex-label">Exercise 3</div><h4>Which check notices which fault?</h4><p>Fill in a table for all four faults: do the tests fail, does the script stop, does the number differ from the README? You need to run only one of them. Reason about the other three from the code.</p>
+<details class="sol"><summary>Show a solution</summary><div class="x-scroll" tabindex="0"><table class="cmp-table"><thead>
+<tr>
+<th>Fault</th>
+<th>Tests</th>
+<th>Script</th>
+<th>Number against the README</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A: personal path</td>
+<td>pass</td>
+<td>runs</td>
+<td>agrees</td>
+</tr>
+<tr>
+<td>B: missing folder</td>
+<td>pass</td>
+<td>stops with <code>FileNotFoundError</code></td>
+<td>no number, because the script saves before it prints</td>
+</tr>
+<tr>
+<td>C: Saturday</td>
+<td>pass</td>
+<td>runs</td>
+<td>differs: 461.8 instead of 539.3 in the example</td>
+</tr>
+<tr>
+<td>D: other year</td>
+<td>pass</td>
+<td>runs</td>
+<td>differs: 428.9 instead of 539.3 if the year is 2025</td>
+</tr>
+</tbody>
+</table></div><p>The tests never notice, because they check only the data files. Faults C and D are caught by one thing: a number that you wrote down in the README. Without it, a reader sees a figure that looks fine.</p>
+<p>Fault A passes everything, since the clone is on the computer where that path exists. On any other computer the script and the tests stop. Two checks can find it here. <code>git grep -n -E '/home/|/Users/|C:[/\\]'</code> searches the tracked files for personal paths. Or rename <code>bridge-lab</code> for a moment and run the clone again.</p>
+</details></div><p>Clean up when you are done. The option <code>-D</code> deletes the branch although it was never merged, which is what you want here. You can delete the folders <code>fault-test</code> and <code>stranger-test</code> in your file browser.</p>
+<figure class="code"><figcaption><span>Terminal</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-bash"><span class="fn">cd</span> ../bridge-lab
+git switch main
+git branch -D planted-fault
+git status --short</code></pre></figure><div class="quiz-box" id="quiz4"><div class="quiz-label">Check yourself</div><div class="quiz-q"><p>Which fault passes a check that only asks “was a new PNG file written”?</p>
+</div><div class="quiz-options"><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">A</span><span>A save path whose folder does not exist.</span></button><template>Matplotlib does not create the folder. Saving raises an error, so there is no new PNG.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">B</span><span>A path to a data file that is not on this computer.</span></button><template>Reading the file fails before anything is averaged, and the script never reaches the line that saves the figure.</template><button type="button" class="quiz-opt" data-correct="false"><span class="opt-letter">C</span><span>A missing bracket in the script.</span></button><template>Python refuses to start a file with a syntax error, so nothing is computed or saved.</template><button type="button" class="quiz-opt" data-correct="true"><span class="opt-letter">D</span><span>A weekend rule that leaves out Saturday.</span></button><template>The wrong rule moves Saturday into the weekday group. Both means change, and the PNG is still a valid picture.</template></div><div class="quiz-feedback" aria-live="polite"></div></div></section><section id="done" data-tag=""><div class="section-number">06</div><h2>What you should be able to do now</h2><p>Check each line honestly. If one is missing, the section in brackets is the one to repeat.</p>
+<ul>
+<li>Say what a clone of your repository contains, and why it can differ from your folder (<a href="#predict">look before you change</a>).</li>
+<li>Confirm a grouped mean by selecting the rows and dividing a sum by a count (<a href="#build">your analysis</a>).</li>
+<li>Write a README with exact commands and one expected number (<a href="#publish">README</a>).</li>
+<li>Rebuild your own figure from a clean clone, and name something this test cannot detect (<a href="#swap">stranger test</a>).</li>
+<li>Name a fault that produces a fine-looking figure, and the check that catches it (<a href="#sabotage">one fault</a>).</li>
+</ul>
+</section><section id="extension" data-tag="opt"><div class="section-number">07 / Optional</div><h2>Optional challenges</h2><p>These are independent of each other and open to everybody. The first takes about 15 minutes, the second about 40.</p>
+<h3>Compare seasons instead of weekdays</h3>
+<p>Compare December to February with June to August inside one calendar year. December belongs to the same calendar year as the other months, so this compares groups of months and not one continuous winter.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">from</span> src.bridge <span class="kw">import</span> load_hourly
+d = load_hourly()
+sample = d[d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.year == <span class="num">2019</span>]
+month = sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.month
+season = sample[month.isin([<span class="num">12</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">6</span>, <span class="num">7</span>, <span class="num">8</span>])].copy()
+season[<span class="str">&quot;</span><span class="str">season</span><span class="str">&quot;</span>] = season[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.month.map({
+    <span class="num">12</span>: <span class="str">&quot;</span><span class="str">Dec-Feb</span><span class="str">&quot;</span>, <span class="num">1</span>: <span class="str">&quot;</span><span class="str">Dec-Feb</span><span class="str">&quot;</span>, <span class="num">2</span>: <span class="str">&quot;</span><span class="str">Dec-Feb</span><span class="str">&quot;</span>,
+    <span class="num">6</span>: <span class="str">&quot;</span><span class="str">Jun-Aug</span><span class="str">&quot;</span>, <span class="num">7</span>: <span class="str">&quot;</span><span class="str">Jun-Aug</span><span class="str">&quot;</span>, <span class="num">8</span>: <span class="str">&quot;</span><span class="str">Jun-Aug</span><span class="str">&quot;</span>,
+})
+<span class="fn">print</span>(season.groupby(<span class="str">&quot;</span><span class="str">season</span><span class="str">&quot;</span>)[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].agg([<span class="str">&quot;</span><span class="str">size</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">count</span><span class="str">&quot;</span>]))
+season_profile = season.groupby(
+    [season[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.hour, <span class="str">&quot;</span><span class="str">season</span><span class="str">&quot;</span>]
+)[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].mean().unstack()
+<span class="fn">print</span>(season_profile.loc[<span class="num">8</span>].round(<span class="num">1</span>))</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">         size  count
+season
+Dec-Feb  2160   2160
+Jun-Aug  2208   2208
+season
+Dec-Feb    268.2
+Jun-Aug    503.8
+Name: 8, dtype: float64</pre></div></figure><p>The mask keeps the named months, and the mapping gives each remaining row exactly one group. <code>unstack</code> moves the group names into columns, so the legend of a plot follows the labels. To plot this, replace the two functions in <code>labs/lab1_figure.py</code>:</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">def</span> <span class="fn">make_summary</span>():
+    d = load_hourly()
+    d = d[d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.year == YEAR]
+    names = {<span class="num">12</span>: <span class="str">&quot;</span><span class="str">Dec-Feb</span><span class="str">&quot;</span>, <span class="num">1</span>: <span class="str">&quot;</span><span class="str">Dec-Feb</span><span class="str">&quot;</span>, <span class="num">2</span>: <span class="str">&quot;</span><span class="str">Dec-Feb</span><span class="str">&quot;</span>,
+             <span class="num">6</span>: <span class="str">&quot;</span><span class="str">Jun-Aug</span><span class="str">&quot;</span>, <span class="num">7</span>: <span class="str">&quot;</span><span class="str">Jun-Aug</span><span class="str">&quot;</span>, <span class="num">8</span>: <span class="str">&quot;</span><span class="str">Jun-Aug</span><span class="str">&quot;</span>}
+    season = d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.month.map(names).rename(<span class="str">&quot;</span><span class="str">season</span><span class="str">&quot;</span>)
+    <span class="kw">return</span> d.groupby(                      <span class="com"># months without a name are left out</span>
+        [d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.hour, season]
+    )[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>].agg([<span class="str">&quot;</span><span class="str">sum</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">count</span><span class="str">&quot;</span>]).sort_index()
+
+
+<span class="kw">def</span> <span class="fn">make_profile</span>():
+    summary = make_summary()
+    <span class="kw">return</span> (summary[<span class="str">&quot;</span><span class="str">sum</span><span class="str">&quot;</span>] / summary[<span class="str">&quot;</span><span class="str">count</span><span class="str">&quot;</span>]).unstack()</code></pre></figure><h3>Let GitHub check the numbers</h3>
+<p>A checksum is a short digest computed from a sequence of bytes. A checksum of the numerical summary changes when any sum or count changes, which catches many grouping errors. Do not hash the PNG: fonts and rendering can change its bytes while the numbers stay the same. Instead, write the integer sums and counts as text in a fixed order, and hash that text.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">import</span> hashlib
+<span class="kw">from</span> src.bridge <span class="kw">import</span> load_hourly
+d = load_hourly()
+sample = d[d[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.year == <span class="num">2019</span>]
+weekend = sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.day_of_week &gt;= <span class="num">5</span>
+summary = sample.groupby([sample[<span class="str">&quot;</span><span class="str">timestamp</span><span class="str">&quot;</span>].dt.hour, weekend])[<span class="str">&quot;</span><span class="str">total</span><span class="str">&quot;</span>]
+rows = summary.agg([<span class="str">&quot;</span><span class="str">sum</span><span class="str">&quot;</span>, <span class="str">&quot;</span><span class="str">count</span><span class="str">&quot;</span>]).sort_index()
+payload = <span class="str">&quot;</span><span class="str">\n</span><span class="str">&quot;</span>.join(<span class="str">f</span><span class="str">&quot;</span><span class="str">{</span>hour<span class="str">}</span><span class="str">,</span><span class="str">{</span><span class="fn">int</span>(flag)<span class="str">}</span><span class="str">,</span><span class="str">{</span><span class="fn">int</span>(row[<span class="str">&#x27;</span><span class="str">sum</span><span class="str">&#x27;</span>])<span class="str">}</span><span class="str">,</span><span class="str">{</span><span class="fn">int</span>(row[<span class="str">&#x27;</span><span class="str">count</span><span class="str">&#x27;</span>])<span class="str">}</span><span class="str">&quot;</span>
+                    <span class="kw">for</span> (hour, flag), row <span class="kw">in</span> rows.iterrows())
+<span class="fn">print</span>(hashlib.sha256(payload.encode(<span class="str">&quot;</span><span class="str">utf-8</span><span class="str">&quot;</span>)).hexdigest())</code></pre><div class="out"><span class="out-tag">Output</span><pre tabindex="0">2322c8db3bb0902913e573bb6f3a7df9ff842ef1ad394edf4c578691dfbe176b</pre></div></figure><p>For another year the digest differs. Record it only after you have checked some sums and counts by a second route. Add this function to <code>labs/lab1_figure.py</code>, beside <code>make_profile</code>:</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">def</span> <span class="fn">summary_checksum</span>():
+    <span class="kw">import</span> hashlib
+    rows = make_summary().sort_index()
+    payload = <span class="str">&quot;</span><span class="str">\n</span><span class="str">&quot;</span>.join(
+        <span class="str">f</span><span class="str">&quot;</span><span class="str">{</span>hour<span class="str">}</span><span class="str">,</span><span class="str">{</span><span class="fn">int</span>(flag)<span class="str">}</span><span class="str">,</span><span class="str">{</span><span class="fn">int</span>(row[<span class="str">&#x27;</span><span class="str">sum</span><span class="str">&#x27;</span>])<span class="str">}</span><span class="str">,</span><span class="str">{</span><span class="fn">int</span>(row[<span class="str">&#x27;</span><span class="str">count</span><span class="str">&#x27;</span>])<span class="str">}</span><span class="str">&quot;</span>
+        <span class="kw">for</span> (hour, flag), row <span class="kw">in</span> rows.iterrows()
+    )
+    <span class="kw">return</span> hashlib.sha256(payload.encode(<span class="str">&quot;</span><span class="str">utf-8</span><span class="str">&quot;</span>)).hexdigest()</code></pre></figure><p>Save the following test as <code>tests/test_lab1_summary.py</code>. The numbers belong to 2019 with the weekday rule; replace them with yours.</p>
+<figure class="code"><figcaption><span>Python</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-python"><span class="kw">from</span> labs.lab1_figure <span class="kw">import</span> make_profile, summary_checksum
+
+<span class="kw">def</span> <span class="fn">test_selected_cell</span>():
+    <span class="kw">assert</span> <span class="fn">abs</span>(make_profile().loc[<span class="num">8</span>, <span class="str">&quot;</span><span class="str">weekday</span><span class="str">&quot;</span>] - <span class="num">140765</span> / <span class="num">261</span>) &lt; <span class="num">1e-9</span>
+
+<span class="kw">def</span> <span class="fn">test_summary_checksum</span>():
+    <span class="kw">assert</span> summary_checksum() == (
+        <span class="str">&quot;</span><span class="str">2322c8db3bb0902913e573bb6f3a7df9ff842ef1ad394edf4c578691dfbe176b</span><span class="str">&quot;</span>
+    )</code></pre></figure><p>The two tests complement each other. The digest reacts to any change and does not say which value changed. The selected cell names one value.</p>
+<p>Continuous integration (CI) runs checks automatically on a fresh computer each time you push. Put the following in <code>.github/workflows/check.yml</code>. It uses the action revisions listed in the <a href="https://docs.astral.sh/uv/guides/integration/github/" target="_blank" rel="noopener">uv GitHub Actions guide</a> and the syntax of the <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" target="_blank" rel="noopener">GitHub workflow reference</a>.</p>
+<figure class="code"><figcaption><span>YAML</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code class="l-yaml">name: Check bridge analysis
+on: [push, pull_request]
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          version: latest-known
+          require-checksums: true
+      - run: uv sync --locked
+      - run: uv run pytest -q
+      - run: uv run python labs/lab1_figure.py</code></pre></figure><p>Commit the three files, push, and open the Actions tab of your repository. Then plant fault A or C on a branch and push the branch. This computer is not yours, so it also catches the personal path that your own clone could not see.</p>
+</section><nav class="pager" aria-label="Page order"><a href="week7.html" class="pv"><small>Previous</small>Week 7: Change points</a><a href="lab2.html" class="nx"><small>Next</small>Lab 2: One brief, five mistakes</a></nav></main>
+<footer>Claim, Check, Ship: Tools for Trustworthy Data Science. NSYSU MATH457 / MATH608, Spring 2027. Bicycle counts: City of Seattle (public domain). Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).</footer></body></html>

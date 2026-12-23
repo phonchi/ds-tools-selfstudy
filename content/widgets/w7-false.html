@@ -1,0 +1,26 @@
+<div id="w7-false-slider"></div><div class="controls" id="w7-false-seed"></div><div id="w7-false-chart"></div><div class="status" id="w7-false-status" aria-live="polite"></div>
+<script>(() => {
+ let seed=2027,rho=0;
+ function draw(){
+  const e=DS.rng(seed).normals(100),y=e.slice();
+  for(let i=1;i<y.length;i++)y[i]=rho*y[i-1]+Math.sqrt(1-rho*rho)*e[i];
+  let best=-1,k=0;
+  for(let i=10;i<=y.length-10;i++){
+   const a=DS.mean(y.slice(0,i)),b=DS.mean(y.slice(i)),g=i*(y.length-i)/y.length*(a-b)**2;
+   if(g>best){best=g;k=i;}
+  }
+  const lo=Math.min(-4,...y),hi=Math.max(4,...y);
+  const p=DS.plot('w7-false-chart',{x:[0,99],y:[lo,hi],xlabel:'Simulated time',ylabel:'Value'});
+  p.line(y.map((v,i)=>[i,v]));
+  p.hline(0,{dash:'4 4',color:DS.C.muted});
+  p.vline(k-.5,{dash:'4 4'});
+  const a=DS.mean(y.slice(0,k)),b=DS.mean(y.slice(k));
+  p.line([[0,a],[k-.5,a]],{color:DS.C.green,width:3});
+  p.line([[k-.5,b],[99,b]],{color:DS.C.green,width:3});
+  DS.$('w7-false-status').textContent='Seed '+seed+'. Maximum gain: '+DS.fmt(best)+'. Best split before '+k+
+   '. Fitted means: '+DS.fmt(a)+' and '+DS.fmt(b)+'. Generating mean stays zero.';
+ }
+ DS.slider('w7-false-slider',{label:'Dependence coefficient',min:0,max:.95,step:.05,value:rho,on:v=>{rho=v;draw()}});
+ DS.button('w7-false-seed','Next simulated series',()=>{seed++;draw()});
+ draw();
+})()</script>

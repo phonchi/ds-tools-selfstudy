@@ -1,0 +1,8 @@
+{
+  "start": "2012-10-03",
+  "end": "2026-11-30",
+  "files": {
+    "fremont_hourly.csv": "0b9236443c9b8283cad3f29d294ad2c282005fbfb44299f95cdd688aa1b1bbbe",
+    "weather_daily.csv": "3f75577b04d1719dc152f2505b2e41da060e6c69928e3a7cf8a0b6229c8d139b"
+  }
+}

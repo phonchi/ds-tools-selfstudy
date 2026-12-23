@@ -1,0 +1,40 @@
+<div id="w4-distance-controls"></div>
+<div id="w4-distance-chart"></div>
+<div id="w4-distance-status" class="status"></div>
+<script>
+(() => {
+    const dimensions = [1,2,10,100,1000];
+    let dimension = 1;
+    let seed = 17;
+    const draw = () => {
+        const random = DS.rng(seed);
+        const distances = Array.from({length:400},() => {
+            const squared = Array.from({length:dimension},()=> (random.u()-.5)**2);
+            return Math.sqrt(DS.sum(squared));
+        });
+        const average = DS.mean(distances);
+        const relative = distances.map(v=>v/average);
+        const bins = DS.hist(relative,0,2,30);
+        const plot = DS.plot('w4-distance-chart',{
+            x:[0,2],y:[0,Math.max(1,...bins.map(b=>b.n))],
+            xlabel:'Distance / mean distance',ylabel:'Points',
+            label:'Relative distances to the centre of the simulated cube'
+        });
+        bins.forEach(bin=>plot.bar(bin.x0,bin.x1,bin.n));
+        const nearest = Math.min(...relative);
+        const farthest = Math.max(...relative);
+        if(nearest<=2) plot.vline(nearest,{text:'Nearest',dash:'5 3'});
+        if(farthest<=2) plot.vline(farthest,{text:'Farthest',anchor:'end',ty:42,dash:'2 3'});
+        DS.$('w4-distance-status').textContent =
+            'Seed '+seed+'; farthest / nearest: '+DS.fmt(farthest/nearest,3)+
+            '; relative SD: '+DS.fmt(DS.sd(relative),3)+
+            '; outside displayed range: '+relative.filter(v=>v>2).length;
+    };
+    DS.slider('w4-distance-controls',{
+        label:'Dimension',min:0,max:4,value:0,fmt:k=>dimensions[k],
+        on:k=>{dimension=dimensions[k];draw()}
+    });
+    DS.button('w4-distance-controls','New cloud',()=>{seed++;draw()});
+    draw();
+})();
+</script>

@@ -1,0 +1,19 @@
+<div id="w3-fanout-controls"></div><div id="w3-fanout-chart"></div><div id="w3-fanout-table"></div><div id="w3-fanout-status" class="status" aria-live="polite"></div>
+<script>(()=>{let a=2,b=2;
+function draw(){
+ const plot=DS.plot('w3-fanout-chart',{x:[0,4],y:[0,200],ylabel:'Rain added (mm)',xticks:[1,3],xfmt:v=>v===1?'Day A':'Day B',label:'Simulated rainfall sums before and after joining'});
+ // Each stacked rectangle represents a repeated copy of the original daily measure.
+ [[1,a,2],[3,b,8]].forEach(([x,n,r])=>{
+   plot.bar(x-.7,x-.2,r,{color:DS.C.green});
+   for(let k=0;k<n;k++)plot.bar(x-.1,x+.5,(k+1)*r,{base:k*r,color:k%2?DS.C.blue:DS.C.amber});
+   plot.text(x+.55,n*r,String(n)+' copies',{size:16,anchor:'end',dy:-6});
+ });
+ DS.table('w3-fanout-table',['Day','Rain','Rows','Joined sum'],[['A',2,a,2*a],['B',8,b,8*b]]);
+ const weightedNumerator=2*a+8*b;
+ const weightedDenominator=a+b;
+ DS.$('w3-fanout-status').textContent='Daily mean: 5 mm. Joined mean: '+(weightedNumerator/weightedDenominator).toFixed(2)+' mm (numerator '+weightedNumerator+', denominator '+weightedDenominator+'). Daily sum: 10 mm; joined sum: '+(2*a+8*b)+' mm.';
+}
+DS.slider('w3-fanout-controls',{label:'Rows A',min:1,max:24,value:a,on:v=>{a=v;draw()}});
+DS.slider('w3-fanout-controls',{label:'Rows B',min:1,max:24,value:b,on:v=>{b=v;draw()}});
+draw()})()</script>
+<div class="legend">Narrow green bar: original daily measure. Stacked bar: copies added after joining.</div>

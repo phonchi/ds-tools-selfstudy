@@ -1,0 +1,42 @@
+{
+ "258b805c561aca0e": {
+  "out": "0.01 54.23\n1 54.23\n100 54.87\n10000 91.69\n",
+  "err": null
+ },
+ "5836997fa8ef87b0": {
+  "out": "grid 125 5 0.0144\nrandom 125 125 0.0\n",
+  "err": null
+ },
+ "859530a025912158": {
+  "out": "20 0.3324\n100 0.8674\n",
+  "err": null
+ },
+ "e7619d7b73102bec": {
+  "out": "{'a': 0.37073063210765994, 'b': 0.8104731548763194} 2e-06\n",
+  "err": null
+ },
+ "f8db74f85dc09c39": {
+  "out": "candidates 16 resource per candidate 10\ncandidates 8 resource per candidate 20\ncandidates 4 resource per candidate 40\ncandidates 2 resource per candidate 80\nsurvivor [9]\n",
+  "err": null
+ },
+ "76281936c6636a97": {
+  "out": "1 0.997 1.003\n10 0.847 0.998\n100 0.749 1.002\n1000 0.676 1.0\n",
+  "err": null
+ },
+ "e5b24a7113d41191": {
+  "out": "5 0.1155\n50 0.2249\n",
+  "err": null
+ },
+ "a9edb1b401291f52": {
+  "out": "{'ridge__alpha': 0.01} 60.43\n{'ridge__alpha': 0.01} 66.83\n{'ridge__alpha': 0.01} 51.31\n",
+  "err": null
+ },
+ "7261ac814197b166": {
+  "out": "2019-04-03 02:00:00 2019-04-03 03:00:00\n2019-07-03 01:00:00 2019-07-03 02:00:00\n2019-10-02 00:00:00 2019-10-02 01:00:00\n",
+  "err": null
+ },
+ "6abfdfd9c9266e0c": {
+  "out": "40\n",
+  "err": null
+ }
+}

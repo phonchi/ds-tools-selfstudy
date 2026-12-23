@@ -1,0 +1,23 @@
+<div id="tune-search-controls"></div><div id="tune-search-grid"></div><div id="tune-search-random"></div><p class="status" id="tune-search-info" aria-live="polite"></p>
+<script>(()=> {
+function draw(side){
+ const rng=DS.rng(2027),n=side*side;
+ const grid=Array.from({length:n},(_,i)=>[(i%side)/(side-1),Math.floor(i/side)/(side-1)]);
+ const random=Array.from({length:n},()=>[rng(),rng()]);
+ const region=p=>Math.abs(p[0]-.37)<.04;
+ function plot(id,points,label){
+  const c=DS.plot(id,{x:[0,1],y:[0,1],xlabel:label+" important coordinate",ylabel:"Irrelevant coordinate",h:240});
+  c.area([[.33,1],[.41,1]],{base:0,color:DS.C.green,opacity:.18});
+  c.vline(.37,{dash:"4 4",text:"Optimum"});
+  c.dots(points,{r:3,color:DS.C.blue});
+  c.dots(points.filter(region),{r:6,color:DS.C.red,stroke:DS.C.ink});
+  const best=points.reduce((a,b)=>Math.abs(a[0]-.37)<Math.abs(b[0]-.37)?a:b);
+  c.text(best[0],best[1],"Closest",{anchor:best[0]>.5?"end":"start",dy:-8});
+ }
+ plot("tune-search-grid",grid,"Grid");
+ plot("tune-search-random",random,"Random");
+ document.getElementById("tune-search-info").textContent=n+" evaluations each. Grid hits: "+grid.filter(region).length+". Random hits: "+random.filter(region).length+". Large outlined dots are inside the target band. A whole column of grid points repeats one important coordinate.";
+}
+DS.slider("tune-search-controls",{label:"Grid side length",min:2,max:12,value:5,on:draw});
+draw(5);
+})()</script>

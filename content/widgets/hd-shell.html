@@ -1,0 +1,23 @@
+<div id="hd-shell-controls" class="controls"></div><div id="hd-shell-plot"></div><div id="hd-shell-status" class="status"></div>
+<script>(()=>{
+const controls=DS.$("hd-shell-controls"), target=DS.$("hd-shell-plot"), status=DS.$("hd-shell-status");
+
+let d=20;
+function draw(){
+ const r=DS.rng(2027), samples=Array.from({length:400},()=>{let s=0;for(let j=0;j<d;j++)s+=r.n()**2;return Math.sqrt(s/d)});
+ const p=DS.plot(target,{x:[0,2],y:[0,1],xlabel:"Radius / square root of dimension",ylabel:"Fraction of samples per bin"});
+ const bins=DS.hist(samples,0,2,40);
+ bins.forEach(b=>p.bar(b.x0,b.x1,b.n/samples.length,{opacity:.7}));
+ p.vline(1,{text:"Relative radius 1"});
+ const lo=DS.quantile(samples,.1),hi=DS.quantile(samples,.9);
+ p.line([[lo,.75],[hi,.75]],{color:DS.C.green,width:5});
+ p.text((lo+hi)/2,.8,"Central 80% interval",{anchor:"middle"});
+ p.text(.05,.65,"Mean relative radius: "+DS.fmt(DS.mean(samples),3));
+ p.text(.05,.57,"Relative radius SD: "+DS.fmt(DS.sd(samples),3));
+ const outside=samples.filter(v=>v>2).length;
+ status.textContent="Dimension "+d+". Simulated central interval ["+DS.fmt(lo,3)+", "+DS.fmt(hi,3)+"]. Samples beyond the plotted range: "+outside+". Higher dimension shrinks relative fluctuations.";
+}
+DS.slider(controls,{label:"Dimension",min:2,max:200,step:2,value:d,on:v=>{d=v;draw()}});
+draw();
+
+})()</script>

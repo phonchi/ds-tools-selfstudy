@@ -1,0 +1,10 @@
+<div id="w6-weights-controls" class="controls"></div><div id="w6-weights-chart"></div><div id="w6-weights-view"></div>
+<script>(()=>{let a=20,b=80;const draw=()=>{const v=(30*(100-a)+90*a)/10000,w=(20*(100-b)+80*b)/10000;const chart=DS.svg('w6-weights-chart',640,150,'Composition and pooled success rates'); 
+[['New',a,v],['Old',b,w]].forEach(([label,share,rate],i)=>{
+ const y=20+65*i, width=400, left=90;
+ DS.el(chart,'text',{x:10,y:y+19,'font-size':18,fill:DS.C.ink},label);
+ DS.el(chart,'rect',{x:left,y,width:width*(100-share)/100,height:30,fill:DS.C.blue});
+ DS.el(chart,'rect',{x:left+width*(100-share)/100,y,width:width*share/100,height:30,fill:DS.C.green});
+ DS.el(chart,'text',{x:left,y:y+48,'font-size':16,fill:DS.C.ink},'Difficult '+(100-share)+'% / Easy '+share+'%');
+ DS.el(chart,'text',{x:505,y:y+20,'font-size':18,fill:DS.C.ink},DS.fmt(rate*100)+'%');
+ }); DS.table('w6-weights-view',['Rate','New','Old'],[['Difficult','30%','20%'],['Easy','90%','80%'],['Pooled',DS.fmt(v*100)+'%',DS.fmt(w*100)+'%'],['Comparison',v>w?'New higher':v<w?'Old higher':'Equal','']])}; DS.slider('w6-weights-controls',{label:'New: easy share',min:0,max:100,value:a,fmt:v=>v+'%',on:v=>{a=v;draw()}});DS.slider('w6-weights-controls',{label:'Old: easy share',min:0,max:100,value:b,fmt:v=>v+'%',on:v=>{b=v;draw()}});draw()})()</script>

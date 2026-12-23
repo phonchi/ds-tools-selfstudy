@@ -1,0 +1,22 @@
+<div class="controls" id="w7-patterns-controls"></div><div id="w7-patterns-slider"></div><div id="w7-patterns-plot"></div><div class="status" id="w7-patterns-status" aria-live="polite"></div>
+<script>(() => {
+ const rng=DS.rng(2027),noise=rng.normals(80);
+ let selected=0,amplitude=.5;
+ const models=[
+ ['Anomaly',i=>i===40?-2:0,'One unusual observation; neighbours return to the original level.'],
+ ['Mean shift',i=>i>=40?-2:0,'A sustained change in the generating mean.'],
+ ['Trend',i=>-i/40,'A gradual change rather than a sharp boundary.'],
+ ['Season',i=>Math.cos(i*Math.PI/10),'A recurring pattern with a fixed period.']];
+ function draw(){
+  const [name,f,say]=models[selected],values=noise.map((v,i)=>v*amplitude+f(i));
+  const p=DS.plot('w7-patterns-plot',{x:[0,79],y:[-7,7],xlabel:'Simulated time',ylabel:'Value'});
+  p.line(values.map((v,i)=>[i,v]),{color:DS.C.blue});
+  p.line(values.map((v,i)=>[i,f(i)]),{color:DS.C.red,dash:'5 4',width:3});
+  p.vline(40,{color:DS.C.muted,dash:'3 4'});
+  p.dots([[40,values[40]]],{r:5,color:DS.C.blue});
+  DS.$('w7-patterns-status').textContent=name+': '+say+' Dashed line: generating mean. Mean before midpoint: '+DS.fmt(DS.mean(values.slice(0,40)))+'. Mean after midpoint: '+DS.fmt(DS.mean(values.slice(40)))+'.';
+ }
+ models.forEach((m,i)=>DS.button('w7-patterns-controls',m[0],()=>{selected=i;draw()}));
+ DS.slider('w7-patterns-slider',{label:'Noise standard deviation',min:0,max:2,step:.1,value:amplitude,on:v=>{amplitude=v;draw()}});
+ draw();
+})()</script>

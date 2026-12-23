@@ -1,0 +1,202 @@
+{
+ "74fc2afbde8af21a": {
+  "out": "         date  clock  total\n0  2026-06-01      7    120\n1  2026-06-01      8    310\n2  2026-06-01      9    280\n         date  precip_mm\n0  2026-06-01        4.0\n",
+  "err": null
+ },
+ "7aed5703371cb163": {
+  "out": "         date  clock  total  precip_mm\n0  2026-06-01      7    120        4.0\n1  2026-06-01      8    310        4.0\n2  2026-06-01      9    280        4.0\nsum of counts: 710\nsum of rain after matching: 12.0\nsum of rain in the weather table: 4.0\n",
+  "err": null
+ },
+ "cf9a29853b5e7c67": {
+  "out": "precipitation from joined table: 415569.6\nprecipitation from weather table: 17315.4\n",
+  "err": null
+ },
+ "f29d76c3fbf4578e": {
+  "out": "          timestamp  total  nb  sb\n2012-10-03 00:00:00   13.0 4.0 9.0\n2012-10-03 01:00:00   10.0 4.0 6.0\n2012-10-03 02:00:00    2.0 1.0 1.0\n2012-10-03 03:00:00    5.0 2.0 3.0\n2012-10-03 04:00:00    7.0 6.0 1.0\ntimestamp    datetime64[us]\ntotal               float64\nnb                  float64\nsb                  float64\ndtype: object\nhourly shape: (124128, 4) weather shape: (5172, 5)\nduplicate timestamps: 0\nduplicate dates: 0\n",
+  "err": null
+ },
+ "6bde2e3cb754d5e7": {
+  "out": "",
+  "err": null
+ },
+ "cdd341a6e2486b87": {
+  "out": "  weekday  clock  total\n0     Mon      7  120.0\n1     Mon      8  310.0\n2     Mon      9    NaN\n3     Tue      7   90.0\n4     Tue      8    0.0\n5     Tue      9  150.0\n",
+  "err": null
+ },
+ "1f6401ab122426dc": {
+  "out": "  weekday  clock\n0     Mon      7\n1     Mon      8\n2     Mon      9\n3     Tue      7\n4     Tue      8\n5     Tue      9\n",
+  "err": null
+ },
+ "57a0f81edcb401ec": {
+  "out": "  weekday  clock  total\n0     Mon      7  120.0\n1     Mon      8  310.0\n2     Tue      9  150.0\n",
+  "err": null
+ },
+ "3070cc4f2089eca6": {
+  "out": "   n_rows  n_counts  recorded   mean\n0       6         5     670.0  134.0\n",
+  "err": null
+ },
+ "6f6fda2210e3992f": {
+  "out": "  weekday  n_rows  n_counts  recorded\n0     Mon       3         2     430.0\n1     Tue       3         3     240.0\n",
+  "err": null
+ },
+ "52eddc7bfdddf509": {
+  "out": "            timestamp  total  nb  sb\n0 2012-10-03 00:00:00     13   4   9\n1 2012-10-03 01:00:00     10   4   6\n2 2012-10-03 02:00:00      2   1   1\n3 2012-10-03 03:00:00      5   2   3\n4 2012-10-03 04:00:00      7   6   1\n        n\n0  124128\n",
+  "err": null
+ },
+ "a52403cf6f21176e": {
+  "out": "            timestamp   total\n0 2019-06-11 17:00:00  1097.0\n1 2019-08-27 17:00:00  1071.0\n2 2019-06-25 17:00:00  1052.0\n3 2019-05-22 17:00:00  1004.0\n4 2019-08-13 17:00:00   998.0\n",
+  "err": null
+ },
+ "8e11b04b6c127c17": {
+  "out": "          timestamp  total\n2019-06-11 17:00:00 1097.0\n2019-08-27 17:00:00 1071.0\n2019-06-25 17:00:00 1052.0\n2019-05-22 17:00:00 1004.0\n2019-08-13 17:00:00  998.0\n",
+  "err": null
+ },
+ "2848a80a3812a885": {
+  "out": "    clock_hour  observed  mean_total\n0            0      5171       11.44\n1            1      5171        6.61\n2            2      5157        4.66\n3            3      5171        3.60\n4            4      5171        7.11\n5            5      5171       23.09\n6            6      5171       77.40\n7            7      5171      192.25\n8            8      5171      280.60\n9            9      5170      175.11\n10          10      5170      106.19\n11          11      5171      100.78\n12          12      5171      108.18\n13          13      5171      114.66\n14          14      5172      126.28\n15          15      5172      158.87\n16          16      5172      240.05\n17          17      5172      349.05\n18          18      5172      235.80\n19          19      5172      126.53\n20          20      5172       75.52\n21          21      5172       51.09\n22          22      5172       32.81\n23          23      5172       20.77\n",
+  "err": null
+ },
+ "82bd99f3172d45c0": {
+  "out": "           count    mean\ntimestamp               \n0           5171   11.44\n1           5171    6.61\n2           5157    4.66\n3           5171    3.60\n4           5171    7.11\n5           5171   23.09\n6           5171   77.40\n7           5171  192.25\n8           5171  280.60\n9           5170  175.11\n10          5170  106.19\n11          5171  100.78\n12          5171  108.18\n13          5171  114.66\n14          5172  126.28\n15          5172  158.87\n16          5172  240.05\n17          5172  349.05\n18          5172  235.80\n19          5172  126.53\n20          5172   75.52\n21          5172   51.09\n22          5172   32.81\n23          5172   20.77\n",
+  "err": null
+ },
+ "3b3bec74de7b2aef": {
+  "out": "         day  recorded\n0 2025-06-17    5716.0\n1 2025-06-10    5687.0\n2 2025-05-28    5578.0\n3 2025-06-03    5463.0\n4 2025-06-24    5397.0\n",
+  "err": null
+ },
+ "69326970f3c2b2dd": {
+  "out": "   maximum\n0   1097.0\n1097.0\n",
+  "err": null
+ },
+ "e4c51d7dfcee3f52": {
+  "out": "      n\n0  2052\n      n\n0  2052\n    n\n0  30\n",
+  "err": null
+ },
+ "d68f685b27a765ad": {
+  "out": "   n_rows  n_values  mean_of_values  mean_with_zero\n0       3         2             5.0            3.33\n",
+  "err": null
+ },
+ "4ef0075689b0cbe3": {
+  "out": "     rows  measured     mean    recorded\n0  124128    124098  109.533  13592870.0\n    n  measured   s   a\n0  30         0 NaN NaN\n",
+  "err": null
+ },
+ "7ee3ece992c4945a": {
+  "out": "   tuple_test  list_test\n0        <NA>       True\n   label   keep\n0      1   <NA>\n1      2  False\n2      3   <NA>\nEmpty DataFrame\nColumns: [label]\nIndex: []\n",
+  "err": null
+ },
+ "89543f4c9717678e": {
+  "out": "   id\n0   1\n1   3\n",
+  "err": null
+ },
+ "53a1c234ac25cf26": {
+  "out": "      yr  slots  missing\n0   2012   2160        0\n1   2013   8760        3\n2   2014   8760        1\n3   2015   8760        4\n4   2016   8784        1\n5   2017   8760        1\n6   2018   8760        1\n7   2019   8760        1\n8   2020   8784        1\n9   2021   8760        1\n10  2022   8760        1\n11  2023   8760       12\n12  2024   8784        1\n13  2025   8760        1\n14  2026   8016        1\n",
+  "err": null
+ },
+ "47a15aa1ccdf22aa": {
+  "out": "  weekday  clock  note\n0     Mon      7   fog\n1     Mon      7  rain\n2     Mon      7  wind\n3     Mon      8   fog\n4     Mon      8  rain\n5     Mon      8  wind\nrows: 6\n",
+  "err": null
+ },
+ "e816202e2825464f": {
+  "out": "            timestamp  total  precip_mm\n0 2012-10-03 00:00:00   13.0        0.0\n1 2012-10-03 01:00:00   10.0        0.0\n2 2012-10-03 02:00:00    2.0        0.0\n3 2012-10-03 03:00:00    5.0        0.0\n4 2012-10-03 04:00:00    7.0        0.0\n",
+  "err": null
+ },
+ "6d132a8c9657f279": {
+  "out": "   unmatched\n0          0\n     rows  weather_present\n0  124128           124128\n",
+  "err": null
+ },
+ "a13ff27cae6e33f0": {
+  "out": "_merge\nboth          124128\nleft_only          0\nright_only         0\nName: count, dtype: int64\n",
+  "err": null
+ },
+ "fc2458af758a7350": {
+  "out": "",
+  "err": "MergeError: Merge keys are not unique in right dataset; not a many-to-one merge\n\nDuplicates in right:\n       date\n2012-10-03 ..."
+ },
+ "e8aa1218ada5bff7": {
+  "out": "   min_slots  max_slots\n0         24         24\ninflation: 24.0\ndaily precipitation: 17315.4\n",
+  "err": null
+ },
+ "60d3aeae56efc33d": {
+  "out": "day mean precipitation: 3.3479\njoined mean precipitation: 3.3479\npositive count mean precipitation: 3.3167\n",
+  "err": null
+ },
+ "8a490d3aa8d292d5": {
+  "out": "hour-weighted: 0.639\ndate-weighted: 0.803\n",
+  "err": null
+ },
+ "456d4837e39e5210": {
+  "out": "        date   total  previous  rolling_mean\n0 2012-10-03  3521.0       NaN        3521.0\n1 2012-10-04  3475.0    3521.0        3498.0\n2 2012-10-05  3148.0    3475.0        3381.3\n3 2012-10-06  2006.0    3148.0        3037.5\n4 2012-10-07  2142.0    2006.0        2858.4\n5 2012-10-08  3537.0    2142.0        2971.5\n6 2012-10-09  3501.0    3537.0        3047.1\n7 2012-10-10  3235.0    3501.0        3006.3\n8 2012-10-11  3047.0    3235.0        2945.1\n9 2012-10-12  2011.0    3047.0        2782.7\n",
+  "err": null
+ },
+ "83ed2b2b1736766a": {
+  "out": "<block 33>:4: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.\n      date  total  hours_missing  previous  rolling\n2012-10-03 3521.0              0       NaN   3521.0\n2012-10-04 3475.0              0    3521.0   3498.0\n2012-10-05 3148.0              0    3475.0   3381.3\n2012-10-06 2006.0              0    3148.0   3037.5\n2012-10-07 2142.0              0    2006.0   2858.4\n2012-10-08 3537.0              0    2142.0   2971.5\n2012-10-09 3501.0              0    3537.0   3047.1\n2012-10-10 3235.0              0    3501.0   3006.3\n2012-10-11 3047.0              0    3235.0   2945.1\n2012-10-12 2011.0              0    3047.0   2782.7\n",
+  "err": null
+ },
+ "c965de5595b6bda4": {
+  "out": "        date   total    mean\n0 2012-10-09  3501.0  3501.0\n",
+  "err": null
+ },
+ "902464233ed2f74d": {
+  "out": "        date   total    mean  observed_days\n0 2012-10-09  3501.0  3047.1              7\n",
+  "err": null
+ },
+ "d5f518b5cc72d38a": {
+  "out": "    band  days\n0    low   580\n1  other  4587\n2   zero     5\n",
+  "err": null
+ },
+ "dfdbaea2d56450c3": {
+  "out": "        date   total    prev  change\n0 2019-07-27  2366.0  6369.0 -4003.0\n1 2016-05-21   741.0  4711.0 -3970.0\n2 2026-11-13     0.0  3899.0 -3899.0\n3 2025-04-06   787.0  4609.0 -3822.0\n4 2014-05-17  2041.0  5742.0 -3701.0\n",
+  "err": null
+ },
+ "fcc36e25e99209c3": {
+  "out": "absent labels: 0\nunexpected labels: 0\nabsent after trimming endpoints: 2\n2013-03-10 02:00:00\n2013-06-14 09:00:00\n2013-06-14 10:00:00\n2014-03-09 02:00:00\n2015-03-08 02:00:00\n2015-04-21 11:00:00\n2015-04-21 12:00:00\n2015-04-21 13:00:00\n2016-03-13 02:00:00\n2017-03-12 02:00:00\n2018-03-11 02:00:00\n2019-03-10 02:00:00\n2020-03-08 02:00:00\n2021-03-14 02:00:00\n2022-03-13 02:00:00\n2023-03-12 02:00:00\n2023-04-18 00:00:00\n2023-04-18 01:00:00\n2023-04-18 02:00:00\n2023-04-18 03:00:00\n2023-04-18 04:00:00\n2023-04-18 05:00:00\n2023-04-18 06:00:00\n2023-04-18 07:00:00\n2023-04-18 08:00:00\n2023-04-18 09:00:00\n2023-04-18 10:00:00\n2024-03-10 02:00:00\n2025-03-09 02:00:00\n2026-03-08 02:00:00\n",
+  "err": null
+ },
+ "a2e384a16bbcd7b6": {
+  "out": "2026-03-08 elapsed hours 23.0 labels 24 observed 23\n2026-11-01 elapsed hours 25.0 labels 24 observed 24\n          timestamp  total   nb   sb\n2026-11-01 00:00:00   54.0 24.0 30.0\n2026-11-01 01:00:00  120.0 45.0 75.0\n2026-11-01 02:00:00   27.0  4.0 23.0\n2026-11-01 03:00:00   11.0  1.0 10.0\n2026-11-01 04:00:00   23.0  2.0 21.0\n",
+  "err": null
+ },
+ "f98d1296b2856414": {
+  "out": "missing: 30\nobserved mean: 109.53335\nzero-filled mean: 109.50688\nobserved sum: 13592870.0\nzero-filled sum: 13592870.0\n",
+  "err": null
+ },
+ "c908b3992cfcee49": {
+  "out": "<block 41>:3: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.\n           date   total  hours_missing  scaled\n3849 2023-04-18  1215.0             11  2243.1\n930  2015-04-21  3189.0              3  3644.6\n254  2013-06-14  3322.0              2  3624.0\n158  2013-03-10  1046.0              1  1091.5\n522  2014-03-09  1142.0              1  1191.7\n",
+  "err": null
+ },
+ "98fd2e08b57db7dc": {
+  "out": "                min                 max  size\n2026-11-13 00:00:00 2026-11-18 12:00:00   133\n2019-02-11 19:00:00 2019-02-12 06:00:00    12\n2021-02-14 01:00:00 2021-02-14 10:00:00    10\n2019-12-03 00:00:00 2019-12-03 06:00:00     7\n2021-02-14 17:00:00 2021-02-14 23:00:00     7\nwhole days of zero:       date  total  hours_missing\n2026-11-13    0.0              0\n2026-11-14    0.0              0\n2026-11-15    0.0              0\n2026-11-16    0.0              0\n2026-11-17    0.0              0\n",
+  "err": null
+ },
+ "3c2709cd958f23a6": {
+  "out": "            timestamp component  count\n0 2012-10-03 00:00:00        nb    4.0\n1 2012-10-03 01:00:00        nb    4.0\n2 2012-10-03 02:00:00        nb    1.0\n3 2012-10-03 03:00:00        nb    2.0\n4 2012-10-03 04:00:00        nb    6.0\ncomponent\nnb    60.38\nsb    49.15\nName: count, dtype: float64\nduplicate composite keys: 0\n",
+  "err": null
+ },
+ "1f01e5c0e50706f0": {
+  "out": "validated rows: 124128\n",
+  "err": null
+ },
+ "dd24036698abc214": {
+  "out": " schema_context    column                       check  check_number        failure_case  index\nDataFrameSchema timestamp            components_agree             0 2012-10-03 00:00:00      0\nDataFrameSchema timestamp            components_agree             0 2012-10-03 01:00:00      1\nDataFrameSchema     total            components_agree             0                13.0      0\nDataFrameSchema     total            components_agree             0                 0.5      1\nDataFrameSchema        nb            components_agree             0                -1.0      0\nDataFrameSchema        nb            components_agree             0                 4.0      1\nDataFrameSchema        sb            components_agree             0                 9.0      0\nDataFrameSchema        sb            components_agree             0                 6.0      1\n         Column     total                    <lambda>             1                 0.5      1\n         Column        nb greater_than_or_equal_to(0)             0                -1.0      0\n",
+  "err": null
+ },
+ "3594313d95c169d0": {
+  "out": "column  failure_case index  schema_context                check  check_number\n  None         False  None DataFrameSchema no_day_long_zero_run             0\n",
+  "err": null
+ },
+ "1e3754c0c229d008": {
+  "out": "           check  index        failure_case\ncomponents_agree      0 2012-10-03 00:00:00\ncomponents_agree      0                14.0\ncomponents_agree      0                 4.0\ncomponents_agree      0                 9.0\n",
+  "err": null
+ },
+ "aa456045b58f6a2d": {
+  "out": "124128\nduplicate weather rejected\nduplicate hourly timestamp rejected\n",
+  "err": null
+ },
+ "0a59308a515decf8": {
+  "out": "CSV bytes: 3217565\nParquet bytes: 1576348\n        n\n0  124128\n",
+  "err": null
+ },
+ "1b5b00e8f02cf88d": {
+  "out": "0.0\nnan\n    s\n0 NaN\n",
+  "err": null
+ }
+}

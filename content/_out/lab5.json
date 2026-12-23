@@ -1,0 +1,50 @@
+{
+ "12f11ee746cfdd03": {
+  "out": "brilliant, cross-validated       mean 0.95   lowest 0.92   highest 1.00\nrepaired, cross-validated        not done yet\nbrilliant model on new people    not done yet\nrepaired, with a real signal     not done yet\n",
+  "err": null
+ },
+ "944b598e57fa93fe": {
+  "out": "",
+  "err": null
+ },
+ "4990c6fc700de147": {
+  "out": "p = 5000: 0.95\np =   20: 0.52\nn =  500: 0.71\n",
+  "err": null
+ },
+ "17b760ba96de779e": {
+  "out": "columns in both lists: 16 of 20\n",
+  "err": null
+ },
+ "31810d534bc47df6": {
+  "out": "repaired on noise:         0.45\nnew people:                0.50\nrepaired with real signal: 0.94\n",
+  "err": null
+ },
+ "2e04e5d766e609ab": {
+  "out": "5172 days, 8 counts treated as sensor failures, 5039 complete rows\nyesterday:           584\nsame day last week:  609\nmodel on `yesterday`: 571\n",
+  "err": null
+ },
+ "49b2e19d6693fe9e": {
+  "out": "5172 days, 8 counts treated as sensor failures, 5039 complete rows\nALLOWED only: 523\nall fourteen: 3\n  ALLOWED + mean_7         499\n  ALLOWED + change         1\n  ALLOWED + month_level    508\n  ALLOWED + weekday_level  524\n  ALLOWED + rain           500\n  ALLOWED + rain_yesterday 528\n  ALLOWED + early_riders   414\n",
+  "err": null
+ },
+ "fa67b536fa763581": {
+  "out": "5172 days, 8 counts treated as sensor failures, 5039 complete rows\nmodel                              MAE 489\nsame day last week                 MAE 651\nyesterday                          MAE 714\n  shuffle last_week         MAE +137\n  shuffle weekend           MAE +127\n  shuffle yesterday         MAE +103\n  shuffle mean_28           MAE +93\n  shuffle season_cos        MAE +57\n  shuffle holiday           MAE +21\n  shuffle change_yesterday  MAE +17\n",
+  "err": null
+ },
+ "a3d02c8ea364dcfa": {
+  "out": "changed:     ['mean_7', 'change', 'month_level', 'weekday_level', 'rain', 'early_riders']\n",
+  "err": null
+ },
+ "73f178a696d1f239": {
+  "out": "same change everywhere: nothing found\nrandom changes:         {'sneaky'}\n",
+  "err": null
+ },
+ "85a7ebfb05528c53": {
+  "out": "p =    20: mean 0.52, middle 90% from 0.38 to 0.62\np =   100: mean 0.74, middle 90% from 0.64 to 0.82\np =   500: mean 0.87, middle 90% from 0.78 to 0.98\np =  5000: mean 0.96, middle 90% from 0.90 to 1.00\nbest of the search 0.57, nested 0.49\n",
+  "err": null
+ },
+ "ff13cc707aca2e58": {
+  "out": "p =    20: largest |correlation| 0.32   exact median 0.30   rough formula 0.35\np =   100: largest |correlation| 0.39   exact median 0.38   rough formula 0.43\np =   500: largest |correlation| 0.45   exact median 0.44   rough formula 0.50\np =  5000: largest |correlation| 0.53   exact median 0.51   rough formula 0.58\n",
+  "err": null
+ }
+}

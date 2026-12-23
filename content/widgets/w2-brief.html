@@ -1,0 +1,16 @@
+<div class="controls" id="w2-brief-m" style="margin:0 0 .8rem"></div><div id="w2-brief-v"></div><div class="tiles" id="w2-brief-t"></div><div class="status" id="w2-brief-st" aria-live="polite"></div>
+<script>(()=>{const C=DS.C;
+/* the eight readings computed in the chapter: [label, wet minus dry, clause that rules it out (0 = none)] */
+const R=[['A  all dates, wet from 1 mm',-1227.3,0],['B  wet is any rain above 0',-1123.5,2],['C  rows are hours (per hour)',-51.1,1],['D  outliers removed',-1130.1,3],['E  rain of the next day',-813.5,4],['F  only the year 2025',-1413.4,3],['G  medians, not means',-1218.0,5],['H  clock moved 8 hours first',-1051.9,4]];
+const Q=['','One row is one calendar date','Wet means precip_mm >= 1.0','Keep all 5172 dates','Rain of the same local date','Compare means'],on=[0,0,0,0,0,0];
+function draw(){const s=DS.svg('w2-brief-v',640,318,'Eight readings of one question'),x0=262,x1=560,X=v=>x1+(v/1500)*(x1-x0);
+ [-1500,-1000,-500,0].forEach(v=>{DS.el(s,'line',{x1:X(v),x2:X(v),y1:30,y2:286,stroke:C.line});DS.el(s,'text',{x:X(v),y:304,'text-anchor':'middle','font-size':13,fill:C.muted},v)});
+ DS.el(s,'text',{x:(x0+x1)/2,y:18,'text-anchor':'middle','font-size':13,fill:C.ink},'wet minus dry, as each reading computes it');
+ const ok=[],dy=[];R.forEach(([t,v,q],i)=>{const y=34+i*32,out=q&&on[q];if(!out){ok.push(v);if(i!==2)dy.push(v)}
+  DS.el(s,'text',{x:6,y:y+17,'font-size':13.5,'font-weight':out?400:700,fill:out?C.muted:C.ink,'text-decoration':out?'line-through':'none'},t);
+  DS.el(s,'rect',{x:X(v),y:y+3,width:x1-X(v),height:20,rx:3,fill:out?'none':i===2?C.muted:i?C.blue:C.green,stroke:out?C.muted:'none','stroke-dasharray':out?'4 3':'none',opacity:out?.7:1});
+  DS.el(s,'text',{x:x1+6,y:y+18,'font-size':13.5,class:'mono','font-weight':700,fill:out?C.muted:C.ink},out?'out: '+q:v.toFixed(1))});
+ const lo=Math.min(...dy),hi=Math.max(...dy),hr=ok.length>dy.length;
+ DS.$('w2-brief-t').innerHTML=`<div class="tile"><b>${ok.length}</b>readings the brief still accepts</div><div class="tile"><b>${lo.toFixed(1)}</b>most negative daily answer accepted</div><div class="tile"><b>${hi.toFixed(1)}</b>least negative daily answer accepted</div><div class="tile"><b>${(hi-lo).toFixed(1)}</b>range of the daily answers, crossings per day</div>`;
+ const n=DS.sum(on);DS.$('w2-brief-st').innerHTML=n===0?'<b>"Compare rain and cycling."</b> All eight scripts satisfy this brief. The seven daily answers run from -1413.4 to -813.5. Reading C, in grey, is -51.1 crossings per hour and cannot be compared with them.':ok.length===1?'<b>One reading is left.</b> Five short clauses turned a question with eight defensible answers into a task with one. Each clause can also be written as a test.':`<b>${n} of 5 clauses.</b> The marker "out: k" names the clause that excludes a reading. ${ok.length} readings still satisfy your brief. The daily ones are ${(hi-lo).toFixed(1)} apart${hr?', and reading C is in another unit':''}.`}
+const b=Q.slice(1).map((t,i)=>DS.button('w2-brief-m',(i+1)+'. '+t,x=>{on[i+1]^=1;x.classList.toggle('on',!!on[i+1]);x.setAttribute('aria-pressed',!!on[i+1]);draw()}));b.forEach(x=>x.setAttribute('aria-pressed','false'));draw()})()</script>

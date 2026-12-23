@@ -1,0 +1,20 @@
+<div id="lab1-stranger-controls" class="controls"></div><div id="lab1-stranger-view"></div><div id="lab1-stranger-steps"></div>
+<script>(()=>{let fault='none',player;
+const faults=[['none','No fault'],['commit','Edit not committed'],['path','Personal path'],['group','Saturday mislabelled']];
+function frames(){const failure={none:4,commit:2,path:3,group:4}[fault];
+return [{stage:0,say:'Author runs the corrected 2019 analysis: weekday 08:00 = 539.3.'},{stage:1,say:'Publish the commit and README to GitHub.'},{stage:2,say:fault==='commit'?'The clone receives the old 2025 script, while the README promises 2019.':'The clean clone receives the published files.'},{stage:3,say:fault==='path'?'The personal path does not exist on another computer.':'The script runs in the clean clone.'},{stage:4,say:fault==='none'?'The printed value agrees with 539.3. Reproduction succeeds.':fault==='path'?'No new figure or numerical result.':fault==='commit'?'428.9 differs from the promised 539.3.':'461.8 differs from the promised 539.3. Saturday went into the weekday group.'}].map(f=>({...f,failure}))}
+function draw(f){const s=DS.svg('lab1-stranger-view',640,325,'Author, remote repository and clean clone');
+const text=(x,y,t,size=17)=>DS.el(s,'text',{x,y,'text-anchor':'middle','font-size':size,fill:DS.C.ink},t);
+function node(x,y,w,h,title,sub,active){DS.el(s,'rect',{x,y,width:w,height:h,rx:8,fill:active?'#dfeee0':DS.C.paper,stroke:DS.C.line,'stroke-width':2});text(x+w/2,y+28,title);text(x+w/2,y+53,sub,15)}
+function link(x,y,tx,ty,active,broken){DS.el(s,'line',{x1:x,y1:y,x2:tx,y2:ty,stroke:broken?DS.C.red:active?DS.C.green:DS.C.line,'stroke-width':3,'stroke-dasharray':broken?'6 5':'none'});if(broken)text((x+tx)/2,(y+ty)/2-8,'FAIL',14)}
+node(10,16,190,72,'Author','539.3 promised',true);
+node(225,16,190,72,'GitHub',fault==='commit'?'2025 code':'2019 code',f.stage>=1);
+node(440,16,190,72,'Clean clone',f.stage>=2?'Files received':'Waiting',f.stage>=2);
+link(200,52,225,52,f.stage>=1,false);link(415,52,440,52,f.stage>=2,f.stage>=2&&fault==='commit');
+node(440,128,190,72,'Execute',f.stage<3?'Waiting':fault==='path'?'File missing':'Figure created',f.stage>=3&&fault!=='path');
+link(535,88,535,128,f.stage>=3,f.stage>=3&&fault==='path');
+node(225,240,190,72,'Compare README',f.stage<4?'Waiting':fault==='none'?'539.3 = 539.3':fault==='path'?'No output':fault==='commit'?'428.9 vs 539.3':'461.8 vs 539.3',f.stage===4&&fault==='none');
+link(535,200,415,260,f.stage>=4,f.stage>=4&&fault!=='none');
+text(110,155,'No random steps',16);text(110,177,'Seed not needed',16)}
+const buttons=faults.map(([v,label])=>DS.button('lab1-stranger-controls',label,()=>{fault=v;buttons.forEach((b,i)=>b.classList.toggle('on',faults[i][0]===v));player.set(frames())}));
+buttons[0].classList.add('on');player=DS.stepper('lab1-stranger-steps',{frames:frames(),draw})})()</script>

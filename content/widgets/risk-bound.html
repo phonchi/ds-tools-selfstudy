@@ -1,0 +1,23 @@
+<div id="risk-bound-controls" class="controls"></div>
+<div id="risk-bound-chart"></div><div id="risk-bound-detail"></div>
+<p class="status" id="risk-bound-summary" aria-live="polite"></p>
+<script>(()=>{
+const chart='risk-bound-chart',detail='risk-bound-detail',summary=DS.$('risk-bound-summary');
+function draw(value){
+
+const p=DS.plot(chart,{x:[100,5000],y:[0,.45],xlabel:'Independent observations',ylabel:'Deviation radius'});
+const radius=(n,m)=>Math.sqrt(Math.log(2*m/.05)/(2*n));
+const sizes=[1,100,10000];
+sizes.forEach((m,i)=>{p.line(DS.range(100,5000,201).map(n=>[n,radius(n,m)]),{color:[DS.C.green,DS.C.blue,DS.C.red][i],dash:i===1?'5 4':i===2?'2 4':'none'});
+p.dots([[value,radius(value,m)]],{color:[DS.C.green,DS.C.blue,DS.C.red][i],r:5});
+p.text(4900,radius(4900,m),'M='+m,{anchor:'end',dy:-6-i*13});});
+p.vline(value,{color:DS.C.muted,dash:'4 4'});
+const q=DS.plot(detail,{x:[0,5],y:[0,.5],xlabel:'log10(class size)',ylabel:'Deviation radius'});
+q.line(DS.range(0,5,100).map(x=>[x,radius(value,10**x)]),{color:DS.C.blue});
+sizes.forEach(m=>q.dots([[Math.log10(m),radius(value,m)]],{color:DS.C.red,r:5}));
+summary.textContent='At failure probability 0.05, radii for class sizes '+sizes.join(', ')+' are '+sizes.map(m=>DS.fmt(radius(value,m),3)).join(', ')+'. The upper curve corresponds to the larger class. Increasing sample size shrinks all radii; increasing the class size with the sample fixed raises the radius.';
+
+}
+DS.slider('risk-bound-controls',{label:'Sample size',min:100,max:5000,step:100,value:1000,on:draw});
+draw(1000);
+})()</script>

@@ -1,0 +1,15 @@
+<div id="fs-rooms-v"></div><div id="fs-rooms-r"></div>
+<script>(()=>{const T=[['quest',10,14,620,222],['saves',40,70,250,146],['maps',350,70,250,146]];
+const F=[{at:'quest',c:'pwd',o:'/home/mei/quest',say:'You are in <b>quest</b>. <code>pwd</code> prints the address of the room you are in.'},
+{at:'quest',c:'ls',o:'maps  saves',say:'<code>ls</code> lists what is in this room: two doors. You have not moved.'},
+{at:'saves',c:'cd saves',o:'',say:'You walk through the door <b>saves</b>. The shell prints nothing. No message means that it worked.'},
+{at:'saves',c:'ls ../maps',o:'castle.txt',look:'maps',say:'<code>..</code> is the room around this one. You look into <b>maps</b> from where you stand. You have not moved.'},
+{at:'saves',c:'cd saves',o:'cd: saves: No such file or directory',bad:1,say:'The same command as in step 3, but now you are <b>inside</b> saves. There is no second door called saves here. The command is fine. The place is different.'},
+{at:'quest',c:'cd ..',o:'',say:'One level up. You are in <b>quest</b> again.'},
+{at:'maps',c:'cd maps',o:'',say:'From here, the door <b>maps</b> can be reached by its name.'}];
+function draw(f){const s=DS.svg('fs-rooms-v',640,316,'A folder quest with two folders inside, saves and maps. You are in '+f.at),e=(n,a,t)=>DS.el(s,n,a,t);
+T.forEach(([n,x,y,w,h])=>{const on=n===f.at,lk=n===f.look;e('rect',{x,y,width:w,height:h,rx:12,fill:on?'#fbf4e3':n==='quest'?DS.C.paper:DS.C.card,stroke:on?DS.C.amber:lk?DS.C.green:DS.C.line,'stroke-width':on||lk?3:2,'stroke-dasharray':lk?'6 5':'none'});e('text',{x:x+16,y:y+27,'font-size':16,'font-weight':700,class:'mono',fill:DS.C.blue},n+'/')});
+e('text',{x:366,y:134,'font-size':15,class:'mono',fill:DS.C.ink},'castle.txt');e('text',{x:56,y:134,'font-size':14,fill:DS.C.muted},'(empty)');
+const p={quest:[300,38],saves:[160,180],maps:[470,180]}[f.at];e('circle',{cx:p[0]-46,cy:p[1]-5,r:8,fill:DS.C.amber});e('text',{x:p[0]-32,y:p[1],'font-size':15,'font-weight':700,fill:DS.C.ink},'you are here');
+e('rect',{x:10,y:248,width:620,height:62,rx:8,fill:'#24232e'});e('text',{x:24,y:273,'font-size':16,class:'mono',fill:'#f5efe0'},'$ '+f.c);e('text',{x:24,y:298,'font-size':15,class:'mono',fill:f.bad?'#f2b3a2':'#bfe0cd'},f.o||'(no output)')}
+DS.stepper('fs-rooms-r',{frames:F,draw,delay:3000})})()</script>

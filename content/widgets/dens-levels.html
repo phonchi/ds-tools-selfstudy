@@ -1,0 +1,22 @@
+<div id="dens-levels-controls" class="controls"></div><div id="dens-levels-plot"></div><div id="dens-levels-status" class="status"></div>
+<script>(()=>{
+const controls=DS.$("dens-levels-controls"), target=DS.$("dens-levels-plot"), status=DS.$("dens-levels-status");
+
+let level=.12;
+const grid=DS.range(-5,5,501), f=v=>(Math.exp(-((v-2)**2)/2)+Math.exp(-((v+2)**2)/2))/(2*Math.sqrt(2*Math.PI));
+function draw(){
+ const p=DS.plot(target,{x:[-5,5],y:[0,.25],xlabel:"Simulated coordinate",ylabel:"Density"});
+ const line=grid.map(v=>[v,f(v)]);p.line(line);
+ p.hline(level,{text:"Threshold"});
+ let parts=[],current=[];
+ line.forEach(q=>{if(q[1]>=level)current.push(q);else if(current.length){parts.push(current);current=[]}});
+ if(current.length)parts.push(current);
+ parts.forEach((a,i)=>{p.area(a,{base:level,color:DS.C.green,opacity:.5});p.line([[a[0][0],.01],[a.at(-1)[0],.01]],{width:5});p.text(a[Math.floor(a.length/2)][0],.02,"Group "+(i+1),{anchor:"middle"});});
+ const above=DS.sum(parts.map(a=>DS.sum(a.slice(1).map((q,i)=>(q[0]-a[i][0])*(q[1]+a[i][1])/2))));
+ p.text(-4.8,.23,"Approximate mass in groups: "+DS.fmt(above,3));
+ status.textContent="Threshold "+DS.fmt(level,3)+". Connected intervals (grid approximation): "+parts.length+". Lowering the threshold can connect separated regions through the valley.";
+}
+DS.slider(controls,{label:"Density threshold",min:.01,max:.23,step:.005,value:level,on:v=>{level=v;draw()}});
+draw();
+
+})()</script>

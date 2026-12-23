@@ -1,0 +1,30 @@
+{
+ "55c255e08a91b35c": {
+  "out": "file bytes 3217565\ndataframe bytes 3972228\ntimestamp    datetime64[us]\ntotal               float64\nnb                  float64\nsb                  float64\ndtype: object\n",
+  "err": null
+ },
+ "47380e2d55f1b3fc": {
+  "out": "1 0.699 0.7\n10 0.749 0.7\n100 0.779 0.699\n",
+  "err": null
+ },
+ "95f9eca4024bcb1e": {
+  "out": "0.0722\n",
+  "err": null
+ },
+ "df60b177418ac876": {
+  "out": "fremont_hourly.csv True\nweather_daily.csv True\n",
+  "err": null
+ },
+ "5a3db625900d62c6": {
+  "out": "January 2019 labels: 744 expected: 744\n",
+  "err": null
+ },
+ "3b5e01582d13b078": {
+  "out": "2012-10-03 00:00:00 2026-11-30 23:00:00 124128 0 124128\nabsent labels 0\n",
+  "err": null
+ },
+ "2a8dc5256a5fdd2e": {
+  "out": "['b', 'c'] ['c', 'd'] ['b', 'c', 'c', 'd']\n",
+  "err": null
+ }
+}

@@ -1,0 +1,23 @@
+<div id="w7-split-slider"></div><div id="w7-split-chart"></div><div id="w7-split-cost"></div><div id="w7-split-controls"></div>
+<script>(() => {
+ const y=[8,7,9,8,4,3,5,4],mean=DS.mean;
+ const cost=a=>a.reduce((s,v)=>s+(v-mean(a))**2,0);
+ function frames(){return Array.from({length:5},(_,i)=>{
+  const k=i+2,a=y.slice(0,k),b=y.slice(k),c=cost(a)+cost(b);
+  return{k,a,b,c,say:'Boundary before position '+k+'. Left mean '+DS.fmt(mean(a))+', right mean '+DS.fmt(mean(b))+'. Squared error '+DS.fmt(c)+'.'};
+ });}
+ function draw(f){
+  const F=frames(),best=Math.min(...F.map(g=>g.c));
+  const p=DS.plot('w7-split-chart',{x:[-.5,7.5],y:[0,12],xlabel:'Simulated observation position',ylabel:'Value'});
+  p.dots(y.map((v,i)=>[i,v]),{r:5});
+  p.line([[-.4,mean(f.a)],[f.k-.5,mean(f.a)]],{color:DS.C.green,width:3});
+  p.line([[f.k-.5,mean(f.b)],[7.4,mean(f.b)]],{color:DS.C.green,width:3});
+  p.vline(f.k-.5,{dash:'4 4'});
+  y.forEach((v,i)=>p.line([[i,v],[i,i<f.k?mean(f.a):mean(f.b)]],{color:DS.C.muted,dash:'3 3'}));
+  const q=DS.plot('w7-split-cost',{x:[1.5,6.5],y:[0,Math.max(...F.map(g=>g.c))*1.2],xticks:[2,3,4,5,6],h:190,xlabel:'Candidate boundary',ylabel:'Squared error'});
+  F.forEach(g=>q.bar(g.k-.35,g.k+.35,g.c,{color:g.k===f.k?DS.C.red:DS.C.blue}));
+  q.dots(F.filter(g=>g.c===best).map(g=>[g.k,g.c]),{r:5,color:DS.C.green});
+ }
+ const step=DS.stepper('w7-split-controls',{frames:frames(),draw});
+ DS.slider('w7-split-slider',{label:'Fourth observation',min:0,max:11,value:8,on:v=>{y[3]=v;step.set(frames())}});
+})()</script>

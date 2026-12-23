@@ -1,0 +1,18 @@
+{
+ "7413b1dfabafd6a4": {
+  "out": "n =   100  delta = 0.050   Chebyshev: within 0.224   Hoeffding: within 0.136\nn =   100  delta = 0.001   Chebyshev: within 1.581   Hoeffding: within 0.195\nn = 10000  delta = 0.050   Chebyshev: within 0.022   Hoeffding: within 0.014\n",
+  "err": null
+ },
+ "f64107faabd260da": {
+  "out": "difference 0.0004   standard error 0.00013   z = 3.04   two-sided p = 0.0023\n95% interval for the difference: 0.00014 to 0.00066\n",
+  "err": null
+ },
+ "cfbfa100f3db7a3a": {
+  "out": "n =       100   average of normal:  0.884   average of Cauchy:   2.247\nn =    10,000   average of normal:  1.011   average of Cauchy:  -1.302\nn = 1,000,000   average of normal:  1.000   average of Cauchy:   0.912\n",
+  "err": null
+ },
+ "4dc8cfe155c6c037": {
+  "out": "n =  100   95% interval for a mean, standard deviation 1: plus or minus 0.196\nn = 1000   95% interval for a mean, standard deviation 1: plus or minus 0.062\nratio of the two widths: 0.316\n",
+  "err": null
+ }
+}

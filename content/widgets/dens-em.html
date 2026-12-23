@@ -1,0 +1,30 @@
+<div id="dens-em-controls" class="controls"></div><div id="dens-em-plot"></div><div id="dens-em-status" class="status"></div>
+<script>(()=>{
+const controls=DS.$("dens-em-controls"), target=DS.$("dens-em-plot"), status=DS.$("dens-em-status");
+
+const rng=DS.rng(2027), x=Array.from({length:40},(_,i)=>rng.n(i<20?-1.5:1.5,.9));
+let separation=.5;
+const phi=u=>Math.exp(-u*u/2)/Math.sqrt(2*Math.PI);
+function frames(){
+ let a=-separation/2,b=separation/2,w=.5;const f=[];
+ for(let t=0;t<12;t++){
+ const r=x.map(v=>w*phi(v-a)/(w*phi(v-a)+(1-w)*phi(v-b)));
+ const ll=DS.sum(x.map(v=>Math.log(w*phi(v-a)+(1-w)*phi(v-b))));
+ f.push({a,b,w,r,say:"E step: log likelihood "+DS.fmt(ll,3)+", means "+DS.fmt(a,3)+" and "+DS.fmt(b,3)});
+ a=DS.sum(x.map((v,i)=>v*r[i]))/DS.sum(r);
+ b=DS.sum(x.map((v,i)=>v*(1-r[i])))/(x.length-DS.sum(r));w=DS.mean(r);
+ }
+ return f;
+}
+const step=DS.stepper(controls,{frames:frames(),draw:f=>{
+ const p=DS.plot(target,{x:[-5,5],y:[0,1],xlabel:"Simulated observation",ylabel:"Responsibility / density"});
+ p.line(DS.range(-5,5,200).map(v=>[v,f.w*phi(v-f.a)+(1-f.w)*phi(v-f.b)]),{color:DS.C.red,width:3});
+ p.dots(x.map((v,i)=>[v,f.r[i]]),{r:4});
+ p.line(DS.range(-5,5,200).map(v=>[v,f.w*phi(v-f.a)/(f.w*phi(v-f.a)+(1-f.w)*phi(v-f.b))]),{dash:"5 4",color:DS.C.green});
+
+ p.vline(f.a,{text:"Mean A",anchor:"end"});p.vline(f.b,{text:"Mean B"});
+}});
+DS.slider(controls,{label:"Initial separation",min:.1,max:3,step:.1,value:separation,on:v=>{separation=v;step.set(frames())}});
+status.textContent="Dots and dashed curve show conditional probability of component A; solid curve shows total mixture density. Variance is fixed.";
+
+})()</script>

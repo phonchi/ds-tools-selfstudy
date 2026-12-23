@@ -1,0 +1,19 @@
+<div id="py-slice-controls" class="controls"></div><div id="py-slice-view"></div><div id="py-slice-steps"></div>
+<script>(()=>{const a=['00','01','02','03','04','05'];let start=1,stop=5,step=2,player;
+function frames(){const selected=[];for(let i=start;i<stop;i+=step)selected.push(i);
+return [{picked:[],cursor:start,say:'Start at '+start+'; stop before '+stop+'; advance by '+step+'.'},...selected.map((v,i)=>({picked:selected.slice(0,i+1),cursor:v,say:'Read a['+v+'] = '+JSON.stringify(a[v])+'. Advance by '+step+'.'})),{picked:selected,cursor:null,say:'Result: ['+selected.map(i=>JSON.stringify(a[i])).join(', ')+']. The stop index is excluded.'}]}
+function draw(f){const s=DS.svg('py-slice-view',640,232,'Indexed list cells and selected output');
+const text=(x,y,t,size=18)=>DS.el(s,'text',{x,y,'text-anchor':'middle','font-size':size,fill:DS.C.ink},t);
+text(320,22,'a['+start+':'+stop+':'+step+']');
+a.forEach((v,i)=>{const x=53+i*98,selected=f.picked.includes(i);
+DS.el(s,'rect',{x:x-38,y:62,width:76,height:44,rx:6,fill:selected?'#dfeee0':DS.C.paper,stroke:f.cursor===i?DS.C.blue:DS.C.line,'stroke-width':f.cursor===i?3:1});
+text(x,52,i);text(x,90,JSON.stringify(v));
+if(selected){const dest=53+f.picked.indexOf(i)*98;
+DS.el(s,'path',{d:'M'+x+' 108 L'+dest+' 166',stroke:DS.C.green,'stroke-width':2,fill:'none'});
+DS.el(s,'rect',{x:dest-38,y:166,width:76,height:44,rx:6,fill:'#dfeee0',stroke:DS.C.green});text(dest,195,JSON.stringify(v))}});
+text(320,229,f.picked.length?'Output cells in selection order':'Output is empty so far',16)}
+function change(){if(player)player.set(frames())}
+DS.slider('py-slice-controls',{label:'Start',min:0,max:6,value:start,on:v=>{start=v;change()}});
+DS.slider('py-slice-controls',{label:'Stop (excluded)',min:0,max:6,value:stop,on:v=>{stop=v;change()}});
+DS.slider('py-slice-controls',{label:'Step',min:1,max:3,value:step,on:v=>{step=v;change()}});
+player=DS.stepper('py-slice-steps',{frames:frames(),draw})})()</script>

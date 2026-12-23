@@ -1,0 +1,22 @@
+<div id="hd-maxima-controls" class="controls"></div><div id="hd-maxima-plot"></div><div id="hd-maxima-status" class="status"></div>
+<script>(()=>{
+const controls=DS.$("hd-maxima-controls"), target=DS.$("hd-maxima-plot"), status=DS.$("hd-maxima-status");
+
+let power=2;
+const phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+function cdf(x){let s=0;const h=.01;for(let v=x+h/2;v<10;v+=h)s+=phi(v)*h;return 1-s}
+function draw(){
+ const n=10**power,r=DS.rng(2027);
+ const maxima=Array.from({length:100},()=>{let max=-Infinity;for(let j=0;j<n;j++)max=Math.max(max,r.n());return max}).sort((a,b)=>a-b);
+ const p=DS.plot(target,{x:[-2,6],y:[0,1],xlabel:"Maximum coordinate",ylabel:"Cumulative probability"});
+ p.line(DS.range(-2,6,240).map(x=>[x,cdf(x)**n]),{color:DS.C.blue,width:3});
+ p.line(maxima.flatMap((v,i)=>[[v,i/100],[v,(i+1)/100]]),{color:DS.C.green,dash:"5 4"});
+ const scale=Math.sqrt(2*Math.log(n));
+ p.vline(scale,{text:"Asymptotic scale",anchor:"end"});
+ p.text(-1.8,.9,"Solid: normal CDF raised to n");p.text(-1.8,.8,"Dashed: simulated empirical CDF");
+ status.textContent=n+" independent coordinates; simulated median "+DS.fmt(DS.quantile(maxima,.5),3)+", asymptotic scale "+DS.fmt(scale,3)+".";
+}
+DS.slider(controls,{label:"Log10 coordinate count",min:1,max:4,step:1,value:power,on:v=>{power=v;draw()}});
+draw();
+
+})()</script>

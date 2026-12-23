@@ -1,0 +1,28 @@
+<div id="ext-memory-controls" class="controls"></div>
+<div id="ext-memory-chart"></div>
+<div id="ext-memory-status" class="status" aria-live="polite"></div>
+<script>(() => {
+const controls=DS.$('ext-memory-controls');
+let bits=4, tokens=16000, available=12;
+function draw(){
+  const weights=8*bits/8;
+  const cache=tokens*131072/1e9;
+  const p=DS.plot('ext-memory-chart',{x:[0,26],y:[0,2],yticks:[],xlabel:'Ideal allocation (decimal GB)',h:220});
+  function segment(start,end,colour,label){
+    const x=p.X(start), width=p.X(end)-x;
+    DS.el(p.layer,'rect',{x,y:65,width,height:50,fill:colour});
+    DS.el(p.layer,'text',{x:x+width/2,y:94,'text-anchor':'middle','font-size':13,fill:'white'},width>55?label:'');
+  }
+  segment(0,weights,DS.C.blue,'Weights');
+  segment(weights,weights+cache,DS.C.green,'Cache');
+  p.vline(available,{color:DS.C.red,dash:'5 4'});
+  p.text(available,1.3,'Available',{anchor:'end',size:13});
+  p.text(0,1.8,'Weight memory: '+DS.fmt(weights)+' GB',{size:15});
+  p.text(0,.25,'Cache: '+DS.fmt(cache)+' GB',{size:15});
+  DS.$('ext-memory-status').textContent='Subtotal: '+DS.fmt(weights+cache)+' GB. Runtime overhead is excluded. '+(weights+cache>available?'Subtotal exceeds budget.':'Subtotal fits before overhead.');
+}
+DS.slider(controls,{label:'Bits per weight',min:4,max:16,step:4,value:bits,on:v=>{bits=v;draw()}});
+DS.slider(controls,{label:'Context tokens',min:8000,max:64000,step:8000,value:tokens,on:v=>{tokens=v;draw()}});
+DS.slider(controls,{label:'Available memory (GB)',min:4,max:24,value:available,on:v=>{available=v;draw()}});
+draw();
+})()</script>

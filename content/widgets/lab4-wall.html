@@ -1,0 +1,44 @@
+<div id="lab4-wall-chart"></div>
+<div id="lab4-wall-controls"></div>
+<script>
+(() => {
+    let seed = 95;
+    const makeFrames = () => {
+        const random = DS.rng(seed);
+        const intervals = Array.from({length:40},()=>{
+            const observations = random.normals(8);
+            const mean = DS.mean(observations);
+            const half = 2.364624*DS.sd(observations)/Math.sqrt(8);
+            return [mean-half,mean+half];
+        });
+        return Array.from({length:8},(_,i)=>{
+            const visible = intervals.slice(0,(i+1)*5);
+            const misses = visible.filter(([a,b])=>a>0||b<0).length;
+            return {
+                visible,
+                say:visible.length+' intervals; '+misses+' misses; expected '+
+                    DS.fmt(visible.length*.05,2)+'. Dashed segments miss zero.'
+            };
+        });
+    };
+    const draw = ({visible}) => {
+        const max = Math.max(2,...visible.flat().map(Math.abs));
+        const plot = DS.plot('lab4-wall-chart',{
+            x:[-max,max],y:[0,41],xlabel:'Mean interval',
+            ylabel:'Experiment',h:420,label:'Simulated confidence interval wall'
+        });
+        plot.vline(0,{text:'True mean'});
+        visible.forEach(([a,b],i)=>{
+            const miss = a>0||b<0;
+            const color = miss?DS.C.red:DS.C.blue;
+            plot.line([[a,i+1],[b,i+1]],{color,dash:miss?'4 3':'none'});
+            plot.dots([[a,i+1],[b,i+1]],{color,r:2});
+        });
+    };
+    const stepper = DS.stepper('lab4-wall-controls',{frames:makeFrames(),draw});
+    DS.button('lab4-wall-controls','New samples',()=>{
+        seed++;
+        stepper.set(makeFrames());
+    });
+})();
+</script>

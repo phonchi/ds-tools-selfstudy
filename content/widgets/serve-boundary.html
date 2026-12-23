@@ -1,0 +1,28 @@
+<div id="serve-boundary-controls"></div><div id="serve-boundary-plot"></div><p id="serve-boundary-info" aria-live="polite"></p>
+<script>(()=> {
+let hour=8,lag=200;
+function draw(){
+ const ok=hour>=0&&hour<=23&&lag>=0;
+ const s=DS.svg("serve-boundary-plot",640,300,"Simulated request routing");
+ const box=(x,y,w,h,lines,active)=>{
+  DS.el(s,"rect",{x,y,width:w,height:h,rx:8,fill:active?"#e4efe6":"#eee",stroke:DS.C.ink});
+  lines.forEach((t,i)=>DS.el(s,"text",{x:x+w/2,y:y+24+i*21,"text-anchor":"middle","font-size":16,fill:DS.C.ink},t));
+ };
+ const arrow=(x,y,a,b,active)=>{
+  DS.el(s,"line",{x1:x,y1:y,x2:a,y2:b,stroke:active?DS.C.blue:DS.C.muted,"stroke-width":active?4:1,"stroke-dasharray":active?"none":"4 4"});
+  DS.el(s,"circle",{cx:a,cy:b,r:4,fill:active?DS.C.blue:DS.C.muted});
+ };
+ box(190,10,260,66,["Request","hour="+hour+", lag="+lag],true);
+ arrow(320,76,320,105,true);
+ box(190,105,260,65,["Schema",ok?"Accepted":"Rejected"],true);
+ arrow(250,170,140,205,!ok);
+ arrow(390,170,500,205,ok);
+ box(15,205,250,75,["HTTP 422","No prediction"],!ok);
+ const prediction=Math.max(0,20+.7*lag+10*Math.sin(hour*Math.PI/12));
+ box(375,205,250,75,["HTTP 200",ok?"Estimate "+prediction.toFixed(1):"Not called"],ok);
+ document.getElementById("serve-boundary-info").textContent=ok?"Valid request follows the solid path to an illustrative predictor.":"Invalid request follows the solid path to an error. The predictor receives no input.";
+}
+DS.slider("serve-boundary-controls",{label:"Hour",min:-1,max:25,value:8,on:v=>{hour=v;draw()}});
+DS.slider("serve-boundary-controls",{label:"Lag",min:-50,max:500,step:10,value:200,on:v=>{lag=v;draw()}});
+draw();
+})()</script>

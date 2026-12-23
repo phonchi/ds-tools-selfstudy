@@ -1,0 +1,26 @@
+{
+ "e43f052b863c4b11": {
+  "out": " year  hours  recorded     total\n 2024   8784      8783  933596.0\n 2025   8760      8759 1029510.0\n 2026   8016      8015 1182759.0\n",
+  "err": null
+ },
+ "33f263ec9e410bfe": {
+  "out": "5172 5172 {'both': 5172, 'left_only': 0, 'right_only': 0}\n",
+  "err": null
+ },
+ "e26a965c81e5f2b9": {
+  "out": "difference: 0.28  95% interval: [-0.16  0.73]\np-value: 0.2244\n",
+  "err": null
+ },
+ "6a03fdcd34f47cd0": {
+  "out": "selection outside the folds: 0.95   inside a pipeline: 0.53\n",
+  "err": null
+ },
+ "bd3ba68e55be73e6": {
+  "out": "sat [x = 50]\n",
+  "err": null
+ },
+ "ebcaea148cb71481": {
+  "out": "'swap' does not depend on any axioms\n",
+  "err": null
+ }
+}

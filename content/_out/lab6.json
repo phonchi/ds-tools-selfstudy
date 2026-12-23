@@ -1,0 +1,42 @@
+{
+ "22f1eddfecf6dedb": {
+  "out": "sat\n[x = 50]\n",
+  "err": null
+ },
+ "c56c2e3976ebf8d6": {
+  "out": "50 True False\n",
+  "err": null
+ },
+ "5d9c9546e0d36f69": {
+  "out": "B sat\n  a, b: False True   left side: True   right side: False\nC unsat\n",
+  "err": null
+ },
+ "5fd410a31d354489": {
+  "out": "D sat\n  sizes 1, 2  means 0, -1  average of means -1/2  pooled -2/3\nE sat\n  inputs 4, 254  sum 258  kept 2  midpoint 1\nF unsat\n",
+  "err": null
+ },
+ "be21daaa8442dba2": {
+  "out": "ordinary sum: 0.0\n        date  total  hours_missing\n0 2025-01-01    NaN              2\n",
+  "err": null
+ },
+ "18127c5bc61cefbe": {
+  "out": "No messages: Lean accepted the file.\n",
+  "err": null
+ },
+ "cc9ca97b1babd6ec": {
+  "out": "'filterRule' does not depend on any axioms\n",
+  "err": null
+ },
+ "bf4753f1ce1fff07": {
+  "out": "[]\n'badSortOrdered' does not depend on any axioms\n",
+  "err": null
+ },
+ "3042dff2ce50d210": {
+  "out": "'badSortFails' depends on axioms: [propext]\n",
+  "err": null
+ },
+ "4f1ff3573a364bba": {
+  "out": "'keepLength' depends on axioms: [propext, Quot.sound]\n",
+  "err": null
+ }
+}
