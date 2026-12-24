@@ -253,7 +253,7 @@ awk -F, 'NR > 1 && $2 > 900' data/raw/fremont_hourly.csv | cut -c 1-4 | sort | u
 `NR > 1` skips the header, and `cut -c 1-4` keeps the first four characters, the year. `uniq` only compares *neighbours*, so the input must be sorted first. Here the file is already in time order, but a pipe should not depend on luck. Years with no such hour are absent from the output. They are not listed as 0, which is easy to overlook.
 :::
 
-## Git: three places for every file {#git mon}
+## Git: three places for every file {#git wed}
 
 It is 11 pm, and the script that worked this afternoon does not work any more. You changed something in several places and do not remember where. You need the version from this afternoon.
 
