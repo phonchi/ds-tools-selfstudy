@@ -273,7 +273,7 @@ What does the ordinary independent finite variance CLT predict for lognormal obs
 - [ ] The mean is undefined. :: That is the Cauchy case. The lognormal mean is $e^{s^2/2}$ and the variance is finite too, so the mean exists and the theorem applies.
 :::
 
-## Confidence intervals {#coverage wed}
+## Confidence intervals {#coverage mon}
 
 Your report gives the mean daily total of the bridge in 2019 as a single number. The reader's next question is: plus or minus how much? An answer without a range claims more than you know.
 
@@ -357,7 +357,7 @@ What does nominal 95% coverage guarantee under the independent, identically dist
 - [ ] Every distribution gives the same coverage. :: The exact result needs normal observations. With lognormal observations the same formula covered far less often than 95% at $n=8$ in the run above.
 :::
 
-## Bootstrap uncertainty {#bootstrap wed}
+## Bootstrap uncertainty {#bootstrap mon}
 
 For a mean there is a formula for the "plus or minus": the standard error $S/\sqrt n$. For a median, a ratio or a 90th percentile there is usually no simple formula. You still have to state a range, and you have one sample and cannot afford another.
 
@@ -483,7 +483,7 @@ What is preserved by a moving block bootstrap?
 - [ ] The full set of original days. :: Drawing blocks with replacement repeats some days and leaves out others, as the ordinary bootstrap does with single observations.
 :::
 
-## Permutation tests {#permutation wed}
+## Permutation tests {#permutation mon}
 
 Suppose dry weekdays have higher recorded bridge totals than wet weekdays. Before you say that rain keeps cyclists away, ask whether a difference of this size could also arise if the labels "dry" and "wet" had nothing to do with the counts.
 

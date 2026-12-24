@@ -258,7 +258,7 @@ print("Filter checks passed.")
 The expected list is constructed in order and contains a copy of each qualifying occurrence. A set comparison would lose multiplicity. A length comparison would lose membership. The direct reference is simple enough to inspect, although both functions depend on the same interpretation of positive.
 :::
 
-## Z3: search for a counterexample {#z3 wed}
+## Z3: search for a counterexample {#z3 mon}
 
 Suppose you want to check a claim about every possible count near a decision threshold. You could enumerate the counts, but a problem with several quantities may have far too many combinations. A satisfiability solver searches for values that obey a collection of constraints. Z3 can handle constraints involving Boolean values, integers, real numbers and other formal theories. A theory specifies the meaning of its operations and objects.
 

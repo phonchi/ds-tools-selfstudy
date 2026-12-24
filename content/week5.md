@@ -405,7 +405,7 @@ Why not use $K=n$, leaving out one row at a time, in every project?
 - [ ] It works only for classification. :: It works for any loss.
 :::
 
-## Pipelines: one recipe, fitted as a whole {#pipeline wed}
+## Pipelines: one recipe, fitted as a whole {#pipeline mon}
 
 You promise to keep the exam questions secret. Before you put them away, you use *all* rows to calculate an average, and then you use this average to prepare the training rows. Have you kept your promise? No, and nothing in the output will tell you.
 
@@ -498,7 +498,7 @@ You give `handle_unknown="ignore"` to the encoder. When does it matter?
 - [ ] When a category appears very often. :: Frequent categories cause no difficulty.
 :::
 
-## A catalogue of leaks {#leakage wed}
+## A catalogue of leaks {#leakage mon}
 
 A student gets full marks because some exam questions were in the practice set. Usually nobody cheated. Somebody copied a page too many. With models this accident is called **leakage**, and it is easy to miss because the result looks like success.
 

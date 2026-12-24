@@ -28,7 +28,7 @@
 
 :::html
 <div class="loop">
-<div><b>1 After the lecture</b>Nothing has to be read before class. Sections marked <em>Monday</em> and <em>Wednesday</em> follow the lectures. The top of each chapter names what to reread in thirty minutes.</div>
+<div><b>1 After the lecture</b>Nothing has to be read before class. Sections marked <em>Class 1</em> and <em>Class 2</em> follow the lectures. The top of each chapter names what to reread in thirty minutes.</div>
 <div><b>2 Predict</b>When a box says <em>Predict first</em>, write your answer down before you open it. Being wrong at that moment is how the idea stays with you.</div>
 <div><b>3 Run it</b>The outputs on these pages come from running the code shown. Copy it, change one thing and see what happens.</div>
 <div><b>4 Go further</b>Sections marked <em>Optional</em>, the exercises and the labs are extra practice. Nothing here is handed in.</div>

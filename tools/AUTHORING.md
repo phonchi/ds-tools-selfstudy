@@ -61,7 +61,7 @@ The real term always comes first, then the comparison, then at once where it bre
 
 `statistical_english` is a language page: it needs only the `run` blocks whose results are read aloud.
 Depth means mechanism, worked example, failure case, and a check. Never pad: if a paragraph teaches nothing, delete it.
-Weekly chapters: tag what the lecturer covers on Monday `mon` (about 45 minutes of lecture) and on Wednesday `wed` (about 80 minutes), the rest `opt`. The intro names the two or three sections to reread if you have thirty minutes. Finish with "Common mistakes", "Reference" (`ref`), "Key terms" (`ref`, the cards).
+Weekly chapters: tag what the lecturer covers in the first class of the week `mon` (shown as Class 1) and in the second class `wed` (Class 2), the rest `opt`. The intro names the two or three sections to reread if you have thirty minutes. Finish with "Common mistakes", "Reference" (`ref`), "Key terms" (`ref`, the cards).
 
 ## Voice
 - Speak to "you". Short, plain sentences for second-language readers. Define a term in the sentence where it first appears; spell out abbreviations once. No idioms, no hype, no jokes that need culture, no em dashes, no emoji.

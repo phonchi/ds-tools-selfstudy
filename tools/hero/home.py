@@ -26,8 +26,9 @@ def index():
 @page('course_home')
 def course_home():
     """Seven weeks (Monday and Wednesday), days without class, Seattle. Dates are those of the course site."""
-    D = lambda m, d: dt.date(2027, m, d); classes = [D(2,22), D(3,8), D(3,15), D(3,22), D(3,29), D(4,19), D(4,26)]
-    assert all(d.weekday() == 0 for d in classes)
+    D = lambda m, d: dt.date(2027, m, d); weeks = [(D(2,22), D(2,24)), (D(3,3), D(3,8)), (D(3,10), D(3,15)), (D(3,17), D(3,22)), (D(3,24), D(3,29)), (D(3,31), D(4,7)), (D(4,19), D(4,21))]
+    classes = {d: n for n, w in enumerate(weeks, 1) for d in w}
+    assert len(classes) == 14 and all(d.weekday() in (0, 2) for d in classes)
     months = [(2, 'Feb'), (3, 'Mar'), (4, 'Apr'), (5, 'May'), (6, 'Jun'), (7, 'Jul'), (8, 'Aug')]
     off, sea = {D(3,1), D(4,5), D(4,12), D(4,14)}, {D(7,25) + dt.timedelta(i) for i in range(14)}
     o = ''; x0, y0, cw, rh = 62, 34, 13.2, 39; num = 0
@@ -36,13 +37,12 @@ def course_home():
         last = (dt.date(2027 + m//12, m % 12 + 1, 1) - dt.timedelta(1)).day
         for d in range(1, last + 1):
             day, x = D(m, d), x0 + (d - .5)*cw
-            if day in classes: num += 1; g += R(x - 11, y - 12, 2*cw + 22, 24, GOLD, r=12) + T(x + cw, y + 6, num, 17, INK, w=700)
-            elif day - dt.timedelta(1) in classes or day - dt.timedelta(2) in classes: pass
+            if day in classes: num += 1; g += C(x, y, 11.5, GOLD) + T(x, y + 6, classes[day], 16, INK, w=700)
             elif day in off: g += C(x, y, 5, 'none', RED, 2.2)
             elif day in sea:
                 if day in (D(7, 25), D(8, 1)): g += R(x - cw/2, y - 11, 7*cw, 22, BLUE, r=5)
             elif not (m == 8 and d < 14): o += C(x, y, 2.6 if day.weekday() < 5 else 1.7, ink(.36))
         if g: o += key(g)
     o += key(T(x0 + 7.7*cw, y0 + 6*rh + 6, 'Seattle', 18, BLUE, 'start', w=700))
-    assert num == 7
-    return o + cap('Seven weeks, then two weeks in Seattle (provisional)'), 'Provisional calendar from February to August 2027: seven numbered weeks with classes on Monday and Wednesday between 22 February and 28 April, no class on 1 March, on 5 April and in the mid-term week of 12 April, and the visit to Seattle from 25 July to 7 August.'
+    assert num == 14
+    return o + cap('Seven weeks, then two weeks in Seattle (provisional)'), 'Provisional calendar from February to August 2027: seven numbered weeks with 14 classes on Mondays and Wednesdays between 22 February and 21 April, no class on 1 March, on 5 April and in the mid-term week of 12 April, and the visit to Seattle from 25 July to 7 August.'

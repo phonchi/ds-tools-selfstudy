@@ -113,7 +113,7 @@ class Page:
     def c_html(s, k, a, b):                                                     # {{thumb:page}} = miniature banner, {{tint:page}} = its colours
         b = re.sub(r'\{\{thumb:(\w+)\}\}', lambda m: (ROOT/f'content/_hero/thumb_{m[1]}.svg').read_text().replace('role="img"', 'aria-hidden="true"'), b)
         return re.sub(r'\{\{tint:(\w+)\}\}', lambda m: '--hero-a:{};--hero-b:{}'.format(*PAGES[m[1]]['tint']), b)
-    TAG = dict(mon='Monday', wed='Wednesday', opt='Optional', ref='Reference')
+    TAG = dict(mon='Class 1', wed='Class 2', opt='Optional', ref='Reference')
     def build(s):
         parts = re.split(r'^## +(.+)$', s.md, flags=re.M); lead, body = parts[0], ''
         lead = re.sub(r'^# .+\n', '', lead.lstrip())

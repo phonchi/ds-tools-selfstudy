@@ -146,7 +146,7 @@ print("first 20 lines:", round(len(head) / 4), "tokens")
 (a) About four windows, so the file cannot be read in one piece at all, which is one reason tools cut large results. (b) Little more than a hundred tokens: enough to see the column names and the format. (c) A request that names the summary, for example: "Run Python to print the column names, the dtypes, the first and last timestamp, and the number of NULLs per column of `load_hourly()`. Do not print the rows."
 :::
 
-## First run with OpenCode {#first-run wed}
+## First run with OpenCode {#first-run mon}
 
 You ask the agent for an explanation, and it asks you for permission to run a command. What are you agreeing to? Find this out on a harmless task, before you give it a real one.
 
@@ -437,7 +437,7 @@ print("without the five days:", gap(j[j.total > 0]))
 (a) The gap moves from 1,227.3 to 1,226.7. (b) Three zeros leave the wet group and two leave the dry group, so both means rise. The wet group is smaller (2,127 days against 3,045) and loses more zeros, so its mean rises a little more and the gap shrinks by 0.6. (c) The effect is tiny here, but the decision is yours and must be visible. For example: "Keep all 5,172 dates in the table. Print the dates whose total is 0 or whose `hours_missing` is above 0. Report the result with and without them. Do not remove any row silently."
 :::
 
-## The brief: goal, context, constraints, done when {#brief wed}
+## The brief: goal, context, constraints, done when {#brief mon}
 
 You ask a friend to "bring something to eat". They bring what they like. It is not their fault. You did not say that you are allergic to nuts, that there are six of you, or that it must be there by noon.
 
@@ -539,7 +539,7 @@ The four checks find no reason to alter anything: no NULL, no duplicate, no abse
 
 :::
 
-## Tests as the contract {#tests wed}
+## Tests as the contract {#tests mon}
 
 The agent reports: "Done. The result is correct." If you did not write down beforehand what a correct answer looks like, the only thing you can compare its result with is its own report.
 
@@ -1119,7 +1119,7 @@ Whether you should hand over a task depends on one comparison: **is checking the
 
 The last row is the general rule. If you cannot tell a right answer from a wrong one, delegation hides the work that was not done. Ask the agent to *teach* instead: "Explain `validate='one_to_one'` and give me a three-row example that fails."
 
-## Text that gives orders: prompt injection {#injection wed}
+## Text that gives orders: prompt injection {#injection mon}
 
 An agent reads files and web pages, and what it reads becomes part of the context, next to your instructions. The model has no reliable way to tell "text my user wrote" from "text that was in a file". **Prompt injection** is text in the material that is written to be taken as an instruction. The Open Worldwide Application Security Project lists it as the first risk for applications built on language models ([OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
 

@@ -393,7 +393,7 @@ FROM h GROUP BY yr ORDER BY yr
 A count of missing rows alone cannot describe a proportion when observation windows differ.
 :::
 
-## Joining tables {#joins wed}
+## Joining tables {#joins mon}
 
 The counts are in one table and the weather is in another. To ask whether rain matters, each count needs the weather of its day beside it. You also need to be sure that every hour found exactly one weather row. If some hours find none, or find two, your sums change and nothing warns you.
 
@@ -485,7 +485,7 @@ An inner join has the same number of rows as its left input. What follows?
 - [ ] There are no duplicated right keys. :: A duplicated right key that no left row uses adds no row, and one that is used can be hidden by a lost row. Test with `GROUP BY key HAVING count(*) > 1`.
 :::
 
-## The fan-out trap {#fanout wed}
+## The fan-out trap {#fanout mon}
 
 Return to the first precipitation calculation. It ran without an error and gave a total that is many times too large, and nothing in the output marked it as wrong. This is the class list with phone numbers again: a student with two phone numbers appears twice after the match, and a sum of marks counts that student twice. When one row is copied because its key matches several rows of the other table, the copying is called **fan-out**.
 
